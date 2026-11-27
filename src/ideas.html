@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching ideas — fluency and interrogating the text</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{
+  --ink:#17212E; --muted:#5E6B7C; --paper:#F7F9FC; --card:#fff; --line:#DDE4EC;
+  --slate:#1E2A3A; --slate2:#2A394C;
+  --flu:#FF7A3D; --flu-s:#FFF2EA;
+  --int:#2E9BE0; --int-s:#ECF5FC;
+  --voc:#5FA324; --voc-s:#F1F8E8;
+  --que:#8B6FE8; --que-s:#F3F0FD;
+  --sun:#F5B225; --pink:#EC5C8D; --teal:#16A89A;
+  --head:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Nunito",ui-rounded,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0;font-weight:600}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* ---------- header ---------- */
+header.hero{background:var(--slate);color:#F7FAFF;padding:36px 0 32px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.kick{display:inline-block;background:var(--sun);color:#121A24;font-weight:900;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 13px}
+header h1{font-family:'Lilita One',var(--head);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);margin:.3em 0 .2em}
+header p{color:#A9BBD0;max-width:66ch;margin:0;font-size:1.06rem}
+
+/* ---------- sticky nav ---------- */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(247,249,252,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+nav.toc .wrap{display:flex;gap:7px;overflow-x:auto;padding:9px 22px;scrollbar-width:none}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{text-decoration:none;white-space:nowrap;font-weight:800;font-size:.92rem;padding:8px 15px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--ink)}
+nav.toc a:hover{border-color:var(--ink)}
+
+/* ---------- sections ---------- */
+section{padding:40px 0 10px}
+section>.wrap>h2{font-size:clamp(1.5rem,3.2vw,2.1rem);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.lede{color:var(--muted);max-width:74ch;font-weight:600;margin:.7em 0 0}
+h3.sub{font-size:1.3rem;margin:30px 0 4px}
+p.subnote{color:var(--muted);font-weight:600;margin:.2em 0 14px;max-width:74ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19.5em),1fr));gap:14px;margin-top:14px}
+.cards.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,27em),1fr))}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:0 2px 0 rgba(23,33,46,.04),0 12px 28px -18px rgba(23,33,46,.3)}
+.card h4{font-size:1.1rem;margin-bottom:.25em}
+.card p{margin:.35em 0 0}
+.card ul,.card ol{margin:.45em 0 0;padding-left:1.25em}
+.card li{margin-bottom:.3em}
+.card .how{color:var(--muted);font-weight:700;font-size:.93rem}
+.card .when{margin-top:.6em;font-size:.88rem;font-weight:800;background:var(--tint,#F1F4F8);border-radius:10px;padding:.45em .7em;display:block}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.4em}
+.tag{font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 9px;background:var(--c,var(--int));color:#fff}
+.tag.grey{background:var(--muted)}
+
+/* section accents */
+.s-flu{--c:var(--flu);--tint:var(--flu-s)}
+.s-int{--c:var(--int);--tint:var(--int-s)}
+.s-voc{--c:var(--voc);--tint:var(--voc-s)}
+.s-que{--c:var(--que);--tint:var(--que-s)}
+.s-flu .card{border-top:6px solid var(--flu)}
+.s-int .card{border-top:6px solid var(--int)}
+.s-voc .card{border-top:6px solid var(--voc)}
+.s-que .card{border-top:6px solid var(--que)}
+.card.plain{border-top:2px solid var(--line)!important}
+section>.wrap>h2 .ic{width:46px;height:46px;border-radius:14px;background:var(--tint,#eef);display:grid;place-items:center;font-size:1.4rem;flex:0 0 auto}
+
+/* three pillars strip */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin-top:16px}
+.pillar{background:var(--slate2);color:#F7FAFF;border-radius:18px;padding:16px 18px}
+.pillar b{font-family:var(--head);font-weight:600;font-size:1.15rem;display:block}
+.pillar span{color:#A9BBD0;font-weight:700;font-size:.95rem}
+
+/* routine strip */
+.routine{counter-reset:rt;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin-top:14px}
+.routine>div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 15px;position:relative;padding-top:30px}
+.routine>div::before{counter-increment:rt;content:counter(rt);position:absolute;top:-2px;left:14px;background:var(--c,var(--int));color:#fff;font-weight:900;border-radius:0 0 10px 10px;padding:3px 10px;font-size:.85rem}
+.routine b{display:block;font-weight:900}
+.routine small{color:var(--muted);font-weight:700}
+
+/* question stem bank */
+.stems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:14px;margin-top:14px}
+.stembox{background:#fff;border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.stembox h4{background:var(--sc,var(--que));color:#fff;padding:11px 16px;font-size:1.03rem;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.stembox h4 em{font-style:normal;font-weight:700;font-size:.78rem;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+.stembox ul{margin:0;padding:12px 16px 14px 32px}
+.stembox li{margin-bottom:.42em;font-weight:700}
+
+/* do / don't */
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:14px;margin-top:16px}
+.dd>div{border-radius:18px;padding:16px 19px;border:2px solid}
+.dd .do{background:#F1F8E8;border-color:#A8CF78}
+.dd .dont{background:#FDEDEC;border-color:#F0A9A2}
+.dd h4{font-size:1.08rem;margin-bottom:.35em}
+.dd ul{margin:.3em 0 0;padding-left:1.2em}
+.dd li{margin-bottom:.35em;font-weight:700}
+
+/* callout */
+.callout{background:#fff;border-left:8px solid var(--c,var(--int));border-radius:14px;padding:15px 19px;margin-top:18px;box-shadow:0 2px 0 rgba(23,33,46,.04)}
+.callout b{font-family:var(--head);font-weight:600}
+
+/* app map */
+.maprow{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 16px;margin-top:10px}
+.maprow .mi{flex:0 0 auto;width:40px;height:40px;border-radius:12px;background:var(--tint,#eef);display:grid;place-items:center;font-size:1.2rem}
+.maprow b{display:block}
+.maprow small{color:var(--muted);font-weight:700}
+
+footer{background:var(--slate);color:#A9BBD0;padding:26px 0;margin-top:46px;font-size:.92rem}
+.backtop{display:inline-block;margin-top:8px;font-weight:800;color:#F7FAFF;text-decoration:none}
+
+@media print{
+  nav.toc,footer .backtop{display:none}
+  body{background:#fff;font-size:11pt}
+  header.hero{background:#fff;color:#000;padding:0 0 10px}
+  header p{color:#333}
+  .card,.stembox,.maprow,.routine>div{break-inside:avoid;box-shadow:none}
+  .pillar{background:#eee;color:#000}
+  .pillar span{color:#333}
+  section{padding:14px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <span class="kick">Teaching ideas</span>
+  <h1>Reading it well, and really understanding it</h1>
+  <p>Practical ways to build fluency, and to interrogate a text so children genuinely understand it. Everything here works with any text — one you have made in Reading Studio, a page from the class novel, or an extract from a history lesson. Pick one idea and try it this week.</p>
+</div></header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#fluency">🔊 Build fluency</a>
+  <a href="#interrogate">🔎 Interrogate the text</a>
+  <a href="#vocabulary">💬 Vocabulary</a>
+  <a href="#questions">❓ Question stems</a>
+  <a href="#texts">📄 Choosing a text</a>
+  <a href="#progress">📈 Noticing progress</a>
+  <a href="#app">🧰 What the app makes</a>
+</div></nav>
+
+<!-- ============================ FLUENCY ============================ -->
+<section id="fluency" class="s-flu"><div class="wrap">
+  <h2><span class="ic">🔊</span>Build fluency</h2>
+  <p class="lede">Fluency is the bridge between decoding a word and understanding a sentence. A child who is still working hard to read the words has little attention left for meaning. Fluency is not speed — it is reading accurately, without effort, and in a way that sounds like it means something.</p>
+
+  <div class="pillars">
+    <div class="pillar"><b>Accuracy</b><span>Reading the words correctly, with few errors and self-correction when meaning breaks down.</span></div>
+    <div class="pillar"><b>Automaticity</b><span>Recognising words without conscious effort, so attention is free for meaning.</span></div>
+    <div class="pillar"><b>Prosody</b><span>Phrasing, stress, pace and intonation — reading so it sounds like talking.</span></div>
+  </div>
+
+  <div class="callout"><b>The single most useful principle:</b> children get better at reading aloud by reading the same short passage several times, having first heard it read well. One passage read four times beats four passages read once.</div>
+
+  <h3 class="sub">Ways to rehearse a text</h3>
+  <p class="subnote">All of these work on a short passage — roughly 100 to 200 words, or a single rich paragraph.</p>
+  <div class="cards">
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span><span class="tag grey">2–3 min</span></div>
+      <h4>Modelled reading</h4>
+      <p class="how">You read, they follow.</p>
+      <p>Read the passage aloud exactly as you want it to sound. Then read a short part of it badly on purpose — flat, or ignoring the punctuation — and ask what you did wrong. Naming the difference is what makes the model stick.</p>
+      <span class="when">Always do this first. Children cannot rehearse a sound they have not heard.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span><span class="tag grey">3–5 min</span></div>
+      <h4>Echo reading</h4>
+      <p class="how">You read a sentence, they read it straight back.</p>
+      <p>Keep the chunks short — one sentence, or one clause for younger readers. Insist they copy your phrasing and expression, not just the words. If it comes back flat, read it again and ask them to listen to one specific thing.</p>
+      <span class="when">Best for children not yet confident enough to read alone, and for sentences with difficult punctuation.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span><span class="tag grey">2–4 min</span></div>
+      <h4>Choral reading</h4>
+      <p class="how">Everyone reads together, including you.</p>
+      <p>The group carries anyone who is struggling, so no one is exposed. Keep your own voice slightly ahead at first, then drop it away as they take over. Watch for children mouthing without reading.</p>
+      <span class="when">Good for building confidence, and for poems and repeated refrains.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span><span class="tag grey">5–8 min</span></div>
+      <h4>Paired repeated reading</h4>
+      <p class="how">Reader A and Reader B take turns, three times through.</p>
+      <p>Give the listener one job only — for example "tell them one thing that got better". Three reads is the point: the first is halting, the second smoother, the third is the one that sounds good. Swap roles each time.</p>
+      <span class="when">The workhorse of fluency teaching. Needs the passage to be short enough to read three times.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span><span class="tag grey">4–6 min</span></div>
+      <h4>Phrase-cued reading</h4>
+      <p class="how">Mark where the voice should group words, then read it that way.</p>
+      <p>Put a single slash where a short pause belongs and a double slash at the end of a thought. Children then read phrase by phrase rather than word by word. Later, hand the marking over to them and compare different choices.</p>
+      <span class="when">The fix for word-by-word, robotic reading. Also useful for long sentences with embedded clauses.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span><span class="tag grey">3–5 min</span></div>
+      <h4>Say it like…</h4>
+      <p class="how">The same line, read several different ways.</p>
+      <p>Take one sentence of dialogue and read it as though you were frightened, bored, delighted, suspicious. Then ask which reading fits the text, and what in the writing tells you so. This turns expression into a comprehension question.</p>
+      <span class="when">Powerful on dialogue, playscripts and speeches. Works brilliantly as a five-minute starter.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Groups</span><span class="tag grey">10–15 min</span></div>
+      <h4>Performance reading</h4>
+      <p class="how">Rehearse for a real audience, then perform.</p>
+      <p>Assign lines or paragraphs, let them rehearse, then perform to another group, another class, or a visitor. No costumes and no acting out — the voice does all the work. The audience is what makes the rehearsal matter.</p>
+      <span class="when">The natural end point of a week of rehearsal. Needs a text with distinct voices or strong rhythm.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Individual</span><span class="tag grey">3–4 min</span></div>
+      <h4>Mumble and whisper reading</h4>
+      <p class="how">Everyone reads the passage quietly at the same time.</p>
+      <p>Each child reads under their breath at their own pace. It gives every child far more reading time than taking turns around the class, and it lets you move around and listen in to individuals.</p>
+      <span class="when">Use it instead of round-robin reading, which leaves most of the class not reading at all.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Individual</span><span class="tag grey">5 min</span></div>
+      <h4>Record and listen back</h4>
+      <p class="how">Record the first read and the last read.</p>
+      <p>Children record themselves on a tablet before rehearsing and again afterwards, then listen to both. Hearing their own improvement does more for motivation than any amount of telling them.</p>
+      <span class="when">Keep the recordings private to the child. Compare their own two reads, never one child against another.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Prep</span><span class="tag grey">1–2 min</span></div>
+      <h4>Tricky-word pre-flight</h4>
+      <p class="how">Rehearse the hard words before reading the passage.</p>
+      <p>Pick out the four or five words most likely to trip readers up — names, long words, awkward clusters — and practise them on their own first. Stumbling over a word breaks the sentence; getting it out of the way protects the meaning.</p>
+      <span class="when">Essential with unfamiliar names, technical vocabulary and historical or regional language.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span><span class="tag grey">3 min</span></div>
+      <h4>Punctuation walk</h4>
+      <p class="how">Read it again, but only for the punctuation.</p>
+      <p>Reread a passage and ask the class to do something physical at each mark — a small hand lift at a comma, a definite stop at a full stop, a rise at a question mark. Then read it again without the actions and listen for the difference.</p>
+      <span class="when">For children who read straight through punctuation. Most effective in Years 2 to 4.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span><span class="tag grey">4 min</span></div>
+      <h4>Beat the clock — carefully</h4>
+      <p class="how">Reread for smoothness, and let speed follow.</p>
+      <p>Timing a reread can motivate some children, but only if the stated target is "smoother and clearer", not "faster". Say out loud that a fast, flat read does not count, and judge the read on how it sounds.</p>
+      <span class="when">Use sparingly, and never with a child who is anxious about reading aloud. Prosody first, always.</span></div>
+  </div>
+
+  <h3 class="sub">A ten-minute fluency routine</h3>
+  <p class="subnote">Short and frequent beats long and occasional. This fits at the start of a reading lesson, or in a spare ten minutes.</p>
+  <div class="routine">
+    <div><b>Hear it</b><small>You read the passage aloud while they follow.</small></div>
+    <div><b>Rehearse the hard bits</b><small>Four or five tricky words and one long sentence.</small></div>
+    <div><b>Echo it</b><small>Sentence by sentence, copying your phrasing.</small></div>
+    <div><b>Read it in pairs</b><small>Three times through, swapping readers.</small></div>
+    <div><b>Perform a bit</b><small>Two or three volunteers read their best line.</small></div>
+  </div>
+
+  <div class="dd">
+    <div class="do"><h4>Worth doing</h4><ul>
+      <li>Keep passages short enough to read several times.</li>
+      <li>Choose texts with dialogue, varied punctuation and sentences of different lengths.</li>
+      <li>Name what you want to hear before they read: "I want to hear the commas."</li>
+      <li>Give feedback on one thing at a time.</li>
+      <li>Let children hear their own improvement across a week.</li>
+    </ul></div>
+    <div class="dont"><h4>Worth avoiding</h4><ul>
+      <li>Round-robin reading around the class — most children are not reading, and the weakest are the most exposed.</li>
+      <li>Treating words-per-minute as the goal rather than a rough indicator.</li>
+      <li>Asking a child to read cold, in front of everyone, from an unseen text.</li>
+      <li>Correcting every error as it happens — note them and come back.</li>
+      <li>Reading a long text once and calling it fluency practice.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- ======================== INTERROGATE ======================== -->
+<section id="interrogate" class="s-int"><div class="wrap">
+  <h2><span class="ic">🔎</span>Interrogate the text</h2>
+  <p class="lede">Comprehension is built by questioning a text, not by testing whether children understood it. The questions a teacher asks while reading do the teaching; the questions on a sheet afterwards only check it. The aim is for children to go back into the text, find the evidence, and say what they think it means — out loud, before they ever write it down.</p>
+
+  <div class="callout"><b>A useful test of any question:</b> could a child answer it without having read this particular text? If yes, it is not interrogating the text. The best questions cannot be answered from general knowledge or a guess.</div>
+
+  <h3 class="sub">Ways to interrogate a text</h3>
+  <div class="cards">
+    <div class="card"><div class="tagrow"><span class="tag">While reading</span></div>
+      <h4>Stop and think points</h4>
+      <p class="how">Plan where to pause, and what to ask there.</p>
+      <p>Mark five or six places in the text before the lesson and decide the question at each one. Vary the thinking: predict, clarify, picture it, infer, question the writer, sum up so far. Planning them beforehand is what stops the questioning drifting into retrieval.</p>
+      <span class="when">The highest-value habit on this page. Works with any text, every time you read aloud.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span></div>
+      <h4>Question ladders</h4>
+      <p class="how">Four questions about the same small thing, each harder than the last.</p>
+      <p>Take one sentence or moment and climb: find it in the text → read between the lines → why did the writer choose this → what do you think. Children who could only manage the first rung in September can often manage the third by the summer, and they can see that themselves.</p>
+      <span class="when">Good for showing children what deeper thinking actually looks like, rather than just asking for it.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Any</span></div>
+      <h4>Prove it</h4>
+      <p class="how">Every answer comes with a quotation.</p>
+      <p>Whatever a child says, follow it with "where in the text?" and wait. Make it the standard response to every answer, including the right ones, so it stops feeling like a challenge and becomes the way answers are given.</p>
+      <span class="when">The quickest way to shift a class from guessing to reading. Costs nothing and needs no preparation.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Modelling</span></div>
+      <h4>Think aloud</h4>
+      <p class="how">You narrate your own reading mind.</p>
+      <p>Read a few sentences and say what is going on in your head: "I'm confused here, so I'm going back", "that word makes me think she already knew", "I expected the opposite". Children assume good readers simply understand. Hearing you work at it changes what they think reading is.</p>
+      <span class="when">Especially important for children who think not understanding immediately means they are poor readers.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span></div>
+      <h4>What has the writer not told us?</h4>
+      <p class="how">Hunt for the gaps on purpose.</p>
+      <p>Ask what the writer has deliberately left out, and why. Then ask what we have filled in ourselves without noticing. This is inference made visible, and it works just as well on non-fiction — what has this report chosen not to mention?</p>
+      <span class="when">Strong on persuasive writing, newspaper reports and any text with a point of view.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Any</span></div>
+      <h4>Which summary is best?</h4>
+      <p class="how">Three summaries, one good, two flawed differently.</p>
+      <p>Offer one accurate summary, one that is true but far too narrow, and one so general it could describe any text. Choosing is easy; justifying the choice sends them back through the whole text. Far more useful than asking them to write a summary cold.</p>
+      <span class="when">A good way to teach what a summary is for. Also a quick, honest check of understanding.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span></div>
+      <h4>Reread with a new lens</h4>
+      <p class="how">Same text, different job each time.</p>
+      <p>Read once for what happens, again for how a character is feeling, again for the words the writer has chosen. The third read is where the real noticing happens — but only if each read has a stated purpose, otherwise rereading feels like a punishment.</p>
+      <span class="when">The core move of close reading. Needs a text short enough to bear three reads.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In books</span></div>
+      <h4>Mark the text</h4>
+      <p class="how">Underline, circle, box, then explain.</p>
+      <p>Give one instruction at a time — circle the powerful verbs, underline everything that tells us the time of day — and always follow it with "what do you notice?". The marking is not the activity; the noticing is.</p>
+      <span class="when">Keeps every child doing something, and makes thinking visible on the page for you to see.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">In pairs</span></div>
+      <h4>Say something</h4>
+      <p class="how">Stop at an agreed point and each say one thing.</p>
+      <p>At each stopping point, both partners must say something — a question, a prediction, a connection, something they noticed. No hands up, no right answer. It gets every child talking about the text rather than the confident few.</p>
+      <span class="when">Good for building up to whole-class discussion, and for quieter classes.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span></div>
+      <h4>Question the writer</h4>
+      <p class="how">Put the author in the hot seat.</p>
+      <p>Children write questions they would ask the writer — why did you start here, why that word, why did you not tell us what happened to her. Then someone answers as the writer, using the text as evidence. It makes authorial choice feel like a real decision somebody made.</p>
+      <span class="when">Excellent for writer's craft, and a natural bridge into their own writing.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span></div>
+      <h4>Agree or disagree</h4>
+      <p class="how">A statement about the text, and a line across the room.</p>
+      <p>Offer a debatable statement — "the narrator is lying" — and have children stand along a line from agree to disagree, then explain where they are standing and why. Let them move if someone changes their mind. Only works if the statement is genuinely arguable from the text.</p>
+      <span class="when">For evaluative thinking and for texts with ambiguity. Also a quick way to see who is thinking.</span></div>
+
+    <div class="card"><div class="tagrow"><span class="tag">Whole class</span></div>
+      <h4>Zoom in on one sentence</h4>
+      <p class="how">Spend five minutes on fifteen words.</p>
+      <p>Put one sentence on the board on its own. Why this word and not an obvious alternative? Why is it this long? What would change if it came earlier? Slowing right down on a single sentence teaches more about craft than discussing a whole page.</p>
+      <span class="when">Best with a sentence that does something unusual — a very short one, a list, a surprising word choice.</span></div>
+  </div>
+
+  <div class="dd">
+    <div class="do"><h4>Worth doing</h4><ul>
+      <li>Plan the questions before the lesson, not in the moment.</li>
+      <li>Talk first, write later — discussion is the teaching, writing records it.</li>
+      <li>Wait after asking. Three or four seconds of silence changes the answers you get.</li>
+      <li>Follow every answer with "what makes you say that?", right or wrong.</li>
+      <li>Let children disagree with each other, and with you, using the text.</li>
+    </ul></div>
+    <div class="dont"><h4>Worth avoiding</h4><ul>
+      <li>Using a comprehension sheet as the lesson rather than as a record of it.</li>
+      <li>Asking mostly retrieval questions because they are quick to mark.</li>
+      <li>Accepting an opinion with no evidence behind it.</li>
+      <li>Taking the first correct answer and moving on.</li>
+      <li>Explaining the text to the class before they have had a chance to work at it.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- ======================== VOCABULARY ======================== -->
+<section id="vocabulary" class="s-voc"><div class="wrap">
+  <h2><span class="ic">💬</span>Vocabulary</h2>
+  <p class="lede">A child cannot understand a sentence built on a word they do not know. Vocabulary is the part of comprehension you can teach most directly — but only if you choose the right words and give children a reason to use them.</p>
+
+  <div class="cards">
+    <div class="card plain"><h4>Which words are worth teaching</h4>
+      <ul>
+        <li><b>Tier 1</b> — everyday words most children already know. No teaching needed.</li>
+        <li><b>Tier 2</b> — useful words that turn up across subjects and in writing: <i>reluctant, consequence, abandon, gradually</i>. <b>These are the ones to teach.</b></li>
+        <li><b>Tier 3</b> — technical words tied to one topic: <i>photosynthesis, chronology</i>. Teach them when you teach the topic, not in a reading lesson.</li>
+      </ul>
+      <span class="when">Pick three to five Tier 2 words per text. More than that and none of them stick.</span></div>
+
+    <div class="card plain"><h4>Before reading, or during?</h4>
+      <p><b>Pre-teach</b> a word if not knowing it would stop a child understanding the text at all. Three to five words, two minutes, then read.</p>
+      <p><b>Deal with it in context</b> if the surrounding sentences give a reader a fair chance of working it out — stop, ask what they think it means, show them which words helped.</p>
+      <span class="when">Pre-teaching every unknown word removes the chance to practise working words out.</span></div>
+
+    <div class="card plain"><h4>A routine that works</h4>
+      <ol>
+        <li>Say the word. Have them say it back.</li>
+        <li>Give a child-friendly meaning, not a dictionary one.</li>
+        <li>Give an example from somewhere other than the text.</li>
+        <li>Have them use it in a sentence of their own, out loud, to a partner.</li>
+        <li>Find it in the text and check the meaning still fits.</li>
+      </ol>
+      <span class="when">Step four is the one most often skipped, and the one that makes the word usable.</span></div>
+
+    <div class="card plain"><h4>Shades of meaning</h4>
+      <p>Put four near-synonyms on the board and order them by strength — <i>annoyed, cross, furious, livid</i>. Then ask which one the writer chose and why not one of the others.</p>
+      <span class="when">Teaches precision, and feeds straight into their own writing.</span></div>
+
+    <div class="card plain"><h4>Build from the root</h4>
+      <p>Take a root word from the text and build outwards with prefixes and suffixes, checking what each one does to the meaning. One root can unlock a dozen words.</p>
+      <span class="when">Most powerful from Year 3 upwards, where morphology is explicitly on the curriculum.</span></div>
+
+    <div class="card plain"><h4>Keep them in circulation</h4>
+      <p>A word met once is forgotten. Put taught words somewhere visible, use them yourself in the following weeks, and notice out loud when a child uses one. Count it as success when it appears in their writing unprompted.</p>
+      <span class="when">Revisiting beats introducing. Five words used all term beat twenty words met once.</span></div>
+  </div>
+</div></section>
+
+<!-- ======================== QUESTION STEMS ======================== -->
+<section id="questions" class="s-que"><div class="wrap">
+  <h2><span class="ic">❓</span>Question stems</h2>
+  <p class="lede">A bank to plan from. Pick a handful before the lesson and make each one specific to your text — the stems below are scaffolds, not questions in themselves.</p>
+
+  <div class="stems">
+    <div class="stembox" style="--sc:var(--int)"><h4>Retrieval <em>find it</em></h4><ul>
+      <li>Where does it say…?</li>
+      <li>Who is… and what do we learn about them?</li>
+      <li>How many / how long / when did…?</li>
+      <li>Find and copy a word that shows…</li>
+      <li>What two things does the writer tell us about…?</li>
+    </ul></div>
+
+    <div class="stembox" style="--sc:var(--que)"><h4>Inference <em>read between the lines</em></h4><ul>
+      <li>What can we tell about… from the way they…?</li>
+      <li>How do you think… was feeling? What makes you say that?</li>
+      <li>Why did… do that, when they had said…?</li>
+      <li>What does this suggest, without saying it directly?</li>
+      <li>What had happened before this, do you think?</li>
+    </ul></div>
+
+    <div class="stembox" style="--sc:var(--flu)"><h4>Authorial intent <em>why the writer did that</em></h4><ul>
+      <li>Why might the writer have chosen the word…?</li>
+      <li>What is the effect of this very short sentence?</li>
+      <li>Why does the writer tell us this now, and not earlier?</li>
+      <li>What is the writer trying to make us feel here?</li>
+      <li>What has the writer left out, and why?</li>
+    </ul></div>
+
+    <div class="stembox" style="--sc:var(--teal)"><h4>Structure <em>how it is built</em></h4><ul>
+      <li>What job does this paragraph do?</li>
+      <li>How does this sentence link back to the one before?</li>
+      <li>What changes between the beginning and the end?</li>
+      <li>Why is this part so much longer than that part?</li>
+      <li>What would be lost if we moved this section?</li>
+    </ul></div>
+
+    <div class="stembox" style="--sc:var(--voc)"><h4>Vocabulary <em>what the word is doing</em></h4><ul>
+      <li>What does… mean here? Which words helped you decide?</li>
+      <li>Could the writer have used… instead? What would change?</li>
+      <li>Which word tells us most about…?</li>
+      <li>Why is this word surprising in this sentence?</li>
+      <li>Find another word in the text that means something similar.</li>
+    </ul></div>
+
+    <div class="stembox" style="--sc:var(--pink)"><h4>Evaluation <em>what do you think</em></h4><ul>
+      <li>Did the writer convince you? Why?</li>
+      <li>Was… right to do that? What does the text make you think?</li>
+      <li>Which part works best, and what makes it work?</li>
+      <li>What would you want to ask the writer?</li>
+      <li>If one thing were different, what else would change?</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sub">Follow-up moves</h3>
+  <p class="subnote">What you say after an answer matters more than the question itself. Keep these three in reach at all times.</p>
+  <div class="cards">
+    <div class="card plain"><h4>"What makes you say that?"</h4><p>Use it after every answer, including correct ones. Otherwise children learn that only wrong answers get questioned.</p></div>
+    <div class="card plain"><h4>"Where in the text?"</h4><p>Say nothing else and wait. The hunt back through the text is the work.</p></div>
+    <div class="card plain"><h4>"Can anyone add to that?"</h4><p>Builds a class answer rather than a series of individual ones, and keeps the first good answer from closing the question down.</p></div>
+  </div>
+
+  <h3 class="sub">Stems for children's answers</h3>
+  <p class="subnote">Worth having on the wall. Children who cannot start a sentence often have the idea but not the opening.</p>
+  <div class="cards">
+    <div class="card plain"><ul>
+      <li>I think… because the text says…</li>
+      <li>The word "…" tells me that…</li>
+      <li>This makes me think… therefore…</li>
+      <li>I agree with… and I would add that…</li>
+      <li>I see it differently, because…</li>
+      <li>At first I thought… but then I read…</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- ======================== CHOOSING A TEXT ======================== -->
+<section id="texts" class="s-int"><div class="wrap">
+  <h2><span class="ic">📄</span>Choosing a text</h2>
+  <p class="lede">The text decides what is possible in the lesson. A text chosen for the wrong job makes good teaching hard work.</p>
+  <div class="cards">
+    <div class="card" style="border-top-color:var(--flu)"><h4>To read aloud and rehearse</h4>
+      <p>Short — one or two paragraphs, a stanza, a stretch of dialogue. Varied punctuation, sentences of different lengths, something to put expression into. Pitched so children read most of it accurately without help.</p>
+      <span class="when">Poems, playscripts, dialogue, speeches, picture-book text, opening paragraphs.</span></div>
+    <div class="card" style="border-top-color:var(--int)"><h4>To read closely</h4>
+      <p>Short but demanding — a text that repays being read three times. Figurative language, an unusual structure, something implied rather than stated, or dense subject vocabulary.</p>
+      <span class="when">Extracts from non-fiction, historical sources, persuasive writing, descriptive passages, short poems.</span></div>
+    <div class="card" style="border-top-color:var(--voc)"><h4>To read at length</h4>
+      <p>Longer than they would choose alone, and harder than they could manage alone — because you are there. Rich vocabulary, a plot or argument worth following, and enough substance for several sessions.</p>
+      <span class="when">Class novels chapter by chapter, narrative non-fiction, long-form articles, folk tales.</span></div>
+    <div class="card plain"><h4>Questions worth asking first</h4>
+      <ul>
+        <li>Have I read it myself, properly, this week?</li>
+        <li>Where will children struggle, and is that struggle useful or just an obstacle?</li>
+        <li>Which three to five words will I teach?</li>
+        <li>What is the one thing I want them to understand by the end?</li>
+        <li>Does it connect to anything else we are learning?</li>
+      </ul></div>
+  </div>
+  <div class="callout"><b>On cross-curricular links:</b> a text about the Romans taught well in a reading lesson teaches reading and knowledge at the same time, and the knowledge makes the next Roman text easier to read. Reading comprehension depends heavily on what a child already knows, so building knowledge through texts is itself a comprehension strategy.</div>
+</div></section>
+
+<!-- ======================== PROGRESS ======================== -->
+<section id="progress" class="s-int"><div class="wrap">
+  <h2><span class="ic">📈</span>Noticing progress</h2>
+  <p class="lede">Most of what tells you a child is improving is heard, not marked.</p>
+  <div class="cards two">
+    <div class="card plain"><h4>Listen for</h4><ul>
+      <li>Phrasing in groups of words rather than one word at a time.</li>
+      <li>Self-correction — going back when a sentence stops making sense.</li>
+      <li>The voice dropping at a full stop and lifting at a question mark.</li>
+      <li>Reading dialogue as speech rather than as text.</li>
+      <li>Holding pace steady through a long sentence.</li>
+    </ul></div>
+    <div class="card plain"><h4>In discussion, look for</h4><ul>
+      <li>Reaching for the text unprompted to back up a point.</li>
+      <li>Quoting accurately rather than paraphrasing vaguely.</li>
+      <li>Changing their mind when someone finds better evidence.</li>
+      <li>Asking a question about the writer, not just about the story.</li>
+      <li>Using a word you taught two weeks ago.</li>
+    </ul></div>
+  </div>
+  <div class="callout"><b>A note on fluency scores:</b> words per minute is a rough screening indicator, useful for spotting a child who is struggling. It is not a target to teach towards, and a child can be pushed into reading fast and flat, which makes comprehension worse. Judge a read on how it sounds.</div>
+</div></section>
+
+<!-- ======================== APP MAP ======================== -->
+<section id="app" class="s-que"><div class="wrap">
+  <h2><span class="ic">🧰</span>What the app makes</h2>
+  <p class="lede">Most of the ideas on this page have a resource in Reading Studio that sets them up for you. Tick what you want on the "What would you like to make?" step, and it is built from your text.</p>
+
+  <h3 class="sub">For fluency</h3>
+  <div class="maprow s-flu"><span class="mi">🔊</span><div><b>Reading Aloud Sequence</b><small>Adds the rehearsal slides to the slideshow: echo and choral reading, paired repeated reading, then a performance read. You tap the paragraphs to rehearse on the board.</small></div></div>
+  <div class="maprow s-flu"><span class="mi">🎵</span><div><b>Prosody Annotation Guide</b><small>Your text marked up for stress, pauses and intonation — phrase-cued reading, ready to project.</small></div></div>
+  <div class="maprow s-flu"><span class="mi">🎭</span><div><b>Performance Prompt Card</b><small>Key lines with a tip for how to say each one. Use it for "Say it like…" and for performance reading.</small></div></div>
+  <div class="maprow s-flu"><span class="mi">📏</span><div><b>Fluency Progress Check</b><small>A four-point scale for your text, with what to listen for and the words worth rehearsing first.</small></div></div>
+  <div class="maprow s-flu"><span class="mi">👫</span><div><b>Paired Reading Record Sheet</b><small>Three re-reads, self-assessed. The paired repeated reading routine on one page.</small></div></div>
+
+  <h3 class="sub">For interrogating the text</h3>
+  <div class="maprow s-int"><span class="mi">✋</span><div><b>Stop and Think Points</b><small>Where to pause, the question to ask there, and what a strong answer includes.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🪜</span><div><b>Question Ladders</b><small>Two ladders climbing from retrieval to evaluation on one moment in the text.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🐢</span><div><b>Slow-Read Question Sequence</b><small>Questions moving through the text in order, labelled by type so you can see the balance.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🔍</span><div><b>Annotated Margin Questions</b><small>Analytical questions printed beside the paragraph they belong to.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🖍️</span><div><b>Text Marking Task</b><small>One instruction at a time, each with a "what do you notice?" prompt.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🧱</span><div><b>How the Text is Built</b><small>The job each paragraph does and the words that join them — structure made visible.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🎯</span><div><b>Which Summary is Best?</b><small>Three summaries, one good and two flawed differently, for children to judge and justify.</small></div></div>
+  <div class="maprow s-int"><span class="mi">🧠</span><div><b>Teacher Questioning Prompts</b><small>Six deep questions specific to your text, each with what to look for in an answer.</small></div></div>
+
+  <h3 class="sub">For vocabulary and beyond</h3>
+  <div class="maprow s-voc"><span class="mi">💬</span><div><b>Pre-teaching Vocabulary Cards</b><small>Three to five Tier 2 words with a definition, example, word family and a talk prompt.</small></div></div>
+  <div class="maprow s-voc"><span class="mi">🔁</span><div><b>Synonym Suggestions</b><small>Five words with five synonyms each — shades of meaning, ready to sort.</small></div></div>
+  <div class="maprow s-voc"><span class="mi">🧱</span><div><b>Word Matrix</b><small>Roots from your text with the prefixes and suffixes that change them.</small></div></div>
+  <div class="maprow s-que"><span class="mi">🧭</span><div><b>Cross-Curricular Links</b><small>The objectives in other subjects this text supports, with a follow-on activity for each.</small></div></div>
+
+  <div class="callout" style="--c:var(--que)"><b>Every resource prints.</b> Open <b>🖨 In books</b> in any lesson to print a sheet one, two or four to a page, with a separate answer copy for anything that has one. Nothing here needs children to be on devices — but if they are, their answers come back to your slides as they work.</div>
+</div></section>
+
+<footer><div class="wrap">
+  Reading Studio · teaching ideas · use them with any text
+  <br><a class="backtop" href="#fluency">↑ Back to the top</a>
+</div></footer>
+
+<script>
+/* open at a section when the app asks for one, and keep the nav in step */
+(function () {
+  const want = location.hash.replace("#", "");
+  if (want) { const el = document.getElementById(want); if (el) setTimeout(() => el.scrollIntoView({ behavior: "instant", block: "start" }), 30); }
+  const links = Array.from(document.querySelectorAll("nav.toc a"));
+  const secs = links.map(a => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+  const paint = () => {
+    let cur = secs[0];
+    for (const s of secs) { if (s.getBoundingClientRect().top <= 120) cur = s; }
+    links.forEach(a => {
+      const on = cur && a.getAttribute("href") === "#" + cur.id;
+      a.style.background = on ? "#17212E" : "#fff";
+      a.style.color = on ? "#fff" : "#17212E";
+      a.style.borderColor = on ? "#17212E" : "#DDE4EC";
+    });
+  };
+  addEventListener("scroll", paint, { passive: true }); paint();
+  /* let the app jump to a section without reloading the page */
+  addEventListener("message", e => {
+    const id = e.data && e.data.ideasJump; if (!id) return;
+    const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+})();
+</script>
+</body>
+</html>

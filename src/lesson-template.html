@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading lesson</title>
+<style>/*__FONTS__*/</style>
+<style>
+/* Reading Studio lesson player */
+:root{
+  --ink:#17212E; --muted:#5E6B7C; --line:#DDE4EC; --bg:#F7F9FC; --paper:#FFFFFF;
+  --blue:#2E9BE0; --blue-d:#1B74AE; --coral:#FF7A3D; --coral-d:#D4551C; --teal:#16A89A; --teal-d:#0E7F74;
+  --purple:#8B6FE8; --purple-d:#6848C8; --green:#5FA324; --green-d:#467818; --amber:#F5B225; --amber-d:#C1850A; --pink:#EC5C8D;
+  --sun:#F5B225; --yes:#3E8E26; --no:#E0483C;
+  --sh:0 2px 0 rgba(29,40,70,.06), 0 10px 30px -12px rgba(29,40,70,.22);
+  --sh-lg:0 4px 0 rgba(29,40,70,.06), 0 30px 60px -20px rgba(29,40,70,.35);
+  --head:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;
+  --body:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;
+  --c:var(--blue); --cs:#ECF5FC; --fs:1;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600}
+button{font-family:inherit;color:inherit;font-size:inherit}
+.hidden{display:none!important}
+.g-read{--c:var(--coral);--cd:var(--coral-d);--cs:#FFF2EA}
+.g-vocab{--c:var(--green);--cd:var(--green-d);--cs:#F1F8E8}
+.g-explore{--c:var(--blue);--cd:var(--blue-d);--cs:#ECF5FC}
+.g-activities{--c:var(--purple);--cd:var(--purple-d);--cs:#F3F0FD}
+.g-comp{--c:var(--amber);--cd:var(--amber-d);--cs:#FFF7E6}
+.g-intro{--c:var(--teal);--cd:var(--teal-d);--cs:#E9F8F6}
+.g-books{--c:var(--ink);--cd:#000;--cs:#E7EDF5}
+
+/* ---------- frame: one dark bar with every teacher control (as Grammar Works) ---------- */
+#app{display:grid;grid-template-rows:auto 1fr;height:100vh}
+.tbar{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--ink);color:#fff;z-index:9;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tbar::-webkit-scrollbar{display:none}
+.tbar .ttl{min-width:150px;max-width:min(26vw,320px);flex:0 1 auto}
+.tbar h2{margin:0;font-size:clamp(16px,1.4vw,21px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.tbar .sup{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap}
+.tbar .sup i{width:9px;height:9px;border-radius:3px;background:var(--c);display:inline-block}
+.tabs{display:inline-flex;background:rgba(255,255,255,.1);border-radius:999px;padding:4px;gap:3px;flex:none}
+.tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;font-weight:900;color:rgba(255,255,255,.72);white-space:nowrap;cursor:pointer;font-family:var(--body);font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.tabs button i{width:9px;height:9px;border-radius:3px;display:inline-block}
+.tabs button.on{background:#fff;color:var(--ink)}
+.tbar .sep{width:1px;height:28px;background:rgba(255,255,255,.22);flex:none}
+.tctl{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.tb2{height:44px;min-width:44px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;flex:none;border:0;cursor:pointer;font-family:var(--body);font-size:15px;transition:transform .1s,background .15s;white-space:nowrap}
+.tb2:hover{background:rgba(255,255,255,.22)}
+.tb2:active{transform:translateY(2px)}
+.tb2:disabled{opacity:.35}
+.tb2.go{background:var(--coral);box-shadow:0 3px 0 var(--coral-d)}
+.tb2.go:hover{background:#FF9256}
+.tb2.rev{background:var(--sun);color:#4a3200;box-shadow:0 3px 0 #d39a16}
+.tb2.on{background:var(--sun);color:#4a3200}
+.tb2.frz{background:#3D6FE0}.tb2.lst{background:var(--coral)}
+.prog{font-weight:900;font-size:14px;color:rgba(255,255,255,.7);white-space:nowrap}
+.ib{height:44px;min-width:44px;padding:0 13px;border-radius:999px;border:2.5px solid var(--line);background:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);font-weight:800;cursor:pointer;font-family:var(--body);font-size:15px}
+.ib:hover{border-color:var(--ink)}
+.ib.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:1500px){.tbar .ttl{display:none}}
+@media (max-width:1280px){.tbar .tb2:not(.go):not(.rev) .lbl{display:none}.tabs button{padding:8px 11px;font-size:14px}}
+@media (max-width:980px){.tabs button span{display:none}}
+.tb{border:0;background:#E7EDF5;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:.92rem;white-space:nowrap;font-family:var(--body)}
+.tb:hover{background:#E7EDF5}
+.tb.on{background:var(--ink);color:#fff}
+.pop{position:fixed;z-index:70;background:#fff;border-radius:18px;box-shadow:var(--sh-lg);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:230px;border:3px solid var(--line)}
+.pop button{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:12px;font-weight:800;text-align:left;color:var(--ink);background:none;border:0;cursor:pointer;font-family:var(--body);font-size:15px}
+.pop button:hover{background:#E7EDF5}
+.pop .row2{display:flex;gap:6px}
+.pop .row2 button{flex:1;justify-content:center;background:#F7F1E7}
+
+.stage{position:relative;overflow:auto;padding:22px max(3vw,72px) 22px 3vw}
+.pen{position:absolute;left:0;top:0;width:100%;pointer-events:none;touch-action:none;z-index:5}
+.pen.on{pointer-events:auto;cursor:crosshair}
+.pentools{display:none;align-items:center;gap:4px;background:rgba(255,255,255,.1);border-radius:999px;padding:3px 6px}
+body.penon .pentools{display:inline-flex}
+body.penon #tabs{display:none}
+.pentools .pc{width:34px;height:34px;border-radius:50%;border:3px solid transparent;background:rgba(255,255,255,.12);display:grid;place-items:center;cursor:pointer;padding:0;font-size:16px}
+.pentools .pc i{width:20px;height:20px;border-radius:50%;display:block;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.pentools .pc.on{border-color:#FFC34D}
+#penBtn.on{background:#FFC34D;color:#17212E}
+.penbar{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:31;display:flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:9px 14px;box-shadow:var(--sh-lg)}
+.penbar button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;display:grid;place-items:center;background:none;cursor:pointer}
+.penbar button i{width:24px;height:24px;border-radius:50%;display:block}
+.penbar button.on{border-color:var(--ink)}
+.penbar .wide{width:auto;border-radius:999px;padding:0 14px;font-weight:800;border:2.5px solid var(--line);font-family:var(--body)}
+.spotov{position:fixed;inset:0;z-index:88;background:rgba(255,247,236,.97);overflow:auto;display:flex;justify-content:center;padding:30px}
+.spotov .in{width:min(1300px,100%);background:#fff;border-radius:28px;padding:26px;box-shadow:var(--sh-lg);border:6px solid var(--sun);margin:auto 0;font-size:1.15em}
+.startov{position:fixed;inset:0;z-index:95;background:rgba(15,61,69,.92);display:grid;place-items:center;padding:20px}
+.startov .in{background:#fff;border-radius:30px;padding:30px;max-width:760px;width:100%;box-shadow:var(--sh-lg);text-align:center}
+.startov h2{font-size:2rem;margin:0 0 6px}
+.startov .ch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+@media(max-width:640px){.startov .ch{grid-template-columns:1fr}}
+.startov .ch button{border:0;cursor:pointer;border-radius:22px;padding:22px 18px;text-align:left;color:#fff;font-family:var(--body);font-weight:700;font-size:15px;box-shadow:0 6px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;gap:6px}
+.startov .ch button b{font-family:var(--head);font-weight:600;font-size:1.5rem}
+.startov .ch .em{font-size:2.2rem}
+.books{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start;max-width:1500px;margin:0 auto}
+@media(max-width:900px){.books{grid-template-columns:1fr}}
+.books .blist{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:12px;position:sticky;top:0}
+.books .blist h4{margin:10px 6px 6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-family:var(--body);font-weight:900}
+.books .bitem{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:12px;font-weight:800;cursor:pointer;font-family:var(--body);font-size:15px;color:var(--ink)}
+.books .bitem:hover{background:#F7F1E7}
+.books .bitem.on{background:var(--ink);color:#fff}
+.books .bbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.books .paper{background:#fff;border-radius:10px;box-shadow:var(--sh-lg);padding:34px 40px;max-width:900px}
+.printmodal{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;background:rgba(22,32,64,.6)}
+.printmodal .mcard{width:min(540px,100%);background:#fff;border-radius:26px;padding:26px;box-shadow:var(--sh-lg)}
+.printmodal .mrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.printmodal .mrow .ib{flex:1 1 140px}
+.slide{max-width:1500px;margin:0 auto;font-size:calc(clamp(17px,1.55vw,30px) * var(--fs));animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide h1{font-size:2.1em;margin:.1em 0 .4em;font-weight:900;line-height:1.15}
+.slide h2{font-size:1.5em;margin:.2em 0 .6em;font-weight:900;display:flex;align-items:center;gap:.4em}
+.slide h2 .ic{width:1.7em;height:1.7em;border-radius:.5em;background:var(--c);color:#fff;display:grid;place-items:center;font-size:.8em;flex:0 0 auto}
+.slide .lead{color:var(--muted);font-weight:700;margin:-.4em 0 1em}
+
+.bottombar-old{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-top:2px solid var(--line)}
+.nav-old{border:0;cursor:pointer;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;font-size:1.5rem;font-weight:900;box-shadow:0 4px 0 var(--cd)}
+.nav:active{transform:translateY(2px);box-shadow:0 2px 0 var(--cd)}
+.nav:disabled{opacity:.35}
+.dots{flex:1;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dot{width:12px;height:12px;border-radius:50%;border:0;background:#CCD6E2;cursor:pointer;padding:0}
+.dot.on{background:var(--c);transform:scale(1.35)}
+.dots.many .dot{width:9px;height:9px}
+.count{font-weight:900;color:var(--muted);min-width:70px;text-align:center}
+
+/* ---------- common blocks ---------- */
+.card{background:#fff;border-radius:24px;padding:1em 1.2em;box-shadow:0 6px 22px rgba(31,37,68,.09);margin-bottom:.8em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.8em}
+.badge{display:inline-block;border-radius:999px;padding:.12em .7em;font-size:.7em;font-weight:900;background:var(--c);color:#fff;vertical-align:middle;margin-right:.4em}
+.num{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--c);color:#fff;font-weight:900;font-size:.8em;margin-right:.5em;flex:0 0 auto}
+.qrow{display:flex;align-items:flex-start;gap:.3em}
+.ans{margin-top:.5em;border-radius:14px;background:#F1F8E8;color:#14532d;padding:.5em .8em;font-weight:700;font-size:.85em;display:none}
+.ans::before{content:"✔ ";}
+body.answers .ans, .ans.show{display:block}
+.revealbtn{border:0;background:#EDF1F7;border-radius:999px;padding:.25em .8em;font-weight:800;cursor:pointer;font-size:.72em;margin-top:.4em}
+body.answers .revealbtn{display:none}
+.big-btn{border:0;cursor:pointer;border-radius:999px;padding:.5em 1.1em;font-weight:900;background:var(--c);color:#fff;box-shadow:0 4px 0 var(--cd);font-size:.85em}
+.big-btn.alt{background:#EDF1F7;color:var(--ink);box-shadow:0 4px 0 #CCD6E2}
+.row{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin:.6em 0}
+
+/* ---------- title ---------- */
+.titleslide{display:grid;place-items:center;min-height:70vh;text-align:center}
+.titleslide .meta{font-weight:800;color:var(--muted);font-size:1em}
+.titleslide h1{font-size:2.8em;margin:.2em 0}
+.objs{display:flex;flex-direction:column;gap:.5em;margin-top:1em;text-align:left}
+.obj{display:flex;gap:.6em;align-items:center;background:#fff;border-radius:999px;padding:.5em 1.1em .5em .5em;box-shadow:0 4px 16px rgba(31,37,68,.08);font-weight:800}
+.obj i{font-style:normal;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}
+.hw.hr{background:#ffa8a8;border-radius:5px}.hw.hb{background:#a9d2ff;border-radius:5px}.hw.hg{background:#b6ec8a;border-radius:5px}.hw.hy{background:#ffe066;border-radius:5px}
+.hlbar{display:inline-flex;align-items:center;gap:.35em;background:#fff;border-radius:999px;padding:.2em .5em .2em .8em;box-shadow:0 2px 8px rgba(31,37,68,.1);font-size:.72em;font-weight:800}
+.hlbar .sw{width:2em;height:2em;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #CCD6E2;cursor:pointer;padding:0;font-size:1em;background:#fff}
+.hlbar .sw.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
+.hlbar .sw.hr{background:#FF6B5B}.hlbar .sw.hb{background:#4a9cff}.hlbar .sw.hg{background:#4fc96a}.hlbar .sw.hy{background:#ffd43b}
+.hlbar .toolchip{box-shadow:none;background:#EDF1F7;font-size:1em}
+.ttools{display:flex;flex-wrap:wrap;align-items:center;gap:.25em;background:#fff;border-radius:16px;padding:.25em .4em;box-shadow:0 2px 8px rgba(31,37,68,.1);margin-bottom:.5em;font-size:.68em;width:fit-content;max-width:100%}
+.tt{border:0;border-radius:999px;padding:.35em .75em;font-weight:800;cursor:pointer;background:transparent;font-family:inherit;font-size:1em;color:var(--ink);white-space:nowrap}
+.tt:hover{background:#EDF1F7}.tt.on{background:var(--c);color:#fff}.tt.go{background:var(--c);color:#fff}
+.tsep{width:1px;align-self:stretch;background:var(--line);margin:0 .3em}
+.tlabel{font-size:1.1em;margin:0 .1em 0 .2em}
+.ttools .sw{width:1.7em;height:1.7em;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #CCD6E2;cursor:pointer;padding:0;font-size:.9em;background:#fff;margin:0 .05em}
+.ttools .sw.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.12)}
+.ttools .sw.hr{background:#FF6B5B}.ttools .sw.hb{background:#4a9cff}.ttools .sw.hg{background:#4fc96a}.ttools .sw.hy{background:#ffd43b}
+.choosebar{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:-.2em 0 .6em;font-weight:800;color:var(--muted);font-size:.7em;background:var(--cs);border-radius:14px;padding:.35em .6em;width:fit-content;max-width:100%}
+.choosebar.hidden{display:none}
+.choosebar .tt{background:#fff}.choosebar .tt.go{background:var(--c)}
+.choosebar .toolchip{font-size:.85em}
+.choosing .ptext{cursor:pointer;outline:2px dashed #C9D4E0;outline-offset:2px}
+.choosing .ptext:hover{outline-color:var(--c)}
+.choosing .ptext.infocus{outline:3px solid var(--c)}
+.choosing .ptext.infocus .pn::after{content:" ✓";color:var(--c);font-weight:900}
+.hlmode .hw{cursor:pointer}.hlmode .hw:hover{outline:2px dashed var(--c);border-radius:5px}
+.ptext.infocus{box-shadow:inset 6px 0 0 var(--c);background:var(--cs)}
+.focusing .ptext.outfocus{opacity:.3}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .8em;margin-bottom:.5em}.rhead .ttools,.rhead .rkey{margin:0}
+.rkey{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .6em;margin-bottom:.5em;font-size:.75em}
+.rkey small{color:var(--muted);font-weight:700;margin-right:.8em}
+.rpill{display:inline-block;border-radius:999px;padding:.15em .7em;font-weight:900;color:#fff;white-space:nowrap;font-size:.8em}
+.r-echo{--rc:#16a34a;--rs:#F1F8E8}.r-choral{--rc:#8b5cf6;--rs:#F3F0FD}.r-teacher{--rc:#64748b;--rs:#EDF1F7}
+.r-A{--rc:#2563eb;--rs:#ECF5FC}.r-B{--rc:#ea580c;--rs:#fff0e6}.r-both{--rc:#8b5cf6;--rs:#F3F0FD}
+.rpill[class*="r-"]{background:var(--rc)}
+.tt.rp.on{background:var(--rc);color:#fff}
+.script{background:repeating-linear-gradient(#FCFDFF,#FCFDFF 1.95em,#DDE4EC 1.95em,#DDE4EC 2em);border-radius:24px;padding:.8em 1.2em 1em 1.2em;border:3px dashed var(--line);box-shadow:inset 0 0 0 6px #FCFDFF}
+.pbreak{font-size:.7em;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:.6em 0 .2em}
+.sline{display:grid;grid-template-columns:auto 1fr;gap:.7em;align-items:start;padding:.45em .7em;border-radius:16px;margin:.25em 0;background:#ffffffcc;border-left:8px solid var(--rc);cursor:pointer;opacity:.22;filter:grayscale(.6);transition:all .15s;line-height:1.55}
+.sline .rpill{margin-top:.25em}
+.sline.now{opacity:1;filter:none;background:var(--rs);transform:scale(1.03);box-shadow:0 0 0 4px var(--rc),0 10px 26px rgba(31,37,68,.2);margin:.6em 0;font-weight:800}
+.sline.now .st{font-size:1.25em}
+.sline .st{font-size:1.1em}
+.lineno{font-weight:900;color:var(--muted)}
+.rnav{position:sticky;bottom:0;justify-content:space-between;margin-top:.8em;padding:.5em 0;background:linear-gradient(transparent,var(--bg,#F7F9FC) 35%);z-index:2}
+.chooser p{line-height:2.1;margin:.4em 0}
+.chooser .pn{margin-right:.5em}
+.sent{border-radius:8px;padding:.1em .15em;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sent:hover{outline:2px dashed var(--c)}
+.sent[class*="r-"]{background:var(--rs);box-shadow:inset 0 -3px 0 var(--rc)}
+.refgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1em;align-items:start}
+@media(max-width:900px){.refgrid{grid-template-columns:1fr}}
+.reftext{background:#fff;border-radius:22px;padding:.8em 1em;box-shadow:0 6px 20px rgba(31,37,68,.08);font-size:.85em;max-height:70vh;overflow:auto;border-top:6px solid var(--c)}
+.reftext .rt-h{font-weight:900;color:var(--c);margin-bottom:.4em}
+.reftext .ptext{cursor:default}
+.rq.now{border:3px solid var(--c);font-size:1.3em;padding:1em 1.2em}
+.ladder .rung+.rung::before{content:"⬇";position:absolute;top:-.95em;left:50%;transform:translateX(-50%);font-size:.8em;color:var(--c)}
+.lessonfriendly{max-width:62em;margin:0 auto}
+.whatis{background:#fff;border-radius:22px;padding:.7em 1.1em;font-weight:800;box-shadow:0 4px 16px rgba(31,37,68,.08);margin:.6em auto 0;max-width:40em;color:var(--ink)}
+.dogrid{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:.5em;margin-top:1em;font-size:.82em}
+@media(max-width:700px){.dogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dogrid div{background:#fff;border-radius:18px;padding:.7em .6em;font-weight:900;box-shadow:0 4px 14px rgba(31,37,68,.08);border-bottom:5px solid var(--c);text-align:center;line-height:1.25}
+.dogrid div i{display:block;font-style:normal;font-size:1.8em;margin-bottom:.15em}
+.fsctl{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:4px;background:#17212E;border-radius:999px;padding:4px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.fsctl button{border:0;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:900;font-size:16px;min-width:46px;height:40px;cursor:pointer;font-family:inherit}
+.fsctl button:hover{background:rgba(255,255,255,.25)}
+.fsctl span{color:#C9D4E0;font-weight:800;font-size:13px;align-self:center;min-width:44px;text-align:center}
+.opt.picked{outline:4px solid var(--c);outline-offset:2px}
+.lvlisten{position:fixed;left:14px;bottom:14px;z-index:62;border:0;border-radius:999px;background:#17212E;color:#fff;font-weight:900;font-size:18px;padding:12px 20px;box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px}
+.lvlisten.on{background:#2E9BE0;animation:lvp 1.4s infinite}
+@keyframes lvp{50%{transform:scale(1.06)}}
+.lvjoin{position:fixed;right:14px;bottom:14px;z-index:62;border:0;border-radius:18px;background:#fff;color:#17212E;font-weight:900;font-size:16px;padding:8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.lvjoin small{font-size:12px;color:var(--muted);font-weight:800}
+.lvlisten.hidden,.lvjoin.hidden{display:none}
+body.panel .lvjoin{right:calc(min(40vw,640px) + 30px)}
+.flash{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:99;background:#17212E;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.placebar{position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:90;background:#fff;border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2);display:flex;align-items:center;gap:8px;font-weight:800;border:3px solid #FFC34D;max-width:94vw;flex-wrap:wrap}
+.placebar button{border:0;border-radius:999px;padding:7px 14px;font-weight:900;cursor:pointer;font-family:inherit;background:#EDF1F7}
+.placebar button[data-a=go]{background:#FF7A3D;color:#fff}
+.rows{display:flex;flex-direction:column;gap:.35em}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6em;align-items:center;background:#fff;border-radius:16px;padding:.45em .6em .45em .9em;border-left:8px solid var(--rc,#CCD6E2);box-shadow:0 2px 8px rgba(31,37,68,.06)}
+.rrow.off{opacity:.55}
+.rrow .st{line-height:1.45}
+.seg{display:inline-flex;gap:.25em;flex-wrap:wrap;justify-content:flex-end;font-size:.62em}
+.seg button{border:2px solid #DDE4EC;background:#fff;border-radius:999px;padding:.35em .7em;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap;color:var(--ink)}
+.seg button.on{background:var(--rc,#64748b);border-color:var(--rc,#64748b);color:#fff}
+.seg button:not([class*="r-"]).on{background:#8795A6;border-color:#8795A6}
+.stagechip{display:inline-flex;align-items:center;gap:.5em;background:var(--c);color:#fff;border-radius:999px;padding:.25em .9em;font-weight:900;font-size:.72em;margin:0 .5em .5em 0;box-shadow:0 3px 0 var(--cd)}
+.stagechip b{background:rgba(255,255,255,.25);border-radius:999px;padding:0 .5em}
+.lessonno{display:inline-block;font-weight:900;color:var(--muted);background:#fff;border-radius:999px;padding:.2em .9em;box-shadow:0 2px 8px rgba(31,37,68,.08);margin-bottom:.4em}
+.stagelist{list-style:none;padding:0;margin:1em auto 0;display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;max-width:46em;counter-reset:st}
+.stagelist li{counter-increment:st;background:#fff;border-radius:14px;padding:.45em .9em;font-weight:800;box-shadow:0 2px 8px rgba(31,37,68,.08);border-bottom:4px solid var(--c);text-align:left}
+.stagelist li::before{content:counter(st);display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--c);color:#fff;margin-right:.45em;font-size:.85em}
+.extract{font-weight:800;color:var(--muted);margin-top:.8em}
+/* ---- fluency progress check ---- */
+.rub{width:100%;border-collapse:separate;border-spacing:0 8px}
+.rub td,.rub th{padding:.55em .7em;text-align:left;vertical-align:top}
+.rub th{font-family:var(--head);font-weight:600;color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.04em}
+.rub tbody tr{background:var(--cs)}
+.rub tbody td:first-child{border-radius:14px 0 0 14px;font-weight:900;color:var(--c);white-space:nowrap}
+.rub tbody td:last-child{border-radius:0 14px 14px 0}
+.scale{display:flex;gap:5px}
+.scale i{width:1.5em;height:1.5em;border-radius:50%;border:2.5px solid var(--c);display:grid;place-items:center;font-size:.8em;font-weight:900;color:var(--c);font-style:normal;cursor:pointer}
+.scale i.on{background:var(--c);color:#fff}
+.trickyrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:.5em}
+.trickyrow .tw{background:#fff;border:2.5px solid var(--c);border-radius:999px;padding:.3em .9em;font-weight:900}
+/* ---- stop and think ---- */
+.stopcard{display:flex;gap:14px;align-items:flex-start}
+.stopcard .stopn{flex:0 0 auto;width:2.2em;height:2.2em;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900}
+.stopafter{font-style:italic;color:var(--muted);font-weight:700}
+/* ---- question ladder ---- */
+.qlad{counter-reset:rung}
+.qrung{display:flex;gap:12px;align-items:flex-start;background:var(--cs);border-radius:16px;padding:.7em .9em;margin-bottom:8px;position:relative}
+.qrung .lvl{flex:0 0 auto;background:var(--c);color:#fff;border-radius:999px;padding:.2em .8em;font-weight:900;font-size:.82em;white-space:nowrap}
+.qrung:nth-child(2){margin-left:0}.qrung:nth-child(3){margin-left:1.2em}.qrung:nth-child(4){margin-left:2.4em}.qrung:nth-child(5){margin-left:3.6em}
+@media(max-width:760px){.qrung{margin-left:0!important}}
+/* ---- how the text is built ---- */
+.jobtable .job{font-weight:900;color:var(--c)}
+.devchip{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:.15em .7em;font-weight:900;margin-right:.4em}
+/* ---- cross-curricular ---- */
+.subjcard{border-left:7px solid var(--c)}
+.subjname{font-family:var(--head);font-weight:600;font-size:1.25em;color:var(--c)}
+.enqq{background:var(--cs);border-radius:18px;padding:.8em 1em;font-weight:900;font-size:1.15em;border-left:8px solid var(--c);margin:.5em 0}
+/* ---- which summary is best ---- */
+.sumpick{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))}
+.sumcard{background:#fff;border:3px solid var(--line);border-radius:18px;padding:1em;cursor:pointer;text-align:left;font:inherit;position:relative;transition:transform .1s}
+.sumcard:hover{transform:translateY(-3px);border-color:var(--c)}
+.sumcard .lt{position:absolute;top:-.7em;left:.8em;background:var(--c);color:#fff;border-radius:999px;width:1.9em;height:1.9em;display:grid;place-items:center;font-weight:900}
+.sumcard.marked{border-color:var(--c);background:var(--cs)}
+.sumcard.good{border-color:var(--yes);background:#EDF7E9}
+.sumcard.bad{border-color:var(--no);background:#FDEDEC}
+.sumcard .vd{font-weight:900;margin-top:.6em;display:none}
+.sumcard.good .vd,.sumcard.bad .vd{display:block}
+.bigq{font-size:1.5em;font-weight:900;background:#fff;border-radius:22px;padding:.8em 1em;box-shadow:0 6px 20px rgba(31,37,68,.1);border-left:8px solid var(--c);margin:.4em 0 .8em}
+.divider{display:grid;place-items:center;min-height:68vh;text-align:center}
+.divider .bigicon{font-size:4em;width:1.8em;height:1.8em;border-radius:.45em;display:grid;place-items:center;background:var(--c);margin:0 auto .3em;box-shadow:0 8px 0 var(--cd)}
+.divider h1{font-size:2.6em;margin:.1em 0}
+.divider p{font-weight:800;font-size:1.2em;color:var(--muted);max-width:30em;margin-left:auto;margin-right:auto}
+
+/* ---------- reading text ---------- */
+.textwrap{background:#fff;border-radius:28px;padding:1.1em 1.6em 1.3em;box-shadow:0 8px 28px rgba(31,37,68,.1)}
+.textwrap h1{font-size:1.6em;margin:.1em 0 .5em}
+.ptext{display:flex;gap:.8em;margin-bottom:.65em;line-height:1.75;border-radius:14px;padding:.15em .3em;transition:opacity .2s, background .2s;cursor:pointer}
+.ptext .pn{flex:0 0 2.2em;font-size:.6em;font-weight:900;color:#9AA8B8;padding-top:.65em;text-align:right}
+.ptext .body{flex:1}
+.ptext h3{margin:.2em 0;font-size:1.15em}
+.ptext ul,.ptext ol{margin:.1em 0;padding-left:1.4em}
+.spot .ptext{opacity:.18}
+.spot .ptext.lit{opacity:1;background:#fffbe6}
+.gw{text-decoration:underline dotted 3px;text-decoration-color:var(--c);text-underline-offset:5px;cursor:help}
+.hl-spell .sw{background:#ffe9a8;border-radius:6px;padding:0 .1em}
+.stress{font-weight:900;color:#C24A0C}
+.pause{color:var(--blue);font-weight:900;padding:0 .15em}
+.up{color:#16a34a;font-weight:900}
+.down{color:#9333ea;font-weight:900}
+.slow{background:#e0f2fe;border-radius:6px;padding:0 .15em;border-bottom:3px solid #38bdf8}
+.texttools{display:flex;gap:.5em;flex-wrap:wrap;margin-bottom:.7em}
+.toolchip{border:0;border-radius:999px;padding:.35em .9em;font-weight:800;cursor:pointer;background:#fff;box-shadow:0 2px 8px rgba(31,37,68,.1);font-size:.72em}
+.toolchip.on{background:var(--c);color:#fff}
+.key{display:flex;gap:1em;flex-wrap:wrap;font-size:.7em;font-weight:800;margin:.2em 0 .6em}
+.popdef{position:fixed;z-index:60;background:var(--ink);color:#fff;border-radius:16px;padding:.7em 1em;max-width:360px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:clamp(15px,1.2vw,22px)}
+.popdef b{display:block;color:#ffd166}
+
+/* text marking */
+.w{border-radius:6px;cursor:pointer;padding:0 .05em}
+.markbar{display:flex;gap:.5em;flex-wrap:wrap;margin:.4em 0 .8em}
+.mk{border:3px solid var(--mc);background:#fff;border-radius:16px;padding:.4em .8em;cursor:pointer;font-weight:800;text-align:left;font-size:.78em;max-width:22em}
+.mk.on{background:var(--mc);color:#fff}
+.mk small{display:block;font-weight:700;opacity:.85}
+
+/* two-column margin */
+.margin{display:grid;grid-template-columns:1.6fr 1fr;gap:.6em 1em;align-items:start}
+.margin .mtext{background:#fff;border-radius:18px;padding:.6em .9em;line-height:1.7;box-shadow:0 4px 14px rgba(31,37,68,.07)}
+.margin .mq{border-left:5px solid var(--c);background:var(--cs);border-radius:0 18px 18px 0;padding:.5em .8em;font-weight:800;font-size:.9em}
+.margin .mq .qf{display:block;font-weight:700;color:var(--muted);font-size:.85em;margin-bottom:.2em}
+
+/* flip cards */
+.flip{perspective:1200px;cursor:pointer;min-height:9em}
+.flip .in{position:relative;width:100%;height:100%;min-height:9em;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:24px;padding:.9em 1em;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 20px rgba(31,37,68,.1)}
+.flip .f{background:var(--c);color:#fff;align-items:center;text-align:center}
+.flip .f b{font-size:1.6em}
+.flip .f small{opacity:.85;font-weight:700;font-size:.65em;margin-top:.4em}
+.flip .b{background:#fff;transform:rotateY(180deg);font-size:.78em;gap:.3em;overflow:auto}
+.flip .b em{color:var(--muted);font-weight:700}
+
+/* table */
+table.t{width:100%;border-collapse:separate;border-spacing:0 .5em}
+table.t td,table.t th{padding:.6em .9em;text-align:left;vertical-align:top;background:#fff}
+table.t th{background:var(--c);color:#fff;font-weight:900}
+table.t tr td:first-child,table.t tr th:first-child{border-radius:16px 0 0 16px}
+table.t tr td:last-child,table.t tr th:last-child{border-radius:0 16px 16px 0}
+table.t td.ln{font-weight:800;width:55%;font-style:italic}
+
+/* cloze */
+.clozetext{background:#fff;border-radius:24px;padding:1em 1.4em;line-height:2.3;box-shadow:0 6px 20px rgba(31,37,68,.08)}
+.gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--c);text-align:center;cursor:pointer;border-radius:8px 8px 0 0;padding:0 .3em;line-height:1.5;background:var(--cs);font-weight:800}
+.gap.ok{background:#dcfce7;border-color:#16a34a}
+.gap.no{background:#fee2e2;border-color:#dc2626}
+.bank{display:flex;flex-wrap:wrap;gap:.5em;margin:.8em 0}
+.wchip{border:0;background:#fff;border-radius:999px;padding:.35em .9em;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #CCD6E2, 0 0 0 3px var(--c) inset}
+.wchip.sel{background:var(--c);color:#fff}
+.wchip.used{opacity:.3}
+
+/* sequencing */
+.seq{display:flex;flex-direction:column;gap:.5em}
+.seqcard{display:flex;align-items:center;gap:.6em;background:#fff;border-radius:18px;padding:.55em .9em;box-shadow:0 4px 14px rgba(31,37,68,.08);cursor:pointer;font-weight:700;border:3px solid transparent}
+.seqcard.sel{border-color:var(--c);background:var(--cs)}
+.seqcard.ok{border-color:#16a34a}
+.seqcard.no{border-color:#dc2626}
+.seqcard .mv{margin-left:auto;display:flex;gap:.3em}
+.seqcard .mv button{border:0;background:#EDF1F7;border-radius:50%;width:1.8em;height:1.8em;cursor:pointer;font-weight:900}
+
+/* mcq */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7em;margin-top:.8em}
+.opt{border:0;text-align:left;background:#fff;border-radius:20px;padding:.7em 1em;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #CCD6E2, 0 0 0 3px #DDE4EC inset;font-size:.95em}
+.opt .l{display:inline-grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--c);color:#fff;margin-right:.5em}
+.opt.right{background:#dcfce7;box-shadow:0 4px 0 #16a34a, 0 0 0 3px #16a34a inset}
+.opt.wrong{background:#fee2e2;box-shadow:0 4px 0 #dc2626, 0 0 0 3px #dc2626 inset}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:.9em;position:relative;padding:0 1.2em}
+.ladder::before,.ladder::after{content:"";position:absolute;top:-.3em;bottom:-.3em;width:.45em;background:#C9D4E0;border-radius:6px}
+.ladder::before{left:0}.ladder::after{right:0}
+.rung{background:#fff;border-radius:16px;padding:.5em .9em;box-shadow:0 4px 14px rgba(31,37,68,.08);position:relative;z-index:1;border-left:6px solid var(--c)}
+.rung b{display:block;font-size:.7em;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.rung .blank{color:#9AA8B8;font-style:italic}
+
+/* stems */
+.stem{display:inline-block;background:var(--cs);border-radius:16px 16px 16px 4px;padding:.25em .8em;margin:.3em .3em 0 0;font-weight:800;font-size:.8em;border:2px solid var(--c)}
+
+/* matrix */
+.matrix{display:grid;grid-template-columns:auto auto auto;gap:.4em;align-items:center;justify-content:start;margin:.5em 0}
+.matrix .col{display:flex;flex-direction:column;gap:.3em}
+.matrix .pre,.matrix .suf{background:var(--cs);border:2px solid var(--c);border-radius:999px;padding:.15em .7em;font-weight:900;text-align:center}
+.matrix .root{background:var(--c);color:#fff;border-radius:18px;padding:.6em 1.1em;font-weight:900;font-size:1.3em}
+
+/* record sheet */
+.stars{display:flex;gap:.25em}
+.stars span{width:1.3em;height:1.3em;border-radius:50%;border:3px solid var(--c);display:inline-block;cursor:pointer}
+.stars span.on{background:var(--c)}
+
+/* overlays */
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(420px,92vw);background:#fff;z-index:70;box-shadow:10px 0 40px rgba(0,0,0,.2);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.right{left:auto;right:0;transform:translateX(105%)}
+.drawer.open{transform:none}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--line);font-weight:900;font-size:1.1rem}
+.drawer .list{overflow:auto;padding:10px 12px 20px}
+.dl-sec{margin:12px 6px 6px;font-weight:900;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.dl-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left;font-weight:800}
+.dl-item:hover{background:#EDF1F7}
+.dl-item.on{background:var(--cs)}
+.dl-item .sw{width:12px;height:12px;border-radius:50%;background:var(--c);flex:0 0 auto}
+.ws{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px}
+.ws:hover{background:#F4F7FB}
+.ws input{width:20px;height:20px;accent-color:var(--blue)}
+.ws label{flex:1;font-weight:800;cursor:pointer}
+.ws label small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.ws button{border:0;background:#EDF1F7;border-radius:999px;padding:6px 10px;font-weight:800;cursor:pointer;font-size:.8rem}
+.scrim{position:fixed;inset:0;background:rgba(31,37,68,.35);z-index:65}
+.timer{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:55;background:var(--ink);color:#fff;border-radius:999px;padding:10px 22px;font-family:var(--head);font-weight:600;font-size:2.2rem;box-shadow:var(--sh-lg);display:flex;align-items:center;gap:12px;cursor:pointer}
+.timer.done{background:var(--no);animation:tpulse 1s infinite}
+@keyframes tpulse{50%{transform:translateX(-50%) scale(1.05)}}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.timerpick{position:fixed;right:16px;top:66px;z-index:75;background:#fff;border-radius:22px;padding:14px;box-shadow:0 14px 40px rgba(0,0,0,.25);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.timerpick button{border:0;border-radius:14px;padding:12px 14px;font-weight:900;background:#EDF1F7;cursor:pointer}
+.sheetview{position:fixed;inset:0;z-index:80;background:#3C4857;overflow:auto;padding:30px}
+.sheetview .closebar{position:sticky;top:0;display:flex;justify-content:flex-end;gap:10px;margin-bottom:10px;z-index:2}
+.paper{background:#fff;max-width:900px;margin:0 auto 30px;padding:40px 48px;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.3);font-size:1.15rem}
+
+/* ---------- live answers ---------- */
+body.lv .tabs button span{display:inline;font-size:12px}
+body.lv .tabs button{padding:7px 9px}
+.tb2.keep .lbl{display:inline!important}
+body.lv .tbar .tb2:not(.go) .lbl{display:none}
+body.lv .topbar .t{max-width:18vw}
+.lv-code{background:#fff!important;color:var(--ink)!important;letter-spacing:.08em;font-weight:900}
+.lv-count{font-weight:900;color:rgba(255,255,255,.7);font-size:.85rem;white-space:nowrap}
+#lvAnsN{background:var(--c);color:#fff;border-radius:999px;padding:0 7px;font-size:.8rem}
+#lvAnsN:empty{display:none}
+.tb.frz{background:#1e3a8a;color:#fff}.tb.lst{background:var(--coral);color:#fff}
+body.panel .stage{padding-right:calc(min(40vw,640px) + 30px)}
+.anspanel{position:fixed;right:14px;top:74px;bottom:86px;width:min(40vw,640px);z-index:40;background:#fff;border-radius:26px;box-shadow:0 10px 40px rgba(31,37,68,.18);display:flex;flex-direction:column;overflow:hidden;border-top:6px solid var(--c)}
+.anspanel .ah{display:flex;align-items:center;gap:8px;padding:12px 14px 8px;font-weight:900;font-size:1.15rem}
+.anspanel .ah .sp{flex:1}
+.anspanel .qchips{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.anspanel .qchips button{border:0;border-radius:999px;padding:5px 11px;font-weight:900;background:#EDF1F7;cursor:pointer;font-size:.85rem}
+.anspanel .qchips button.on{background:var(--c);color:#fff}
+.anspanel .qtitle{padding:0 16px 8px;font-weight:800;color:var(--muted)}
+.anspanel .ab{flex:1;overflow:auto;padding:4px 14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;align-content:start}
+.acard{background:var(--cs);border-radius:18px;padding:10px 14px;cursor:pointer;border:3px solid transparent;font-size:clamp(16px,1.35vw,26px)}
+.acard:hover{border-color:var(--c)}
+.acard .who{font-size:.72em;font-weight:900;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acard .tx{font-weight:800;margin-top:3px;white-space:pre-wrap;word-break:break-word}
+.acard.pop{animation:cardpop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardpop{0%{transform:scale(.3) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}
+.acard .qn{background:var(--c);color:#fff;border-radius:999px;padding:0 7px}
+.acard .ag{border-radius:999px;padding:0 7px;background:#dcfce7;color:#3E7D22}.acard .ag.dis{background:#fff1d6;color:#a16207}
+body.nonames .acard .nm{display:none}
+.anspanel .wait{grid-column:1/-1;text-align:center;color:var(--muted);font-weight:800;padding:30px 10px}
+.anspanel .bars{grid-column:1/-1}
+.ansbig{position:fixed;inset:0;z-index:90;background:rgba(31,37,68,.6);display:grid;place-items:center;padding:30px}
+.ansbig .in{background:#fff;border-radius:30px;padding:34px 40px;max-width:min(1100px,92vw);max-height:86vh;overflow:auto;font-size:clamp(24px,2.6vw,46px);font-weight:800;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:10px solid var(--c)}
+.ansbig .q{font-size:.55em;color:var(--muted);margin-bottom:.4em}
+.ansbig .nm{font-size:.5em;color:var(--c);margin-top:.6em}
+.lvqr{position:fixed;inset:0;z-index:95;background:rgba(31,37,68,.6);display:grid;place-items:center}
+.lvqr .in{background:#fff;border-radius:30px;padding:30px;text-align:center}
+.lvqr .code{font-size:clamp(3rem,8vw,6rem);font-weight:900;letter-spacing:.15em;color:var(--blue-d)}
+.lvqr svg{width:min(50vh,400px);height:auto}
+
+.howto{display:inline-block;background:#fff;border-radius:16px;padding:.35em .9em;font-weight:800;color:var(--muted);font-size:.78em;margin-bottom:.6em;box-shadow:0 2px 8px rgba(31,37,68,.08);border-left:5px solid var(--c)}
+/* ---------- whole-text overlay ---------- */
+.pbtn{border:0;cursor:pointer;background:#EDF1F7!important;color:var(--muted)!important}
+.pbtn:hover{background:var(--c)!important;color:#fff!important}
+.textov{position:fixed;inset:0;z-index:85;background:rgba(31,37,68,.55);display:flex;justify-content:center;padding:3vh 3vw}
+.textov .in{background:#fff;border-radius:28px;width:min(1200px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:8px solid var(--c)}
+.textov .tbar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:2px solid var(--line);font-size:1.15rem}
+#tovBody{position:relative;overflow:auto;padding:16px 28px 30px;font-size:calc(clamp(18px,1.7vw,32px) * var(--tfs,1) * var(--fs,1));line-height:1.75}
+#tovBody .ptext{cursor:default}
+#tovBody .ptext.hi{background:#fff3c4;box-shadow:0 0 0 3px #f59e0b inset}
+
+/* ---------- printable sheets ---------- */
+.sheet{font-size:12.5pt;line-height:1.5;color:#111}
+.sheet .sh-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #111;padding-bottom:6px;margin-bottom:12px;gap:20px}
+.sheet .sh-head h1{font-size:18pt;margin:0}
+.sheet .sh-head .nm{font-size:11pt;white-space:nowrap}
+.sheet h2{font-size:14pt;margin:14px 0 6px}
+.sheet .tag{font-size:9pt;font-weight:900;border:1.5px solid #111;border-radius:999px;padding:1px 8px;margin-right:6px}
+.sheet .lines{margin:4px 0 10px}
+.sheet .lines div{border-bottom:1px solid #999;height:28px}
+.sheet .box{border:2px solid #111;border-radius:12px;padding:8px 12px;margin:8px 0}
+.sheet table{width:100%;border-collapse:collapse;margin:6px 0}
+.sheet td,.sheet th{border:1.5px solid #333;padding:6px 8px;vertical-align:top;text-align:left}
+.sheet th{background:#eee}
+.sheet .p{display:flex;gap:10px;margin-bottom:8px}
+.sheet .p .pn{font-size:9pt;color:#777;width:22px;flex:0 0 auto;padding-top:3px}
+.sheet .wide{line-height:2.4}
+.sheet .gap{display:inline-block;min-width:90px;border-bottom:1.5px solid #111;background:none;line-height:1.3}
+.sheet .bank{border:2px dashed #111;border-radius:12px;padding:8px 12px;font-weight:700}
+.sheet .cut{border:2px dashed #555;border-radius:10px;padding:10px 12px;margin:6px 0;page-break-inside:avoid}
+.sheet .cards2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet .teacher{font-size:9pt;font-weight:900;background:#111;color:#fff;border-radius:999px;padding:2px 10px}
+.sheet .circle{display:inline-block;width:18px;height:18px;border:1.5px solid #111;border-radius:50%;vertical-align:middle;margin-right:6px}
+#printArea{display:none}
+body.pr4 #printArea,body.pr2 #printArea{gap:5mm;background:#fff}
+body.pr4 #printArea{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:193mm;height:276mm;overflow:hidden}
+body.pr2 #printArea{grid-template-columns:1fr 1fr;width:279mm;height:190mm;overflow:hidden}
+.pcopy{position:relative;overflow:hidden;border:1px dashed #c4c4c4;border-radius:2mm}
+.pinner{position:absolute;top:2mm;left:2mm;transform-origin:top left}
+@media screen{ body.measuring #printArea{display:grid;position:fixed;left:-20000px;top:0} }
+@media print{
+  @page{size:A4;margin:14mm}
+  body{overflow:visible;background:#fff}
+  .lvlisten,.lvjoin,.fsctl,#app,.drawer,.scrim,.timer,.timerpick,.sheetview,.popdef,.pop,.penbar,.spotov,.startov,.printmodal,.textov,.anspanel{display:none!important}
+  #printArea{display:block}
+  body.pr4 #printArea,body.pr2 #printArea{display:grid}
+  #printArea>.sheet{page-break-after:always}
+  #printArea>.sheet:last-child{page-break-after:auto}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="tbar">
+    <button class="tb2" id="menuBtn" title="All slides (M)">☰</button>
+    <div class="ttl"><div class="sup"><i></i><span id="tSec"></span></div><h2 id="tTitle"></h2></div>
+    <div class="tabs" id="tabs"></div>
+    <span class="sep"></span>
+    <div class="tctl">
+      <span id="liveBar" class="hidden" style="display:contents">
+        <button class="tb2 keep" id="lvTalk" title="Lock pupils' typing so pairs talk first. Press again to unlock.">🔒 <span class="lbl">Talk first</span></button>
+        <button class="tb2 keep" id="lvAns" title="Show or hide the answers pupils have sent to the board (L)">📥 <span class="lbl">Pupils' answers</span> <b id="lvAnsN"></b></button>
+        <span class="sep"></span>
+      </span>
+      <button class="tb2" id="prev" title="Previous (←)">‹ <span class="lbl">Back</span></button>
+      <button class="tb2 go" id="next" title="Next (→)"><span class="lbl">Next</span> ›</button>
+      <span class="prog" id="count"></span>
+      <button class="tb2" id="ansBtn" title="Show the answers (A)">👁 <span class="lbl">Answers</span></button>
+      <button class="tb2" id="textBtn" title="Show the whole text (R)">📖 <span class="lbl">Text</span></button>
+      <button class="tb2" id="penBtn" title="Write on the board">✏️ <span class="lbl">Write</span></button>
+      <button class="tb2" id="placeBtn" title="Save where you're up to, with your paragraph choices, reading parts and highlights">💾 <span class="lbl">Save</span></button>
+      <span class="pentools" id="penTools"></span>
+      <button class="tb2 hidden" id="liveBtn" title="Let pairs join on laptops or iPads">📡 <span class="lbl">Go live</span></button>
+      <button class="tb2" id="moreBtn" title="More: timer, pen, spotlight, text size">⋯</button>
+    </div>
+  </header>
+  <div class="fsctl" id="fsCtl" title="Text size"><button id="fsMinus" aria-label="Smaller text">A−</button><span id="fsPct">100%</span><button id="fsPlus" aria-label="Bigger text">A+</button></div>
+  <div class="stage" id="stage"><div class="slide" id="slide"></div><canvas class="pen" id="pen"></canvas></div>
+  <div class="hidden"><div id="dots"></div>
+    <button id="fsDown"></button><button id="fsUp"></button><button id="timerBtn"></button><button id="sheetsBtn"></button><button id="fullBtn"></button></div>
+</div>
+
+<div class="scrim hidden" id="scrim"></div>
+<div class="drawer" id="menu"><header>Lesson slides <button class="tb" data-close>✕</button></header><div class="list" id="menuList"></div></div>
+<div class="drawer right" id="sheets"><header>Worksheets <button class="tb" data-close>✕</button></header>
+  <div class="list">
+    <p style="margin:4px 8px 10px;color:var(--muted);font-weight:700;font-size:.9rem">“Show” puts a sheet on the board. Tick sheets and press Print for paper copies (A4).</p>
+    <div style="display:flex;gap:8px;margin:0 8px 10px;flex-wrap:wrap">
+      <button class="tb" id="selPupil">Tick pupil sheets</button><button class="tb" id="selNone">Untick all</button>
+      <button class="tb on" id="printBtn">🖨 Print ticked</button>
+    </div>
+    <div id="sheetList"></div>
+  </div>
+</div>
+<aside class="anspanel hidden" id="ansPanel"></aside>
+<button class="lvlisten hidden" id="lvListen" title="Freeze every pupil screen and show 'Time to listen'">❄️ <span>Time to listen</span></button>
+<button class="lvjoin hidden" id="lvCode" title="Show the join code and QR code"><span id="lvCodeTxt"></span><small id="lvCount"></small></button>
+<div class="ansbig hidden" id="ansBig"></div>
+<div class="timerpick hidden" id="timerPick"></div>
+<div class="timer hidden" id="timer" title="Click to stop"></div>
+<div class="sheetview hidden" id="sheetView"><div class="closebar"><button class="tb" id="svPrint">🖨 Print</button><button class="tb" id="svClose">✕ Close</button></div><div class="paper"><div id="svBody"></div></div></div>
+<div class="textov hidden" id="textOv"><div class="in"><div class="tbar"><b id="tovTitle"></b><span style="flex:1"></span>
+  <button class="tb" id="tovSmall">A−</button><button class="tb" id="tovBig">A+</button><button class="tb" id="tovClose">✕ Close</button></div><div id="tovBody"></div></div></div>
+<div id="printArea"></div>
+
+<script type="application/json" id="lesson-data">__LESSON_DATA__</script>
+<script>
+(function(){
+"use strict";
+let P;
+try { P = JSON.parse(document.getElementById("lesson-data").textContent); }
+catch (e) { document.body.innerHTML = "<p style='padding:40px;font:20px sans-serif'>This lesson file is damaged and can't be opened.</p>"; return; }
+
+const $ = s => document.querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const R = P.resources || {};
+const T = P.text || { title:"", paragraphs:[], glossary:[] };
+const LBL = P.labels || {};
+/* Names used if a lesson file was saved without them, so a slide never shows a raw id */
+const DEFAULT_LABELS = {
+  prosody_guide: "Prosody Annotation Guide", paired_reading: "Paired Reading Record Sheet", performance_card: "Performance Prompt Card",
+  fluency_rubric: "Fluency Progress Check", fluency_reflection: "Class Reflection Questions",
+  vocab_cards: "Vocabulary Cards", vocab_pretach: "Pre-teaching Vocabulary Cards", synonyms: "Synonym Suggestions", word_matrix: "Word Matrix",
+  stop_and_think: "Stop and Think Points", margin_questions: "Annotated Margin Questions", slow_read_questions: "Slow-Read Question Sequence",
+  question_ladder: "Question Ladders", discussion_questions: "Guided Discussion Questions", inference_ladder: "Inference Ladder",
+  text_marking: "Text Marking Task", sentence_effect: "Writer's Craft Focus", text_structure: "How the Text is Built",
+  questioning_prompts: "Teacher Questioning Prompts",
+  cloze: "Cloze Procedure", unpunctuated: "Unpunctuated Version", sentence_improver: "Sentence Improver",
+  sequencing_task: "Sequencing / Summary Task", reading_journal: "Reading Journal Prompts", cross_curricular: "Cross-Curricular Links",
+  comprehension: "Comprehension Questions + Mark Scheme", mcq: "Multiple Choice Questions", best_summary: "Which Summary is Best?"
+};
+const label = id => (LBL[id] && LBL[id].label) || DEFAULT_LABELS[id] || id;
+const GROUPS = {
+  intro:{ name:"Welcome", icon:"👋" }, read:{ name:"Read the text", icon:"📖" }, vocab:{ name:"Vocabulary", icon:"💬" },
+  explore:{ name:"Interrogating the text", icon:"🔎" }, activities:{ name:"Activities", icon:"✨" }, comp:{ name:"Comprehension", icon:"❓" }
+};
+/* The order resources appear in each section of the slideshow */
+const DECK_ORDER = {
+  read:       ["paired_reading", "performance_card", "fluency_rubric", "fluency_reflection"],
+  vocab:      ["vocab_pretach", "vocab_cards", "synonyms", "word_matrix"],
+  explore:    ["stop_and_think", "margin_questions", "slow_read_questions", "question_ladder", "discussion_questions",
+               "inference_ladder", "text_marking", "sentence_effect", "text_structure", "questioning_prompts"],
+  activities: ["cloze", "unpunctuated", "sentence_improver", "sequencing_task", "reading_journal", "cross_curricular"],
+  comp:       ["best_summary", "comprehension", "mcq"]
+};
+document.title = (T.title || "Reading lesson") + " — " + (P.meta && P.meta.year || "");
+$("#tTitle").textContent = T.title || "";
+
+/* ================================================================
+   TEXT HELPERS
+   ================================================================ */
+const glossMap = {};
+(T.glossary || []).forEach(g => { if (g.word) glossMap[g.word.toLowerCase()] = g; });
+const spellSet = new Set((T.spellingsUsed || []).map(w => String(w).toLowerCase()));
+const pIdx = []; (T.paragraphs || []).forEach((p, i) => { if (!/^##/.test(String(p))) pIdx.push(i); });
+const pNumOf = i => pIdx.indexOf(i) + 1;   // paragraph number (headings aren't numbered)
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/* Render one paragraph (handles ## subheadings, lists, poem line breaks) */
+function paraHTML(p, opts = {}) {
+  p = String(p || "");
+  if (/^##\s*/.test(p)) return { heading: true, html: `<h3>${decorate(esc(p.replace(/^##\s*/, "")), opts)}</h3>` };
+  const lines = p.split("\n");
+  const isList = lines.length > 1 && lines.every(l => /^\s*(-|•|\d+[.)])\s+/.test(l) || !l.trim());
+  if (isList) {
+    const ordered = /^\s*\d/.test(lines[0]);
+    const items = lines.filter(l => l.trim()).map(l => `<li>${decorate(esc(l.replace(/^\s*(-|•|\d+[.)])\s+/, "")), opts)}</li>`).join("");
+    return { html: ordered ? `<ol>${items}</ol>` : `<ul>${items}</ul>` };
+  }
+  return { html: lines.map(l => decorate(esc(l), opts)).join("<br>") };
+}
+/* glossary + spelling highlighting on escaped text */
+function decorate(h, opts) {
+  if (opts.plain) return h;
+  const words = Object.keys(glossMap).sort((a, b) => b.length - a.length);
+  if (words.length && opts.gloss !== false) {
+    const re = new RegExp("\\b(" + words.map(w => reEsc(esc(w))).join("|") + ")\\b", "gi");
+    const seen = new Set();
+    h = h.replace(re, m => { const k = m.toLowerCase(); if (seen.has(k)) return m; seen.add(k); return `<span class="gw" data-g="${esc(k)}">${m}</span>`; });
+  }
+  if (spellSet.size && opts.spell !== false) {
+    h = h.replace(/(<[^>]+>)|([A-Za-z][A-Za-z'’]*)/g, (m, tag, w) => tag ? m : (spellSet.has(w.toLowerCase()) ? `<span class="sw">${w}</span>` : m));
+  }
+  return h;
+}
+function prosodyHTML(s) {
+  let h = esc(s);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<span class="stress">$1</span>');
+  h = h.replace(/(^|[\s(“"'])_(.+?)_(?=[\s.,!?;:)”"']|$)/g, '$1<span class="slow">$2</span>');
+  h = h.replace(/\s\|\s?/g, ' <span class="pause">|</span> ').replace(/^\|\s?/, '<span class="pause">|</span> ');
+  h = h.replace(/↑/g, '<span class="up">↑</span>').replace(/↓/g, '<span class="down">↓</span>');
+  return h.replace(/\n/g, "<br>");
+}
+const unq = s => String(s == null ? "" : s).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, "");
+const quote = s => "“" + esc(unq(s)) + "”";
+function plainText(p) { return String(p || "").replace(/^##\s*/, ""); }
+
+/* ================================================================
+   RENDERERS
+   ================================================================ */
+function head(icon, title, lead) {
+  return `<h2><span class="ic">${icon}</span>${esc(title)}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}`;
+}
+function ansBlock(text) {
+  if (!text) return "";
+  return `<button class="revealbtn" data-reveal>Show answer</button><div class="ans">${esc(text)}</div>`;
+}
+
+const SEC_AIM = {
+  read: "Read it accurately, smoothly and with expression.",
+  vocab: "Learn the words we need before and after we read.",
+  explore: "Ask questions about the text and find the evidence.",
+  activities: "Use the text to practise our reading and writing.",
+  comp: "Answer the questions using evidence from the text."
+};
+const SEC_KID = {
+  read: ["📖", "Read it really well"], vocab: ["💬", "Learn some new words"], explore: ["🔎", "Dig into the text"],
+  activities: ["✨", "Do something with it"], comp: ["❓", "Show what we understand"]
+};
+function renderTitle(el) {
+  const m = P.meta || {};
+  el.innerHTML = `<div class="titleslide"><div>
+    <div class="meta">${esc(m.year || "")}${m.type ? " · " + esc(m.type) : ""}${m.curriculum ? " · " + esc(m.curriculum) : ""}</div>
+    <h1>${esc(T.title)}</h1>
+    ${SECS.length ? `<div class="objs">${SECS.map(g => `<div class="obj g-${g}"><i>${SEC_KID[g] ? SEC_KID[g][0] : GROUPS[g].icon}</i><span style="white-space:nowrap">${esc(SEC_KID[g] ? SEC_KID[g][1] : GROUPS[g].name)}:</span> ${esc(SEC_AIM[g] || "")}</div>`).join("")}</div>` : ""}
+  </div></div>`;
+}
+function renderDivider(el, g) {
+  el.innerHTML = `<div class="divider"><div><div class="bigicon">${GROUPS[g].icon}</div><h1>${esc(GROUPS[g].name)}</h1><p>${esc(SEC_AIM[g] || "")}</p></div></div>`;
+}
+
+/* Highlights made by the teacher are kept for the whole lesson, on every text slide */
+const HL = {};
+const HL_COLS = ["hr", "hb", "hg", "hy"];
+let hlPick = null;   // colour chosen in the toolbar, or "erase"
+function wrapWords(root, i) {
+  const starts = []; root.textContent.replace(/\S+/g, (m, off) => { starts.push(off); return m; });
+  const wordAt = off => { let lo = 0, hi = starts.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (starts[m] <= off) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let pos = 0;
+  while (tw.nextNode()) { nodes.push([tw.currentNode, pos]); pos += tw.currentNode.nodeValue.length; }
+  nodes.forEach(([c, base]) => {
+    if (!/\S/.test(c.nodeValue) || (c.parentNode && c.parentNode.classList && c.parentNode.classList.contains("hw"))) return;
+    const frag = document.createDocumentFragment(); let off = 0;
+    c.nodeValue.split(/(\s+)/).forEach(tok => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) frag.appendChild(document.createTextNode(tok));
+      else { const sp = document.createElement("span"); sp.className = "hw"; sp.dataset.k = i + ":" + wordAt(base + off); sp.textContent = tok;
+        if (HL[sp.dataset.k]) sp.classList.add(HL[sp.dataset.k]); frag.appendChild(sp); }
+      off += tok.length;
+    });
+    c.replaceWith(frag);
+  });
+}
+function renderText(el, opt) {
+  const ann = opt.prosody && R.prosody_guide && R.prosody_guide.annotated || null;
+  let focus = typeof opt.focus === "function" ? opt.focus() : (opt.focus || null);
+  let choosing = false;
+  el.innerHTML = `${opt.lead ? `<div class="howto">${esc(opt.lead)}</div>` : ""}
+    <div class="ttools">
+      ${ann ? `<button class="tt" data-tool="prosody" title="Show how to read it: stress, pauses, rising and falling tone">🎵 Prosody</button>` : ""}
+      ${spellSet.size ? `<button class="tt" data-tool="spell" title="Show the statutory spelling words">🔤 Spellings</button>` : ""}
+      <button class="tt" data-tool="spot" title="Spotlight: tap a paragraph to light it up">🔦 Spotlight</button>
+      <span class="tsep"></span>
+      <span class="tlabel" title="Choose a colour, then tap words. Tap a highlighted word again to remove it.">🖍</span>
+      ${HL_COLS.map(c => `<button class="sw ${c}" data-hl="${c}" title="Highlight in ${{ hr: "red", hb: "blue", hg: "green", hy: "yellow" }[c]}"></button>`).join("")}<button class="sw erase" data-hl="erase" title="Rub out one highlight">🧽</button><button class="tt" data-tool="hlclear" title="Remove every highlight">✕</button>
+      ${opt.choose ? `<span class="tsep"></span><button class="tt" data-tool="choose" id="chooseBtn" title="Choose the paragraphs the class will practise">🎯 Practise…</button>` : ""}
+      <button class="tt ${focus ? "" : "hidden"}" data-tool="focus" id="focusBtn" title="Fade the paragraphs that aren't being practised">🔎 Focus</button>
+    </div>
+    ${opt.choose ? `<div class="choosebar hidden" id="chooseBar"><span id="chooseInfo"></span>
+      ${SUGGEST[opt.choose] ? `<button class="tt" data-tool="suggest">Use the suggestion (${esc(rangeLabel(SUGGEST[opt.choose]).replace(/ of the text$/, "").toLowerCase())})</button>` : ""}
+      <button class="tt" data-tool="nofocus">Clear all</button><button class="tt go" data-tool="choose">✅ Done</button></div>` : ""}
+    <div class="key hidden" id="pkey"><span><span class="stress">BOLD</span> stress</span><span><span class="pause">|</span> pause</span><span><span class="up">↑</span> rise</span><span><span class="down">↓</span> fall</span><span><span class="slow">phrase</span> slow down</span></div>
+    <div class="textwrap" id="tw"><h1>${esc(T.title)}</h1><div id="tbody"></div></div>`;
+  const tw = el.querySelector("#tw"), tb = el.querySelector("#tbody");
+  const share = () => { const lit = tb.querySelector(".ptext.lit");
+    liveView({ text: { spell: tw.classList.contains("hl-spell"), fade: tw.classList.contains("focusing"), focus: focus ? [...focus] : null,
+      hl: { ...HL }, pros: mode === "prosody", lit: lit && tw.classList.contains("spot") ? +lit.dataset.i : null }, readers: !!opt.readers }); };
+  const paintChoose = () => {
+    if (opt.choose) focus = RANGE[opt.choose];
+    $$(".ptext", tb).forEach(pt => { const inF = focus && inRange(focus, +pt.dataset.i); pt.classList.toggle("infocus", !!(focus && inF)); pt.classList.toggle("outfocus", !!(focus && !inF)); });
+    const fb = el.querySelector("#focusBtn"); if (fb) fb.classList.toggle("hidden", !focus);
+    if (!opt.choose) return;
+    tw.classList.toggle("choosing", choosing);
+    el.querySelector("#chooseBtn").classList.toggle("on", choosing);
+    el.querySelector("#chooseBar").classList.toggle("hidden", !choosing);
+    el.querySelector("#chooseInfo").innerHTML = focus ? `Practising <b>${esc(rangeLabel(focus).replace(/ of the text$/, "").toLowerCase())}</b>. Tap a paragraph to add or remove it.` : "Tap the paragraphs the class will practise.";
+    el.querySelector("#chooseBtn").textContent = focus && !choosing ? `🎯 Practising ${rangeLabel(focus).replace(/^Paragraphs? /, "P").replace(/ of the text$/, "")}` : "🎯 Practise…";
+  };
+  let mode = "plain", n = 0;
+  const hlOn = () => !!hlPick;
+  const draw = () => {
+    n = 0;
+    tb.innerHTML = T.paragraphs.map((p, i) => {
+      const r = paraHTML(p);
+      if (!r.heading) n++;
+      const inF = focus && inRange(focus, i);
+      const body = (mode === "prosody" && ann && !r.heading && ann[n - 1] != null) ? prosodyHTML(ann[n - 1]) : r.html;
+      return `<div class="ptext ${focus ? (inF ? "infocus" : "outfocus") : ""}" data-i="${i}"><span class="pn">${r.heading ? "" : n}</span><div class="body">${body}</div></div>`;
+    }).join("");
+    if (mode !== "prosody") $$(".ptext", tb).forEach(pt => wrapWords(pt.querySelector(".body"), pt.dataset.i));
+    if (typeof paintChoose === "function") paintChoose();
+    share();
+  };
+  draw();
+  const paintHl = () => {
+    $$("[data-hl]", el).forEach(x => x.classList.toggle("on", x.dataset.hl === hlPick));
+    tw.classList.toggle("hlmode", hlOn());
+  };
+  $$("[data-hl]", el).forEach(b => b.addEventListener("click", () => {
+    hlPick = hlPick === b.dataset.hl ? null : b.dataset.hl;
+    if (hlOn() && mode === "prosody") { mode = "plain"; const pb = el.querySelector('[data-tool="prosody"]'); if (pb) pb.classList.remove("on"); el.querySelector("#pkey").classList.add("hidden"); draw(); }
+    if (hlOn() && choosing) { choosing = false; paintChoose(); }
+    paintHl();
+  }));
+  $$("[data-tool]", el).forEach(b => b.addEventListener("click", () => {
+    const t = b.dataset.tool;
+    if (t === "prosody") { mode = mode === "prosody" ? "plain" : "prosody"; b.classList.toggle("on", mode === "prosody"); el.querySelector("#pkey").classList.toggle("hidden", mode !== "prosody"); draw(); }
+    if (t === "choose") { choosing = !choosing; if (choosing) { hlPick = null; paintHl(); } paintChoose(); }
+    if (t === "suggest") { setFocus(opt.choose, new Set(SUGGEST[opt.choose])); paintChoose(); share(); }
+    if (t === "nofocus") { setFocus(opt.choose, null); paintChoose(); share(); }
+    if (t === "spell") { tw.classList.toggle("hl-spell"); b.classList.toggle("on"); }
+    if (t === "spot") { tw.classList.toggle("spot"); b.classList.toggle("on"); $$(".ptext.lit", tw).forEach(x => x.classList.remove("lit")); }
+    if (t === "focus") { tw.classList.toggle("focusing"); b.classList.toggle("on"); }
+    share();
+    if (t === "hlclear") { Object.keys(HL).forEach(k => delete HL[k]); $$(".hw", tb).forEach(w => w.classList.remove(...HL_COLS)); share(); }
+  }));
+  tb.addEventListener("click", e => {
+    if (choosing) {
+      const pt = e.target.closest(".ptext"); if (!pt) return;
+      e.stopPropagation(); e.preventDefault();
+      const n = pNumOf(+pt.dataset.i); if (!n) return;
+      const cur = new Set(RANGE[opt.choose] || []); cur.has(n) ? cur.delete(n) : cur.add(n);
+      setFocus(opt.choose, cur.size ? cur : null); paintChoose(); share(); return;
+    }
+    if (hlOn()) {
+      const w = e.target.closest(".hw"); if (!w) return;
+      e.stopPropagation(); e.preventDefault();
+      const k = w.dataset.k, same = $$(`.hw[data-k="${k}"]`, tb);
+      same.forEach(x => x.classList.remove(...HL_COLS));
+      if (hlPick === "erase" || HL[k] === hlPick) delete HL[k];
+      else { HL[k] = hlPick; same.forEach(x => x.classList.add(hlPick)); }
+      share(); return;
+    }
+    if (e.target.closest(".gw")) return;
+    const p = e.target.closest(".ptext"); if (!p || !tw.classList.contains("spot")) return;
+    const was = p.classList.contains("lit"); $$(".ptext.lit", tw).forEach(x => x.classList.remove("lit")); if (!was) p.classList.add("lit");
+    share();
+  }, true);
+}
+
+/* ---------- Echo / choral and paired reading: the teacher chooses what is read, and by whom ---------- */
+const READ_ROLES = {
+  echo: [["echo", "🔁 Echo it back", "Teacher reads, then the class repeats"], ["choral", "👥 Everyone together", "The whole class reads aloud with the teacher"], ["teacher", "👩‍🏫 Teacher reads", "Listen and follow"]],
+  paired: [["A", "🅰 Partner A", "Partner A reads"], ["B", "🅱 Partner B", "Partner B reads"], ["both", "👫 Both partners", "Read it together"]]
+};
+const SENTS = (() => {
+  const out = [];
+  T.paragraphs.forEach((p, i) => {
+    if (/^##/.test(String(p))) return;
+    const txt = plainText(p).replace(/\s*\n\s*/g, " \n ").trim();
+    const parts = txt.replace(/([.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9])/g, "$1\u0001").split(/\u0001|\s\n\s/).map(x => x.trim()).filter(Boolean);
+    parts.forEach(t => out.push({ i, n: pNumOf(i), t, k: out.length }));
+  });
+  return out;
+})();
+const READ_PLANS = {};
+function readPlan(key, kind, range, byPara) {
+  if (READ_PLANS[key]) return READ_PLANS[key];
+  let plan = null;
+  if (!plan) {
+    plan = {};
+    const inR = SENTS.filter(x => !range || range.has(x.n));
+    if (kind === "echo") inR.forEach(x => plan[x.k] = "echo");
+    else if (byPara) { const ps = [...new Set(inR.map(x => x.n))]; inR.forEach(x => plan[x.k] = ps.indexOf(x.n) % 2 ? "B" : "A"); }
+    else inR.forEach((x, j) => plan[x.k] = j % 2 ? "B" : "A");
+  }
+  return READ_PLANS[key] = plan;
+}
+function saveReadPlan() {}
+function renderReadAloud(el, o) {
+  o = { ...o, range: typeof o.range === "function" ? o.range() : o.range };
+  const roles = READ_ROLES[o.kind], plan = readPlan(o.key, o.kind, o.range, o.byPara);
+  let editing = false, cur = 0;
+  const roleOf = r => roles.find(x => x[0] === r) || roles[0];
+  const shareRead = () => { const lines = SENTS.filter(x => plan[x.k]); const c = lines[Math.max(0, Math.min(cur, lines.length - 1))]; liveView({ read: { kind: o.kind, plan: { ...plan }, cur: editing || !c ? null : c.k } }); };
+  const draw = () => {
+    const lines = SENTS.filter(x => plan[x.k]);
+    cur = Math.max(0, Math.min(cur, lines.length - 1));
+    shareRead();
+    const chip = el.querySelector(":scope > .stagechip");
+    el.innerHTML = `${o.lead ? `<div class="howto">${esc(o.lead)}</div>` : ""}
+      <div class="rhead"><div class="ttools">
+        <button class="tt ${editing ? "on" : ""}" data-r="edit">${editing ? "✅ Done choosing" : "✏️ Choose who reads what"}</button>
+        ${editing ? `${roles.map(r => `<button class="tt" data-all="${r[0]}">All: ${esc(r[1])}</button>`).join("")}<button class="tt" data-r="mix">↔ Take turns: echo, then everyone</button>
+          <button class="tt" data-r="clear">🧽 Clear</button>` : ""}
+      </div>
+      ${editing ? "" : `<div class="rkey">${roles.map(r => `<span class="rpill r-${r[0]}">${esc(r[1])}</span><small>${esc(r[2])}</small>`).join("")}</div>`}</div>
+      ${editing ? `<div class="howto">Choose who reads each sentence. ${o.range ? `Showing ${esc(rangeLabel(o.range).replace(/ of the text$/, "").toLowerCase())}, as chosen in teacher modelling.` : "No paragraphs were chosen in teacher modelling, so every paragraph is here."}</div>
+        <div class="rows">${SENTS.filter(x => !o.range || o.range.has(x.n)).map((x, j, arr) => `${!j || arr[j - 1].n !== x.n ? `<div class="pbreak">Paragraph ${x.n}</div>` : ""}
+          <div class="rrow ${plan[x.k] ? "r-" + plan[x.k] : "off"}" data-k="${x.k}"><span class="st">${esc(x.t)}</span>
+            <span class="seg">${roles.map(r => `<button class="r-${r[0]} ${plan[x.k] === r[0] ? "on" : ""}" data-set="${r[0]}">${esc(r[1])}</button>`).join("")}<button class="${plan[x.k] ? "" : "on"}" data-set="">Skip</button></span></div>`).join("")}</div>`
+      : lines.length ? `<div class="script">${lines.map((x, j) => `${j && lines[j - 1].n !== x.n ? `<div class="pbreak">Paragraph ${x.n}</div>` : j === 0 ? `<div class="pbreak">Paragraph ${x.n}</div>` : ""}
+          <div class="sline r-${plan[x.k]} ${j === cur ? "now" : ""}" data-j="${j}"><span class="rpill r-${plan[x.k]}">${esc(roleOf(plan[x.k])[1])}</span><span class="st">${esc(x.t)}</span></div>`).join("")}</div>
+        <div class="row rnav"><button class="big-btn alt" data-r="prev" ${cur === 0 ? "disabled" : ""}>‹ Back a line</button><span class="lineno">Line ${cur + 1} of ${lines.length}</span><button class="big-btn" data-r="next" ${cur >= lines.length - 1 ? "disabled" : ""}>Next line ›</button></div>`
+      : `<div class="card">No lines chosen yet. Press <b>✏️ Choose who reads what</b>.</div>`}`;
+    if (!editing && o.range) el.querySelector(".rhead").insertAdjacentHTML("beforeend", `<span class="lineno" style="font-size:.7em">📄 ${esc(rangeLabel(o.range).replace(/ of the text$/, ""))}, chosen in teacher modelling</span>`);
+    if (chip) el.prepend(chip);
+  };
+  draw();
+  el.onclick = e => {
+    const b = e.target.closest("[data-r],[data-set],[data-all],.sline"); if (!b) return;
+    const r = b.dataset.r;
+    const inR = SENTS.filter(x => !o.range || o.range.has(x.n));
+    if (b.dataset.set != null) { const k = b.closest(".rrow").dataset.k; if (b.dataset.set) plan[k] = b.dataset.set; else delete plan[k]; draw(); return; }
+    if (b.dataset.all) { inR.forEach(x => plan[x.k] = b.dataset.all); draw(); return; }
+    if (r === "mix") { Object.keys(plan).forEach(k => delete plan[k]); inR.forEach((x, j) => plan[x.k] = j % 2 ? "choral" : "echo"); draw(); return; }
+    if (r === "edit") { editing = !editing; if (!editing) saveReadPlan(o.key); draw(); return; }
+    if (r === "clear") { Object.keys(plan).forEach(k => delete plan[k]); draw(); return; }
+    if (r === "all") { SENTS.forEach(x => { if (!o.range || o.range.has(x.n)) plan[x.k] = plan[x.k] || roles[0][0]; }); draw(); return; }
+    if (r === "alt" || r === "altp") { Object.keys(plan).forEach(k => delete plan[k]); const inR = SENTS.filter(x => !o.range || o.range.has(x.n)); const ps = [...new Set(inR.map(x => x.n))];
+      inR.forEach((x, j) => plan[x.k] = (r === "alt" ? j : ps.indexOf(x.n)) % 2 ? "B" : "A"); draw(); return; }
+    if (r === "next" || r === "prev") { cur += r === "next" ? 1 : -1; draw(); el.querySelector(".sline.now")?.scrollIntoView({ block: "center" }); return; }
+    if (b.classList.contains("sent")) { const k = b.dataset.k, order = roles.map(x => x[0]), at = order.indexOf(plan[k]);
+      const nx = at < 0 ? order[0] : order[at + 1]; if (nx) plan[k] = nx; else delete plan[k];
+      b.className = "sent" + (plan[k] ? " r-" + plan[k] : ""); b.title = plan[k] ? roleOf(plan[k])[1] : ""; shareRead(); return; }
+    if (b.classList.contains("sline")) { cur = +b.dataset.j; draw(); }
+  };
+}
+
+/* ---------- questions revealed one at a time ---------- */
+function revealSlide(el, icon, title, lead, qs, withText, act) {
+  let at = 0;
+  const textHTML = () => { const f = withText ? RANGE[withText] : null; let n = 0;
+    return `<aside class="reftext"><div class="rt-h">📖 ${f ? esc(rangeLabel(f).replace(/ of the text$/, "")) : esc(T.title)}</div>${T.paragraphs.map((p, i) => { const r = paraHTML(p); if (!r.heading) n++;
+      const inF = !f || inRange(f, i); return f && !inF ? "" : `<div class="ptext"><span class="pn">${r.heading ? "" : n}</span><div class="body">${r.html}</div></div>`; }).join("")}</aside>`; };
+  const draw = () => {
+    const chip = el.querySelector(":scope > .stagechip");
+    el.innerHTML = head(icon, title, lead) + (withText ? `<div class="refgrid"><div>` : "") +
+      `<div class="card rq now"><div class="qrow"><span class="num">${at + 1}</span><b>${esc(qs[at] || "")}</b></div></div>
+       <div class="row" style="margin-top:.6em;justify-content:space-between"><button class="big-btn alt" data-less ${at === 0 ? "disabled" : ""}>‹ Previous</button><span class="lineno">Question ${at + 1} of ${qs.length}</span><button class="big-btn" data-more ${at >= qs.length - 1 ? "disabled" : ""}>Next question ›</button></div>` +
+      (withText ? `</div>${textHTML()}</div>` : "");
+    if (chip) el.prepend(chip);
+    el.querySelector("[data-more]").addEventListener("click", () => { if (at < qs.length - 1) { at++; draw(); } });
+    el.querySelector("[data-less]").addEventListener("click", () => { if (at > 0) { at--; draw(); } });
+    liveView({ q: at });
+  };
+  draw();
+}
+
+function renderProsodyNotes(el) {
+  const d = R.prosody_guide;
+  el.innerHTML = head("🎵", "How to read it", "Model these, then let pupils echo and practise.") +
+    `<div class="key"><span><span class="stress">BOLD</span> stress</span><span><span class="pause">|</span> pause</span><span><span class="up">↑</span> rise</span><span><span class="down">↓</span> fall</span><span><span class="slow">phrase</span> slow down</span></div>` +
+    (d.notes || []).map((n, i) => `<div class="card qrow"><span class="num">${i + 1}</span><div><b>${quote(n.phrase)}</b><div style="color:var(--muted);font-weight:700;margin-top:.2em">${esc(n.tip)}</div></div></div>`).join("");
+}
+
+function renderVocab(el, cards, title, lead) {
+  el.innerHTML = head("💬", title, lead) + `<div class="cards">${cards.map(c => `
+    <div class="flip"><div class="in">
+      <div class="f"><b>${esc(c.word)}</b><small>tap to flip</small></div>
+      <div class="b"><div><b>${esc(c.word)}</b> — ${esc(c.definition)}</div>
+        ${c.example ? `<div><em>Example:</em> ${esc(c.example)}</div>` : ""}
+        ${c.synonym ? `<div><em>Synonym:</em> ${esc(c.synonym)}</div>` : ""}
+        ${c.family && c.family.length ? `<div><em>Word family:</em> ${esc([].concat(c.family).join(", "))}</div>` : ""}
+        ${c.talk ? `<div><em>Talk:</em> ${esc(c.talk)}</div>` : ""}</div></div></div>`).join("")}</div>
+    <div class="row"><button class="big-btn alt" data-flipall>Flip all</button></div>`;
+  $$(".flip", el).forEach(f => f.addEventListener("click", () => f.classList.toggle("on")));
+  el.querySelector("[data-flipall]").addEventListener("click", () => { const any = $$(".flip.on", el).length; $$(".flip", el).forEach(f => f.classList.toggle("on", !any)); });
+}
+
+const RENDER = {
+  performance_card(el) {
+    const d = R.performance_card;
+    el.innerHTML = head("🎭", label("performance_card"), "Practise each line with the tip, then perform the whole text.") +
+      `<table class="t"><tr><th>Line from the text</th><th>Performance tip</th></tr>${(d.lines || []).map(l => `<tr><td class="ln">${quote(l.line)}</td><td>${esc(l.tip)}</td></tr>`).join("")}</table>` +
+      ((d.reminders || []).length ? `<div class="card"><b>Remember for the final read:</b><ul style="margin:.3em 0 0">${d.reminders.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : "");
+  },
+  paired_reading(el) {
+    const row = n => `<tr><td><b>Read ${n}</b></td>${["Accuracy","Expression","Confidence"].map(() => `<td><div class="stars">${[1,2,3].map(() => "<span></span>").join("")}</div></td>`).join("")}<td style="min-width:8em"></td></tr>`;
+    el.innerHTML = head("👫", label("paired_reading"), "Read with your partner three times. After each read, colour in 1–3 circles.") +
+      `<table class="t"><tr><th></th><th>Accuracy</th><th>Expression</th><th>Confidence</th><th>What I improved</th></tr>${row(1)}${row(2)}${row(3)}</table>
+       <div class="cards"><div class="card"><b>1 circle</b><br>I need more practice</div><div class="card"><b>2 circles</b><br>Getting there</div><div class="card"><b>3 circles</b><br>Confident and smooth</div></div>`;
+    $$(".stars span", el).forEach((s, i, all) => s.addEventListener("click", () => {
+      const grp = Array.from(s.parentNode.children); const k = grp.indexOf(s);
+      const on = s.classList.contains("on") && (k === grp.length - 1 || !grp[k + 1].classList.contains("on"));
+      grp.forEach((x, j) => x.classList.toggle("on", on ? j < k : j <= k));
+    }));
+  },
+  fluency_reflection(el) { revealSlide(el, "💭", label("fluency_reflection"), "Talk with your partner, then share.", (R.fluency_reflection.questions || []).map(String), has("read_aloud_cycle") ? "read" : null); },
+  margin_questions: renderMargin,
+  vocab_cards(el) { renderVocab(el, R.vocab_cards.cards || [], label("vocab_cards"), "Tap a card to see the meaning, an example and a synonym."); },
+  vocab_pretach(el) { renderVocab(el, R.vocab_pretach.cards || [], label("vocab_pretach"), "Learn these words before we read."); },
+  text_marking: renderMarking,
+  slow_read_questions(el) {
+    listSlide(el, "🐢", label("slow_read_questions"), "Work through the text slowly. Find the evidence.",
+      (R.slow_read_questions.questions || []).map(q => ({ q: q.question, tag: q.type, para: q.paragraph, a: q.answer })), true);
+  },
+  sentence_effect(el) {
+    const d = R.sentence_effect;
+    el.innerHTML = head("✒️", label("sentence_effect"), "Look closely at how the writer has crafted these sentences.") +
+      (d.items || []).map((it, i) => `<div class="card"><div class="qrow"><span class="num">${i + 1}</span><b style="font-style:italic">${quote(it.quote)}</b></div>
+        <div style="margin:.5em 0 0 2.2em"><div><span class="badge">Technique</span>${esc(it.technique)}</div><div style="margin-top:.4em"><span class="badge" style="background:var(--pink)">Effect</span>${esc(it.effect)}</div>${ansBlock(it.notes)}</div></div>`).join("");
+  },
+  discussion_questions(el) {
+    const d = R.discussion_questions;
+    el.innerHTML = head("🗣️", label("discussion_questions"), "Use a sentence stem to start your answer.") +
+      (d.sections || []).map(s => `<div class="card"><div style="font-weight:900;color:var(--c);margin-bottom:.3em">${esc(s.name)}${s.paragraphs ? ` <span style="color:var(--muted);font-weight:700;font-size:.8em">(paragraphs ${esc(s.paragraphs)})</span>` : ""}</div>
+        ${(s.questions || []).map(q => `<div style="margin:.5em 0 .8em"><b>${esc(q.question)}</b><div>${(q.stems || []).map(st => `<span class="stem">${esc(st)}</span>`).join("")}</div></div>`).join("")}</div>`).join("");
+  },
+  inference_ladder(el) {
+    const d = R.inference_ladder;
+    const ladder = (l, ex) => `<div class="ladder">
+      <div class="rung"><b>The text says…</b>${quote(l.says)}</div>
+      <div class="rung"><b>This makes me think…</b>${ex ? esc(l.think) : `<span class="blank">…</span>${ansBlock(l.think)}`}</div>
+      <div class="rung"><b>Therefore I can infer…</b>${ex ? esc(l.infer) : `<span class="blank">…</span>${ansBlock(l.infer)}`}</div></div>`;
+    el.innerHTML = head("🪜", label("inference_ladder"), "Climb from what the text says to what we can infer.") +
+      `<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr))">
+        ${d.example ? `<div><div class="badge" style="margin-bottom:.5em">Worked example</div>${ladder(d.example, true)}</div>` : ""}
+        ${(d.ladders || []).map((l, i) => `<div><div class="badge" style="background:var(--muted);margin-bottom:.5em">Your turn ${i + 1}</div>${ladder(l, false)}</div>`).join("")}</div>`;
+  },
+  sequencing_task: renderSequencing,
+  fluency_rubric(el) {
+    const d = R.fluency_rubric;
+    el.innerHTML = head("📏", label("fluency_rubric"), "What good reading aloud sounds like with this text. Tap the circles as you listen.") +
+      `<table class="rub"><thead><tr><th></th><th>What it sounds like</th><th>Listen for</th><th>How did we do?</th></tr></thead><tbody>${
+        (d.criteria || []).map(c => `<tr><td>${esc(c.name)}</td><td><b>${esc(c.pupil)}</b></td><td>${esc(c.look)}</td>
+          <td><div class="scale">${[1, 2, 3, 4].map(n => `<i data-v="${n}">${n}</i>`).join("")}</div></td></tr>`).join("")}</tbody></table>` +
+      ((d.tricky || []).length ? `<div class="card"><b>Rehearse these first</b><div class="trickyrow">${d.tricky.map(t => `<span class="tw" title="${esc(t.why)}">${esc(t.word)}</span>`).join("")}</div>
+        <div style="margin-top:.6em">${d.tricky.map(t => `<div style="color:var(--muted);font-weight:700"><b style="color:var(--ink)">${esc(t.word)}</b> — ${esc(t.why)}</div>`).join("")}</div></div>` : "") +
+      ((d.targets || []).length ? `<div class="card"><b>Next steps</b><ul style="margin:.3em 0 0">${d.targets.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : "");
+    $$(".scale i", el).forEach(ic => ic.addEventListener("click", () => {
+      const grp = Array.from(ic.parentNode.children), k = grp.indexOf(ic);
+      const off = ic.classList.contains("on") && (k === grp.length - 1 || !grp[k + 1].classList.contains("on"));
+      grp.forEach((x, j) => x.classList.toggle("on", off ? j < k : j <= k));
+    }));
+  },
+  stop_and_think(el) {
+    const stops = R.stop_and_think.stops || [];
+    el.innerHTML = head("✋", label("stop_and_think"), "Read up to each stop, then ask the question. Take answers before you read on.") +
+      stops.map((st, i) => `<div class="card"><div class="stopcard"><span class="stopn">${i + 1}</span><div style="flex:1">
+        ${st.paragraph ? `<button class="badge pbtn" data-para="${esc(st.paragraph)}" title="Show this paragraph">📄 P${esc(st.paragraph)}</button>` : ""}
+        ${st.after ? `<div class="stopafter">Stop after: “${esc(unq(st.after))}”</div>` : ""}
+        <div style="font-weight:800;font-size:1.08em;margin-top:.25em">${esc(st.question)}</div>
+        ${ansBlock(st.listenFor)}</div></div></div>`).join("");
+  },
+  question_ladder(el) {
+    const lads = R.question_ladder.ladders || [];
+    el.innerHTML = head("🪜", label("question_ladder"), "The same moment, four ways. Each question is harder than the one before it.") +
+      lads.map((l, i) => `<div class="card qlad"><div style="font-weight:900;color:var(--c);font-size:1.1em">Ladder ${i + 1}${l.focus ? ` · ${esc(l.focus)}` : ""}</div>
+        ${l.quote ? `<div class="quote" style="margin:.4em 0">${quote(l.quote)}</div>` : ""}
+        ${(l.rungs || []).map(r => `<div class="qrung"><span class="lvl">${esc(r.level)}</span><div style="flex:1"><b>${esc(r.question)}</b>${ansBlock(r.answer)}</div></div>`).join("")}</div>`).join("");
+  },
+  text_structure(el) {
+    const d = R.text_structure;
+    el.innerHTML = head("🧱", label("text_structure"), "How has the writer put this text together, and why?") +
+      (d.overview ? `<div class="card" style="font-weight:900;font-size:1.1em">${esc(d.overview)}</div>` : "") +
+      `<table class="t jobtable"><tr><th style="width:4em">Para</th><th>What it does</th><th>How we know</th></tr>${
+        (d.parts || []).map(pt => `<tr><td><b>${esc(pt.paragraph)}</b></td><td class="job">${esc(pt.job)}</td><td><i>${pt.evidence ? quote(pt.evidence) : ""}</i></td></tr>`).join("")}</table>` +
+      ((d.links || []).length ? `<div class="card"><b>Words that stitch it together</b><div style="margin-top:.5em">${
+        d.links.map(l => `<div style="margin-bottom:.45em"><span class="devchip">${esc(l.device)}</span><b>${esc(l.type)}</b> — ${esc(l.effect)}</div>`).join("")}</div></div>` : "") +
+      (d.question ? `<div class="enqq">${esc(d.question)}</div>` : "");
+  },
+  cross_curricular(el) {
+    const d = R.cross_curricular;
+    el.innerHTML = head("🧭", label("cross_curricular"), "Where else this text can take us.") +
+      (d.bigQuestion ? `<div class="enqq">🤔 ${esc(d.bigQuestion)}</div>` : "") +
+      (d.links || []).map(l => `<div class="card subjcard"><div class="subjname">${esc(l.subject)}</div>
+        <div style="color:var(--muted);font-weight:700">${esc(l.objective)}</div>
+        <div style="margin-top:.4em">${esc(l.how)}</div>
+        ${l.activity ? `<div style="margin-top:.5em"><span class="badge">Try this</span>${esc(l.activity)}</div>` : ""}</div>`).join("") +
+      ((d.vocabulary || []).length ? `<div class="card"><b>Words shared with other subjects</b>${
+        d.vocabulary.map(v => `<div style="margin-top:.35em"><b style="color:var(--c)">${esc(v.word)}</b>${v.subject ? ` <span class="badge" style="background:var(--muted)">${esc(v.subject)}</span>` : ""} ${esc(v.note)}</div>`).join("")}</div>` : "");
+  },
+  best_summary(el) {
+    const d = R.best_summary, sums = d.summaries || [];
+    el.innerHTML = head("🎯", label("best_summary"), esc(d.question || "Which summary is best, and how do you know?")) +
+      `<div class="sumpick">${sums.map((su, i) => `<button class="sumcard" data-i="${i}"><span class="lt">${"ABC"[i] || i + 1}</span>
+        <div style="font-weight:800;font-size:1.05em">${esc(su.text)}</div>
+        <div class="vd"></div></button>`).join("")}</div>
+       <div class="row"><button class="big-btn alt" data-show>✔ Show which one is best</button></div>
+       ${d.modelAnswer ? `<div class="ans hidden" id="bsModel"><b>A strong answer:</b> ${esc(d.modelAnswer)}</div>` : ""}`;
+    const VERD = { best: "✅ The best summary", "too narrow": "➖ Too narrow — only part of the text", "too broad": "➕ Too broad — could be almost any text", inaccurate: "❌ Inaccurate — check it against the text" };
+    $$(".sumcard", el).forEach(b => b.addEventListener("click", () => b.classList.toggle("marked")));
+    el.querySelector("[data-show]").addEventListener("click", () => {
+      $$(".sumcard", el).forEach(b => {
+        const su = sums[+b.dataset.i] || {}, best = (su.verdict || "").toLowerCase() === "best";
+        b.classList.remove("marked"); b.classList.add(best ? "good" : "bad");
+        b.querySelector(".vd").innerHTML = `${esc(VERD[(su.verdict || "").toLowerCase()] || esc(su.verdict || ""))}${su.why ? `<div style="font-weight:700;color:var(--muted);margin-top:.2em">${esc(su.why)}</div>` : ""}`;
+      });
+      const m = el.querySelector("#bsModel"); if (m) m.classList.remove("hidden");
+    });
+  },
+  reading_journal(el) { listSlide(el, "📓", label("reading_journal"), "Choose a prompt and write in your reading journal.", (R.reading_journal.prompts || []).map(p => ({ q: p.prompt, tag: p.heading }))); },
+  questioning_prompts(el) {
+    listSlide(el, "🧠", label("questioning_prompts"), "Big questions for discussion. Back up your ideas with evidence.",
+      (R.questioning_prompts.prompts || []).map(p => typeof p === "string" ? { q: p } : { q: p.question, a: p.lookFor }), true);
+  },
+  cloze: renderCloze,
+  unpunctuated(el) {
+    el.innerHTML = head("✏️", label("unpunctuated"), "Where do the capital letters and punctuation go? Read it aloud to help you.") +
+      `<div class="clozetext" style="line-height:2">${T.paragraphs.map(p => `<p>${esc(unpunctuate(plainText(p)))}</p>`).join("")}</div>
+       <div class="row"><button class="big-btn alt" data-orig>Show the original</button></div>
+       <div class="clozetext hidden" id="orig" style="line-height:1.8">${T.paragraphs.map(p => `<p>${esc(plainText(p)).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
+    el.querySelector("[data-orig]").addEventListener("click", () => el.querySelector("#orig").classList.toggle("hidden"));
+  },
+  synonyms(el) {
+    const d = R.synonyms;
+    el.innerHTML = head("🔁", label("synonyms"), "Which synonym is closest in meaning? Which would you choose and why?") +
+      `<div class="cards">${(d.words || []).map(w => `<div class="card"><div style="font-size:1.3em;font-weight:900;color:var(--c)">${esc(w.word)}</div>
+        <div>${(w.synonyms || []).map(s => `<span class="stem" style="border-radius:999px">${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>`;
+  },
+  mcq: renderMCQ,
+  word_matrix(el) {
+    const d = R.word_matrix;
+    el.innerHTML = head("🧱", label("word_matrix"), "What words can you build? How does each prefix or suffix change the meaning?") +
+      `<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))">${(d.roots || []).map(r => `<div class="card">
+        <div class="matrix"><div class="col">${(r.prefixes || []).map(p => `<span class="pre">${esc(p)}-</span>`).join("")}</div>
+        <div class="root">${esc(r.root)}</div><div class="col">${(r.suffixes || []).map(s => `<span class="suf">-${esc(s)}</span>`).join("")}</div></div>
+        <div style="color:var(--muted);font-weight:700;font-size:.85em">${esc(r.meaning)}</div>
+        ${(r.words || []).length ? `<button class="revealbtn" data-reveal>Show the words</button><div class="ans">${(r.words || []).map(w => `<div><b>${esc(w.word)}</b> — ${esc(w.meaning)}</div>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+  },
+  sentence_improver(el) {
+    listSlide(el, "🚀", label("sentence_improver"), "Up-level these sentences. Use the hint.",
+      (R.sentence_improver.sentences || []).map(s => ({ q: s.original, sub: "Hint: " + (s.hint || ""), a: s.model })), true);
+  },
+  comprehension(el) {
+    const colours = { "Retrieval":"#3b82f6","Inference":"#8b5cf6","Vocabulary":"#14b8a6","Opinion":"#ec4899","What if":"#f59e0b","Deep thinking":"#ef4444" };
+    const qs = R.comprehension.questions || [];
+    el.innerHTML = head("❓", label("comprehension"), "Answer in full sentences. Use evidence from the text.") +
+      qs.map((q, i) => `<div class="card"><div class="qrow"><span class="num">${i + 1}</span><div style="flex:1">
+        <span class="badge" style="background:${colours[q.type] || "var(--c)"}">${esc(q.type)}</span>${q.paragraph ? `<button class="badge pbtn" data-para="${esc(q.paragraph)}" title="Show this paragraph">📄 P${esc(q.paragraph)}</button>` : ""}
+        <div style="font-weight:800;margin-top:.2em">${esc(q.question)}</div>${ansBlock(q.answer)}</div></div></div>`).join("");
+  }
+};
+
+function listSlide(el, icon, title, lead, items, numbered) {
+  el.innerHTML = head(icon, title, lead) + items.map((it, i) => `
+    <div class="card"><div class="qrow"><span class="num">${i + 1}</span><div style="flex:1">
+      ${it.tag ? `<span class="badge">${esc(it.tag)}</span>` : ""}${it.para ? `<button class="badge pbtn" data-para="${esc(it.para)}" title="Show this paragraph">📄 P${esc(it.para)}</button>` : ""}
+      <div style="font-weight:800;margin-top:.15em">${esc(it.q)}</div>
+      ${it.sub ? `<div style="color:var(--muted);font-weight:700;font-size:.85em">${esc(it.sub)}</div>` : ""}
+      ${ansBlock(it.a)}</div></div></div>`).join("");
+}
+
+function renderMargin(el) {
+  const items = R.margin_questions.items || [];
+  let n = 0;
+  el.innerHTML = head("🔍", label("margin_questions"), "Read each paragraph closely, then discuss the question beside it.") +
+    `<div class="margin">${T.paragraphs.map((p, i) => {
+
+      const r = paraHTML(p);
+      const qs = r.heading ? [] : items.filter(q => +q.paragraph === pNumOf(i));
+      return `<div class="mtext">${r.html}</div><div>${qs.map(q => `<div class="mq" style="margin-bottom:.4em">${q.focus ? `<span class="qf">${quote(q.focus)}</span>` : ""}<span class="num">${++n}</span>${esc(q.question)}${ansBlock(q.answer)}</div>`).join("")}</div>`;
+    }).join("")}</div>`;
+}
+
+function renderMarking(el) {
+  const tasks = R.text_marking.tasks || [];
+  const palette = { red:"#ef4444", blue:"#3b82f6", green:"#16a34a", orange:"#f97316", purple:"#8b5cf6", pink:"#ec4899", yellow:"#eab308" };
+  const cols = ["#ef4444","#3b82f6","#16a34a","#8b5cf6"];
+  const kind = t => { const s = (t.mark + " " + t.instruction).toLowerCase(); return /circle/.test(s) ? "circle" : /underline/.test(s) ? "underline" : /box/.test(s) ? "box" : "highlight"; };
+  tasks.forEach((t, i) => { t._c = palette[String(t.colour || "").toLowerCase()] || cols[i % cols.length]; t._k = kind(t); });
+  el.innerHTML = head("🖍️", label("text_marking"), "Choose a task, then tap words in the text to mark them.") +
+    `<div class="markbar">${tasks.map((t, i) => `<button class="mk" data-i="${i}" style="--mc:${t._c}">${esc(t.instruction)}<small>${esc(t.prompt)}</small></button>`).join("")}
+      <button class="mk" data-clear style="--mc:#9ca3af">🧽 Clear marks</button></div>
+    <div class="textwrap"><div id="mt"></div></div>
+    <div class="card" style="margin-top:.8em"><b>Examples to look for</b>${tasks.map(t => `<div class="ans" style="margin-top:.4em"><b>${esc(t.instruction)}:</b> ${esc((t.examples || []).join(", "))}</div>`).join("")}<button class="revealbtn" data-reveal-all>Show examples</button></div>`;
+  const mt = el.querySelector("#mt");
+  mt.innerHTML = T.paragraphs.map((p, i) => `<div class="ptext" style="cursor:default"><span class="pn">${pNumOf(i) || ""}</span><div class="body">${
+    esc(plainText(p)).split(/(\s+)/).map(tok => /\S/.test(tok) ? `<span class="w">${tok}</span>` : tok.replace(/\n/g, "<br>")).join("")}</div></div>`).join("");
+  let active = -1;
+  $$(".mk[data-i]", el).forEach(b => b.addEventListener("click", () => { active = active === +b.dataset.i ? -1 : +b.dataset.i; $$(".mk[data-i]", el).forEach(x => x.classList.toggle("on", +x.dataset.i === active)); }));
+  el.querySelector("[data-clear]").addEventListener("click", () => $$(".w", mt).forEach(w => { w.style.cssText = ""; delete w.dataset.m; }));
+  el.querySelector("[data-reveal-all]").addEventListener("click", e => { $$(".ans", el).forEach(a => a.classList.toggle("show")); });
+  mt.addEventListener("click", e => {
+    const w = e.target.closest(".w"); if (!w || active < 0) return;
+    const t = tasks[active];
+    if (w.dataset.m === String(active)) { w.style.cssText = ""; delete w.dataset.m; return; }
+    w.dataset.m = active;
+    const c = t._c;
+    w.style.cssText = t._k === "circle" ? `outline:3px solid ${c};outline-offset:1px;border-radius:999px`
+      : t._k === "underline" ? `text-decoration:underline 4px ${c};text-underline-offset:5px`
+      : t._k === "box" ? `outline:3px solid ${c};border-radius:3px`
+      : `background:${c}40`;
+  });
+}
+
+function renderCloze(el) {
+  const gaps = (R.cloze.gaps || []).map(g => typeof g === "string" ? { word:g } : g).filter(g => g.word);
+  // Build gapped paragraphs: first unused occurrence of each word (preferring the paragraph given)
+  const paras = T.paragraphs.map(p => esc(plainText(p)));
+  const placed = [];
+  gaps.forEach((g, gi) => {
+    const re = new RegExp("(^|[^A-Za-z'’-])(" + reEsc(esc(g.word)) + ")(?![A-Za-z'’-])", "i");
+    const tryP = [g.paragraph && pIdx[g.paragraph - 1] != null ? pIdx[g.paragraph - 1] : -1, ...pIdx].filter(i => i >= 0 && i < paras.length);
+    for (const i of tryP) {
+      const segs = paras[i].split(/(⟦\d+⟧)/);
+      let done = false;
+      for (let s = 0; s < segs.length && !done; s += 2) {
+        if (re.test(segs[s])) { segs[s] = segs[s].replace(re, (m, pre, w) => { placed.push({ i: gi, word: w }); return pre + "⟦" + gi + "⟧"; }); done = true; }
+      }
+      if (done) { paras[i] = segs.join(""); break; }
+    }
+  });
+  const bank = placed.map(p => p.word).sort((a, b) => a.localeCompare(b));
+  el.innerHTML = head("🧩", label("cloze"), "Tap a word in the word bank, then tap the gap where it belongs.") +
+    `<div class="bank" id="bank">${bank.map((w, i) => `<button class="wchip" data-w="${esc(w)}" data-b="${i}">${esc(w)}</button>`).join("")}</div>
+     <div class="clozetext">${paras.map(p => `<p>${p.replace(/⟦(\d+)⟧/g, (m, n) => `<span class="gap" data-g="${n}" data-ans="${esc(placed.find(x => x.i === +n).word)}">&nbsp;</span>`).replace(/\n/g, "<br>")}</p>`).join("")}</div>
+     <div class="row"><button class="big-btn" data-check>✔ Check</button><button class="big-btn alt" data-fill>Show answers</button><button class="big-btn alt" data-reset>Reset</button></div>`;
+  let sel = null;
+  const chips = $$(".wchip", el);
+  chips.forEach(c => c.addEventListener("click", () => { if (c.classList.contains("used")) return; sel = sel === c ? null : c; chips.forEach(x => x.classList.toggle("sel", x === sel)); }));
+  $$(".gap", el).forEach(g => g.addEventListener("click", () => {
+    g.classList.remove("ok", "no");
+    if (g.dataset.from != null) { chips[+g.dataset.from].classList.remove("used"); delete g.dataset.from; g.innerHTML = "&nbsp;"; }
+    if (sel) { g.textContent = sel.dataset.w; g.dataset.from = sel.dataset.b; sel.classList.add("used"); sel.classList.remove("sel"); sel = null; }
+  }));
+  el.querySelector("[data-check]").addEventListener("click", () => $$(".gap", el).forEach(g => { if (g.dataset.from != null) g.classList.add(g.textContent.toLowerCase() === g.dataset.ans.toLowerCase() ? "ok" : "no"); }));
+  el.querySelector("[data-fill]").addEventListener("click", () => { $$(".gap", el).forEach(g => { g.textContent = g.dataset.ans; g.classList.add("ok"); delete g.dataset.from; }); chips.forEach(c => c.classList.add("used")); });
+  el.querySelector("[data-reset]").addEventListener("click", () => renderCloze(el));
+}
+
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  if (b.length > 2 && b.every((x, i) => x === a[i])) return shuffle(a);
+  return b;
+}
+function renderSequencing(el) {
+  const ev = (R.sequencing_task.events || []).map(String);
+  let order = shuffle(ev.map((_, i) => i)), sel = null;
+  el.innerHTML = head("🔢", label("sequencing_task"), "Put the events in order. Tap two cards to swap them, or use the arrows. Then summarise each in 10 words or fewer.") +
+    `<div class="seq" id="seq"></div><div class="row"><button class="big-btn" data-check>✔ Check order</button><button class="big-btn alt" data-show>Show correct order</button><button class="big-btn alt" data-mix>Shuffle</button></div>`;
+  const box = el.querySelector("#seq");
+  const draw = (mark) => {
+    box.innerHTML = order.map((k, pos) => `<div class="seqcard ${sel === pos ? "sel" : ""} ${mark ? (k === pos ? "ok" : "no") : ""}" data-pos="${pos}"><span class="num">${pos + 1}</span>${esc(ev[k])}
+      <span class="mv"><button data-up="${pos}">▲</button><button data-dn="${pos}">▼</button></span></div>`).join("");
+  };
+  draw();
+  box.addEventListener("click", e => {
+    const up = e.target.closest("[data-up]"), dn = e.target.closest("[data-dn]");
+    const swap = (a, b) => { if (b < 0 || b >= order.length) return; [order[a], order[b]] = [order[b], order[a]]; };
+    if (up) { swap(+up.dataset.up, +up.dataset.up - 1); sel = null; draw(); return; }
+    if (dn) { swap(+dn.dataset.dn, +dn.dataset.dn + 1); sel = null; draw(); return; }
+    const c = e.target.closest(".seqcard"); if (!c) return;
+    const pos = +c.dataset.pos;
+    if (sel == null) sel = pos; else { swap(sel, pos); sel = null; }
+    draw();
+  });
+  el.querySelector("[data-check]").addEventListener("click", () => { sel = null; draw(true); });
+  el.querySelector("[data-show]").addEventListener("click", () => { order = ev.map((_, i) => i); sel = null; draw(true); });
+  el.querySelector("[data-mix]").addEventListener("click", () => { order = shuffle(ev.map((_, i) => i)); sel = null; draw(); });
+}
+
+const VIEW_EXTRA = {};
+function liveView(extra) { VIEW_EXTRA[cur] = { ...(VIEW_EXTRA[cur] || {}), ...extra }; if (window.__lvPush) window.__lvPush(); }
+const MCQ_STATE = { i: 0, shown: {} };
+function renderMCQ(el) {
+  const qs = R.mcq.questions || [];
+  const st = MCQ_STATE;
+  let sel = null;
+  const share = () => { const ans = {}; Object.keys(st.shown).forEach(k => { if (st.shown[k] && qs[k]) ans[k] = +qs[k].answer; }); liveView({ mcq: st.i, mcqAns: ans }); };
+  const draw = () => {
+    const i = st.i, q = qs[i], shown = !!st.shown[i] || document.body.classList.contains("answers");
+    el.innerHTML = head("🅰️", label("mcq"), `Question ${i + 1} of ${qs.length}`) +
+      `<div class="card" style="font-size:1.15em;font-weight:900">${esc(q.question)}</div>
+       <div class="opts">${(q.options || []).map((o, k) => `<button class="opt ${shown && k === +q.answer ? "right" : ""} ${shown && sel === k && k !== +q.answer ? "wrong" : ""} ${!shown && sel === k ? "picked" : ""}" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div>
+       <div class="row" style="justify-content:space-between;margin-top:1em"><button class="big-btn alt" data-p ${i === 0 ? "disabled" : ""}>‹ Previous question</button>
+         <button class="big-btn ${shown ? "alt" : ""}" data-show>${shown ? "🙈 Hide the answer" : "✔ Show the answer"}</button>
+         <button class="big-btn" data-n ${i === qs.length - 1 ? "disabled" : ""}>Next question ›</button></div>`;
+    $$(".opt", el).forEach(b => b.addEventListener("click", () => { sel = sel === +b.dataset.k ? null : +b.dataset.k; draw(); }));
+    el.querySelector("[data-show]").addEventListener("click", () => { st.shown[i] = !st.shown[i]; draw(); share(); });
+    el.querySelector("[data-p]").addEventListener("click", () => { if (st.i > 0) { st.i--; sel = null; draw(); share(); } });
+    el.querySelector("[data-n]").addEventListener("click", () => { if (st.i < qs.length - 1) { st.i++; sel = null; draw(); share(); } });
+  };
+  if (qs.length) { draw(); share(); } else el.innerHTML = head("🅰️", label("mcq"), "No questions.");
+}
+
+function unpunctuate(s) {
+  return s.replace(/[.,!?;:"“”‘()\[\]—–…]/g, " ").replace(/(^|\s)['’]|['’](\s|$)/g, "$1$2")
+          .replace(/\b([A-Za-z]+)\b/g, w => w === "I" ? w : w.toLowerCase()).replace(/\s+/g, " ").trim();
+}
+
+/* ================================================================
+   SLIDE LIST
+   ================================================================ */
+/* The rehearsal stages, used as chips on the reading-aloud slides */
+const READ_STEPS = [["👂", "Listen to it read well"], ["🔁", "Echo it and read it together"], ["👫", "Read it with a partner"], ["🎭", "Perform it"], ["💭", "Think about how we did"]];
+const wordCount = i => plainText(T.paragraphs[i]).split(/\s+/).filter(Boolean).length;
+function parseRange(r) {
+  const set = new Set();
+  String(r || "").replace(/paragraphs?|p/gi, "").split(/\s*,\s*/).forEach(part => {
+    const m = part.match(/(\d+)\s*(?:-|–|to)\s*(\d+)/); if (m) { for (let k = +m[1]; k <= +m[2]; k++) set.add(k); return; }
+    const n = parseInt(part, 10); if (n) set.add(n);
+  });
+  const valid = [...set].filter(n => n >= 1 && n <= pIdx.length);
+  return valid.length && valid.length < pIdx.length ? new Set(valid) : null;
+}
+const RANGE = {};
+/* The teacher chooses the paragraphs to rehearse on the board; whatever the
+   AI suggested is only offered as a starting point. */
+const SUGGEST = { read: parseRange(T.readAloud || (T.lessonPlan && T.lessonPlan.fluency && T.lessonPlan.fluency.paragraphs)) };
+RANGE.read = null;
+function setFocus(g, set) {
+  RANGE[g] = set && set.size ? set : null;
+  Object.keys(READ_PLANS).forEach(k => { if (k.startsWith(g)) delete READ_PLANS[k]; });
+}
+const inRange = (set, i) => { if (!set) return true; const n = pNumOf(i); if (n) return set.has(n); const nx = pIdx.find(k => k > i); return nx != null && set.has(pNumOf(nx)); };
+function rangeLabel(set) {
+  const a = [...set].sort((x, y) => x - y), parts = [];
+  for (let k = 0; k < a.length; k++) { let j = k; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; parts.push(j > k ? `${a[k]}–${a[j]}` : `${a[k]}`); k = j; }
+  return `Paragraph${a.length > 1 ? "s" : ""} ${parts.join(", ")} of the text`;
+}
+/* A child-friendly opening slide: what we are doing with this text today */
+function renderLessonStart(el, secs) {
+  const WHAT = {
+    read: ["📖", "Read it really well", "We read it, rehearse it and make it sound like a storyteller."],
+    vocab: ["💬", "Learn some new words", "We find the tricky words and learn what they mean."],
+    explore: ["🔎", "Dig into the text", "We ask questions about it, like detectives, to work out what it really means."],
+    activities: ["✨", "Do something with it", "We use the text to practise our reading and writing."],
+    comp: ["❓", "Show what we understand", "We answer questions using evidence from the text."]
+  };
+  const list = secs.filter(g => WHAT[g]);
+  el.innerHTML = `<div class="divider"><div class="lessonfriendly"><div class="bigicon">📖</div>
+    <h1>${esc(T.title)}</h1>
+    <div class="whatis">Today we are working on this text together.</div>
+    <div class="dogrid" style="--n:${Math.max(1, list.length)}">${list.map(g => `<div><i>${WHAT[g][0]}</i>${esc(WHAT[g][1])}</div>`).join("")}</div>
+    ${list.length ? `<p style="margin-top:.9em;opacity:.85">${esc(WHAT[list[0]][2])}</p>` : ""}</div></div>`;
+}
+const slides = [];
+const TEXTACT = ["prosody_guide", "questioning_prompts", "fluency_rubric", "text_structure", "cross_curricular"];
+const add = (group, title, render, resId, act) => slides.push({ group, title, render, resId, act: act || (TEXTACT.includes(resId) ? "text" : resId) || null });
+const has = id => Object.prototype.hasOwnProperty.call(R, id) && R[id];
+
+/* ================================================================
+   THE DECK
+   One text; the sections that appear are the ones the teacher ticked.
+   The text itself is always there, so "Read the text" is always a section.
+   ================================================================ */
+const picked = g => (DECK_ORDER[g] || []).filter(has);
+const cycle = has("read_aloud_cycle");
+const SECS = ["read", "vocab", "explore", "activities", "comp"].filter(g => g === "read" || picked(g).length);
+
+add("intro", "Title", renderTitle, null, "title");
+if ((T.glossary || []).length && !picked("vocab").length)
+  add("intro", "Key vocabulary", el => renderVocab(el, (T.glossary || []).map(g => ({ word: g.word, definition: g.definition })), "Key vocabulary", "Tap a card to see what it means."), null, "glossary");
+
+/* stage chips, used on the reading-aloud slides only */
+const stageChip = k => { const st = READ_STEPS[k]; return `<span class="stagechip"><b>${st[0]}</b>${esc(st[1])}</span>`; };
+const Sread = (k, title, render, resId, act, lead) => {
+  const wrapped = cycle && k != null ? el => { render(el); el.insertAdjacentHTML("afterbegin", stageChip(k)); } : render;
+  add("read", title, wrapped, resId, act);
+  const sl = slides[slides.length - 1];
+  if (sl.act === "text" && cycle && k != null) sl.view = { icon: READ_STEPS[k][0], label: READ_STEPS[k][1], lead: lead || "" };
+  else if (sl.act === "text") sl.view = { icon: "📖", label: title, lead: lead || "" };
+};
+function promptSlide(el, icon, title, lead, qs, big) {
+  el.innerHTML = head(icon, title, lead) + (big ? qs.map(q => `<div class="bigq">${esc(q)}</div>`).join("") : `<div>${qs.map((q, i) => `<div class="card"><div class="qrow"><span class="num">${i + 1}</span><b>${esc(q)}</b></div></div>`).join("")}</div>`);
+}
+
+/* ---------- Read the text ---------- */
+{
+  const RF = () => RANGE.read;
+  const modelLead = cycle
+    ? "Listen as I read it aloud with expression. Follow on your copy. Listen for my phrasing, my pace and the words I stress."
+    : "Let's read the text together. Tap an underlined word to see what it means.";
+  Sread(0, cycle ? "Listen to the text" : "The text",
+    el => renderText(el, { lead: modelLead, focus: RF, choose: cycle ? "read" : null, prosody: has("prosody_guide") }),
+    has("prosody_guide") ? "prosody_guide" : null, "text", modelLead);
+
+  if (cycle) {
+    Sread(1, "Echo and choral reading", el => renderReadAloud(el, { kind: "echo", key: "read-echo", range: RF, lead: "Follow on your copy. Copy the teacher's tone, phrasing and rhythm." }), null, "text");
+    if (has("prosody_guide") && (R.prosody_guide.notes || []).length) Sread(1, "How to read it", renderProsodyNotes, "prosody_guide");
+    const pairLead = "Read with your partner, taking turns (Reader A and Reader B). Read it three times: each time, more accurate and more expressive. Highlight any tricky bits to work on.";
+    Sread(2, "Paired repeated reading", el => renderText(el, { lead: pairLead, focus: RF, readers: true }), null, "text", pairLead);
+    if (has("paired_reading")) Sread(2, label("paired_reading"), RENDER.paired_reading, "paired_reading");
+    if (has("performance_card")) Sread(3, label("performance_card"), RENDER.performance_card, "performance_card");
+    const perfLead = "Perform it to the class or your group. Use your voice, your pace, your pauses and gestures to bring it to life.";
+    Sread(3, "Perform it", el => renderText(el, { lead: perfLead, focus: RF, readers: true }), null, "text", perfLead);
+  } else if (!has("prosody_guide") && picked("read").length) {
+    // no rehearsal cycle, but fluency sheets were made: give the class one reading-aloud slide
+    const aloud = "Read it aloud with your partner, taking turns. Make it sound as good as you can.";
+    Sread(null, "Read it aloud", el => renderText(el, { lead: aloud, readers: true }), null, "text", aloud);
+  }
+  if (has("fluency_rubric")) Sread(cycle ? 4 : null, label("fluency_rubric"), RENDER.fluency_rubric, "fluency_rubric");
+  if (has("fluency_reflection")) Sread(cycle ? 4 : null, label("fluency_reflection"), RENDER.fluency_reflection, "fluency_reflection");
+}
+
+/* ---------- every other section ---------- */
+["vocab", "explore", "activities", "comp"].forEach(g => {
+  const ids = picked(g);
+  if (!ids.length) return;
+  add(g, GROUPS[g].name, el => renderDivider(el, g), null, "div:" + g);
+  ids.forEach(id => { const fn = RENDER[id]; if (fn) add(g, label(id), fn, id); });
+});
+
+/* ================================================================
+   NAVIGATION
+   ================================================================ */
+let cur = 0;
+function show(i) {
+  cur = Math.max(0, Math.min(slides.length - 1, i));
+  const s = slides[cur];
+  document.body.className = document.body.className.replace(/\bg-\w+\b/g, "").trim() + " g-" + s.group;
+  const el = $("#slide");
+  el.innerHTML = ""; el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  try { s.render(el); } catch (err) { el.innerHTML = `<div class="card">Sorry — this part of the lesson couldn't be shown (${esc(err.message)}).</div>`; }
+  $("#stage").scrollTop = 0;
+  $("#tSec").textContent = GROUPS[s.group].name;
+  booksOn = false; paintTabs();
+  { const inSec = slides.filter(x => x.group === s.group); $("#count").textContent = `${inSec.indexOf(s) + 1}/${inSec.length}`; }
+  $("#prev").disabled = cur === 0; $("#next").disabled = cur === slides.length - 1;
+  $$(".dot").forEach((d, k) => d.classList.toggle("on", k === cur));
+  $$(".dl-item").forEach((d, k) => d.classList.toggle("on", k === cur));
+  try { parent !== window && parent.postMessage({ type:"rrg-slide", index: cur }, "*"); } catch {}
+  showHooks.forEach(f => { try { f(s); } catch (e) {} });
+}
+const showHooks = [];
+$("#dots").innerHTML = slides.map((s, i) => `<button class="dot g-${s.group}" title="${esc(s.title)}" data-i="${i}" style="${""}"></button>`).join("");
+$$(".dot").forEach(d => d.addEventListener("click", () => show(+d.dataset.i)));
+$("#dots").classList.toggle("many", slides.length > 22);
+$("#prev").addEventListener("click", () => booksOn ? show(cur) : show(cur - 1));
+$("#next").addEventListener("click", () => show(cur + 1));
+
+// slide menu
+let lastG = null;
+$("#menuList").innerHTML = slides.map((s, i) => {
+  const sec = s.group !== lastG ? `<div class="dl-sec">${esc(GROUPS[s.group].name)}</div>` : ""; lastG = s.group;
+  return `${sec}<button class="dl-item g-${s.group}" data-i="${i}"><span class="sw"></span>${esc(s.title)}</button>`;
+}).join("");
+$$(".dl-item").forEach(b => b.addEventListener("click", () => { show(+b.dataset.i); closeAll(); }));
+
+/* ---------- section tabs, In books, more menu, pen, spotlight (Grammar Works controls) ---------- */
+let booksOn = false, bookSel = null;
+const TAB_NAMES = { intro: "Start", read: "Read", vocab: "Vocabulary", explore: "Interrogate", activities: "Activities", comp: "Comprehension" };
+const TAB_C = { intro: "var(--teal)", read: "var(--coral)", vocab: "var(--green)", explore: "var(--blue)", activities: "var(--purple)", comp: "var(--amber)" };
+const tabGroups = [...new Set(slides.map(x => x.group))];
+$("#tabs").innerHTML = tabGroups.map(g => `<button data-g="${g}"><i style="background:${TAB_C[g]}"></i><span>${TAB_NAMES[g]}</span></button>`).join("") +
+  `<button data-g="books"><i style="background:#fff;outline:2px solid rgba(255,255,255,.5)"></i><span>🖨 In books</span></button>`;
+$$("#tabs button").forEach(b => b.addEventListener("click", () => {
+  const g = b.dataset.g;
+  if (g === "books") return openBooks();
+  const k = slides.findIndex(x => x.group === g); if (k >= 0) show(k);
+}));
+function paintTabs() {
+  const g = booksOn ? "books" : slides[cur] && slides[cur].group;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.g === g));
+  $("#prev").disabled = booksOn ? false : cur === 0;
+  $("#next").disabled = booksOn ? true : cur === slides.length - 1;
+}
+function openBooks(id) {
+  booksOn = true;
+  document.body.className = document.body.className.replace(/\bg-\w+\b/g, "").trim() + " g-books";
+  $("#tSec").textContent = "In books"; $("#count").textContent = "";
+  if (id) bookSel = id; else if (!bookSel || !SHEETS.some(x => x.id === bookSel)) bookSel = (SHEETS.find(x => x.id === "text") || SHEETS[0] || {}).id;
+  const s = SHEETS.find(x => x.id === bookSel);
+  const ansId = bookSel && !/_ans$/.test(bookSel) && SHEETS.some(x => x.id === bookSel + "_ans") ? bookSel + "_ans" : null;
+  const list = w => SHEETS.filter(x => x.who === w).map(x => `<button class="bitem ${x.id === bookSel ? "on" : ""}" data-b="${x.id}">${esc(x.title)}</button>`).join("");
+  $("#slide").innerHTML = `<div class="books"><div class="blist"><h4>For pupils</h4>${list("pupil")}<h4>For the teacher</h4>${list("teacher")}</div>
+    <div><div class="bbar"><button class="ib pri" data-print>🖨 Print this</button>${ansId ? `<button class="ib" data-b="${ansId}">👁 Answer copy</button>` : ""}
+      <button class="ib" data-several>☑️ Print several…</button><span style="color:var(--muted);font-weight:700">Show it on the board, or print 1, 2 or 4 to a page.</span></div>
+      <div class="paper">${s ? `<div class="sheet">${s.build()}</div>` : "No worksheets in this lesson."}</div></div></div>`;
+  $$("#slide [data-b]").forEach(b => b.addEventListener("click", () => openBooks(b.dataset.b)));
+  const pb = $("#slide [data-print]"); if (pb) pb.onclick = () => s && printModal(s);
+  $("#slide [data-several]").onclick = () => openDrawer("#sheets");
+  $("#stage").scrollTop = 0;
+  paintTabs();
+}
+function printModal(sheetObj) {
+  const m = document.createElement("div"); m.className = "printmodal";
+  m.innerHTML = `<div class="mcard"><h3 style="margin:0 0 6px">Print “${esc(sheetObj.title)}”</h3>
+    <p style="color:var(--muted);font-weight:700;margin:0">Two and four print the same sheet repeated, to cut up.</p>
+    <div class="mrow"><button class="ib pri" data-p="one">1 per page</button></div>
+    <div class="mrow"><button class="ib" data-p="four">4 per page · portrait</button><button class="ib" data-p="two">2 per page · landscape</button></div>
+    <div class="mrow"><button class="ib" data-x>Cancel</button></div></div>`;
+  m.addEventListener("click", e => {
+    if (e.target === m || e.target.closest("[data-x]")) return m.remove();
+    const b = e.target.closest("[data-p]"); if (!b) return;
+    m.remove(); b.dataset.p === "one" ? printSheets([sheetObj]) : printCopies(sheetObj, b.dataset.p);
+  });
+  document.body.appendChild(m);
+}
+function printCopies(sheetObj, mode) {
+  const n = mode === "four" ? 4 : 2, MM = 96 / 25.4;
+  const st = document.createElement("style"); st.id = "pagestyle";
+  st.textContent = "@page{size:A4 " + (mode === "two" ? "landscape" : "portrait") + ";margin:8mm}";
+  document.head.appendChild(st);
+  const html = sheetObj.build();
+  $("#printArea").innerHTML = Array.from({ length: n }, () => `<div class="pcopy"><div class="pinner"><div class="sheet">${html}</div></div></div>`).join("");
+  document.body.classList.add(mode === "four" ? "pr4" : "pr2", "measuring");
+  const cell = mode === "four" ? { w: 92, h: 133 } : { w: 135, h: 186 }, srcW = mode === "four" ? 150 : 180;
+  const inners = $$("#printArea .pinner");
+  inners.forEach(el => { el.style.width = srcW + "mm"; el.style.transform = "none"; });
+  const hmm = inners[0].getBoundingClientRect().height / MM;
+  const scale = Math.min(cell.w / srcW, cell.h / Math.max(1, hmm));
+  inners.forEach(el => el.style.transform = "scale(" + scale.toFixed(3) + ")");
+  document.body.classList.remove("measuring");
+  setTimeout(() => { window.print(); setTimeout(() => { document.body.classList.remove("pr4", "pr2"); st.remove(); $("#printArea").innerHTML = ""; }, 600); }, 80);
+}
+
+/* more menu */
+$("#moreBtn").addEventListener("click", e => {
+  if ($("#pop")) { $("#pop").remove(); return; }
+  const d = document.createElement("div"); d.className = "pop"; d.id = "pop";
+  d.innerHTML = `<button data-m="timer">⏱ Set a timer</button><button data-m="pen">✏️ ${penOn ? "Put the pen away" : "Write on the board"}</button>
+    <button data-m="spot">🔦 Show it big</button><button data-m="menu">☰ All slides</button><button data-m="books">🖨 Worksheets</button>
+    <div class="row2"><button data-m="small">A−</button><button data-m="big">A+</button></div><button data-m="full">⛶ Full screen</button>`;
+  document.body.appendChild(d);
+  const r = e.currentTarget.getBoundingClientRect();
+  d.style.top = (r.bottom + 8) + "px"; d.style.left = Math.max(10, Math.min(innerWidth - d.offsetWidth - 10, r.right - d.offsetWidth)) + "px";
+  d.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-m]"); if (!b) return;
+    const m = b.dataset.m; if (m !== "small" && m !== "big") d.remove();
+    if (m === "timer") $("#timerBtn").click();
+    if (m === "pen") togglePen();
+    if (m === "spot") spotlight();
+    if (m === "menu") openDrawer("#menu");
+    if (m === "books") openBooks();
+    if (m === "small") $("#fsDown").click();
+    if (m === "big") $("#fsUp").click();
+    if (m === "full") $("#fullBtn").click();
+  });
+  setTimeout(() => document.addEventListener("pointerdown", function off(ev) { if (!ev.target.closest("#pop") && !ev.target.closest("#moreBtn")) { const p = $("#pop"); p && p.remove(); document.removeEventListener("pointerdown", off); } }), 0);
+});
+
+/* pen: write on the board */
+let penOn = false, pctx = null, pdraw = false, pcol = "#E0483C";
+function togglePen() { penOn ? killPen() : startPen(); }
+function startPen() {
+  const c = $("#pen"), st = $("#stage");
+  c.style.height = st.scrollHeight + "px"; c.width = st.clientWidth; c.height = st.scrollHeight;
+  c.classList.add("on"); penOn = true; pctx = c.getContext("2d"); pctx.lineCap = "round"; pctx.lineJoin = "round";
+  const bar = $("#penTools");
+  bar.innerHTML = ["#E0483C", "#17212E", "#3E8E26", "#2E9BE0", "#F5B225", "#FFFFFF"].map(col => `<button data-col="${col}" class="pc ${col === pcol ? "on" : ""}" title="${col === "#FFFFFF" ? "Rubber" : "Pen colour"}">${col === "#FFFFFF" ? "🧽" : `<i style="background:${col}"></i>`}</button>`).join("") +
+    `<button class="tb2" data-clear title="Rub out everything">Clear</button><button class="tb2 go" data-off>Done</button>`;
+  bar.onclick = e => {
+    const cb = e.target.closest("[data-col]"); if (cb) { pcol = cb.dataset.col; $$("#penTools [data-col]").forEach(x => x.classList.toggle("on", x === cb)); return; }
+    if (e.target.closest("[data-clear]")) pctx.clearRect(0, 0, c.width, c.height);
+    if (e.target.closest("[data-off]")) killPen();
+  };
+  document.body.classList.add("penon"); $("#penBtn").classList.add("on");
+  const pos = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  c.onpointerdown = e => { pdraw = true; c.setPointerCapture(e.pointerId); const [x, y] = pos(e); pctx.beginPath(); pctx.moveTo(x, y);
+    const rub = pcol === "#FFFFFF"; pctx.globalCompositeOperation = rub ? "destination-out" : "source-over"; pctx.strokeStyle = rub ? "#000" : pcol; pctx.lineWidth = rub ? 34 : 6; };
+  c.onpointermove = e => { if (!pdraw) return; const [x, y] = pos(e); pctx.lineTo(x, y); pctx.stroke(); };
+  c.onpointerup = () => { pdraw = false; };
+}
+function killPen() { const c = $("#pen"); c.classList.remove("on"); const x = c.getContext("2d"); x && x.clearRect(0, 0, c.width, c.height); $("#penTools").innerHTML = ""; document.body.classList.remove("penon"); $("#penBtn").classList.remove("on"); penOn = false; }
+$("#penBtn").addEventListener("click", togglePen);
+showHooks.push(() => { if (penOn) killPen(); });
+
+/* spotlight: show the current slide big */
+function spotlight() {
+  const d = document.createElement("div"); d.className = "spotov";
+  d.innerHTML = `<div class="in slide">${$("#slide").innerHTML}</div>`;
+  d.addEventListener("click", e => { if (!e.target.closest(".in")) d.remove(); });
+  document.body.appendChild(d);
+}
+
+/* ---------- glossary popups, reveal buttons ---------- */
+document.addEventListener("click", e => {
+  const g = e.target.closest(".gw");
+  $$(".popdef").forEach(p => p.remove());
+  if (g) {
+    const d = glossMap[g.dataset.g]; if (!d) return;
+    const r = g.getBoundingClientRect();
+    const pop = document.createElement("div"); pop.className = "popdef";
+    pop.innerHTML = `<b>${esc(d.word)}</b>${esc(d.definition)}`;
+    document.body.appendChild(pop);
+    pop.style.left = Math.min(window.innerWidth - pop.offsetWidth - 10, Math.max(10, r.left)) + "px";
+    pop.style.top = (r.bottom + 8 + pop.offsetHeight > window.innerHeight ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + "px";
+    e.stopPropagation(); return;
+  }
+  const rv = e.target.closest("[data-reveal]");
+  if (rv) { const a = rv.nextElementSibling; a.classList.toggle("show"); rv.textContent = a.classList.contains("show") ? "Hide answer" : "Show answer"; }
+});
+
+/* ---------- whole text, available on every slide ---------- */
+let tfs = 1;
+function openTextOverlay(paraNo) {
+  $("#tovTitle").textContent = T.title;
+  let n = 0;
+  $("#tovBody").innerHTML = T.paragraphs.map(p => { const r = paraHTML(p); if (!r.heading) n++;
+    return `<div class="ptext ${!r.heading && n === +paraNo ? "hi" : ""}" data-n="${r.heading ? "" : n}"><span class="pn">${r.heading ? "" : n}</span><div class="body">${r.html}</div></div>`; }).join("");
+  $("#textOv").classList.remove("hidden");
+  const hi = $("#tovBody .hi"), body = $("#tovBody");
+  body.scrollTop = 0;
+  if (hi) setTimeout(() => body.scrollTo({ top: hi.offsetTop - body.offsetTop - body.clientHeight / 3, behavior: "smooth" }), 50);
+}
+function closeTextOverlay() { $("#textOv").classList.add("hidden"); }
+$("#textBtn").addEventListener("click", () => $("#textOv").classList.contains("hidden") ? openTextOverlay() : closeTextOverlay());
+$("#tovClose").addEventListener("click", closeTextOverlay);
+$("#textOv").addEventListener("click", e => { if (e.target.id === "textOv") closeTextOverlay(); });
+$("#tovBig").addEventListener("click", () => { tfs = Math.min(1.8, tfs + .1); $("#tovBody").style.setProperty("--tfs", tfs); });
+$("#tovSmall").addEventListener("click", () => { tfs = Math.max(.7, tfs - .1); $("#tovBody").style.setProperty("--tfs", tfs); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-para]"); if (b) { e.stopPropagation(); openTextOverlay(b.dataset.para); } });
+
+/* ---------- toolbar ---------- */
+let fs = 1;
+const setFs = v => { fs = Math.round(Math.max(.6, Math.min(2, v)) * 10) / 10; document.documentElement.style.setProperty("--fs", fs); const pc = document.getElementById("fsPct"); if (pc) pc.textContent = Math.round(fs * 100) + "%"; };
+$("#fsMinus").addEventListener("click", () => setFs(fs - .1));
+$("#fsPlus").addEventListener("click", () => setFs(fs + .1));
+$("#fsUp").addEventListener("click", () => setFs(fs + .1));
+$("#fsDown").addEventListener("click", () => setFs(fs - .1));
+const toggleAnswers = () => { document.body.classList.toggle("answers"); $("#ansBtn").classList.toggle("on", document.body.classList.contains("answers")); if (slides[cur].resId === "mcq") show(cur); };
+$("#ansBtn").addEventListener("click", toggleAnswers);
+$("#fullBtn").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); });
+function openDrawer(id) { closeAll(); $(id).classList.add("open"); $("#scrim").classList.remove("hidden"); }
+function closeAll() { $$(".drawer").forEach(d => d.classList.remove("open")); $("#scrim").classList.add("hidden"); $("#timerPick").classList.add("hidden"); }
+$("#menuBtn").addEventListener("click", () => openDrawer("#menu"));
+$("#sheetsBtn").addEventListener("click", () => openDrawer("#sheets"));
+$("#scrim").addEventListener("click", closeAll);
+$$("[data-close]").forEach(b => b.addEventListener("click", closeAll));
+
+/* ---------- timer ---------- */
+let tEnd = 0, tInt = null;
+$("#timerPick").innerHTML = [1,2,3,5,10,15].map(m => `<button data-m="${m}">${m} min</button>`).join("") + `<button data-m="0.5">30 sec</button><button data-m="custom">Other…</button><button data-m="stop">Stop</button>`;
+$("#timerBtn").addEventListener("click", () => { const p = $("#timerPick"); const was = p.classList.contains("hidden"); closeAll(); p.classList.toggle("hidden", !was); });
+$$("#timerPick button").forEach(b => b.addEventListener("click", () => {
+  let m = b.dataset.m;
+  closeAll();
+  if (m === "stop") return stopTimer();
+  if (m === "custom") { m = parseFloat(prompt("How many minutes?", "4")); if (!(m > 0)) return; }
+  startTimer(parseFloat(m) * 60);
+}));
+let liveTimer = null;
+function startTimer(sec) {
+  if (liveTimer) return liveTimer(sec);
+  tEnd = Date.now() + sec * 1000; clearInterval(tInt);
+  const t = $("#timer"); t.classList.remove("hidden", "done");
+  const tick = () => {
+    const left = Math.max(0, Math.round((tEnd - Date.now()) / 1000));
+    t.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    if (left <= 0) { clearInterval(tInt); t.classList.add("done"); t.textContent = "⏰ Time!"; beep(); }
+  };
+  tick(); tInt = setInterval(tick, 250);
+}
+function stopTimer() { if (liveTimer) return liveTimer(0); clearInterval(tInt); $("#timer").classList.add("hidden"); }
+$("#timer").addEventListener("click", stopTimer);
+function beep() {
+  try { const a = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .35, .7].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination);
+      g.gain.setValueAtTime(.25, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + d + .3); o.start(a.currentTime + d); o.stop(a.currentTime + d + .3); });
+  } catch {}
+}
+
+/* ---------- keyboard (works with presentation clickers) ---------- */
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (!$("#sheetView").classList.contains("hidden")) { if (e.key === "Escape") $("#sheetView").classList.add("hidden"); return; }
+  if (["ArrowRight","PageDown"," "].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (["ArrowLeft","PageUp"].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === "Home") show(0);
+  else if (e.key === "End") show(slides.length - 1);
+  else if (e.key === "a" || e.key === "A") toggleAnswers();
+  else if (e.key === "f" || e.key === "F") $("#fullBtn").click();
+  else if (e.key === "t" || e.key === "T") $("#timerBtn").click();
+  else if (e.key === "m" || e.key === "M") openDrawer("#menu");
+  else if (e.key === "r" || e.key === "R") $("#textBtn").click();
+  else if (e.key === "w" || e.key === "W") openDrawer("#sheets");
+  else if (e.key === "+" || e.key === "=") setFs(fs + .1);
+  else if (e.key === "-") setFs(fs - .1);
+  else if (e.key === "Escape") { closeAll(); closeTextOverlay(); }
+});
+
+/* ================================================================
+   WORKSHEETS (print / show on board)
+   ================================================================ */
+const lines = n => `<div class="lines">${"<div></div>".repeat(n)}</div>`;
+const sheetHead = (title, pupil = true) => `<div class="sh-head"><h1>${esc(title)}</h1>${pupil ? `<div class="nm">Name: ____________________ &nbsp; Date: __________</div>` : `<span class="teacher">TEACHER COPY</span>`}</div>`;
+const sub = `<div style="font-size:10pt;color:#555;margin:-6px 0 10px">${esc(T.title)} · ${esc(P.meta && P.meta.year || "")}</div>`;
+function textBlock(wide) {
+  let n = 0;
+  return `<div class="${wide ? "wide" : ""}">${T.paragraphs.map(p => { const r = paraHTML(p, { plain: true }); if (!r.heading) n++; return `<div class="p"><span class="pn">${r.heading ? "" : n}</span><div>${r.html}</div></div>`; }).join("")}</div>`;
+}
+const SHEETS = [];
+const sheet = (id, title, who, build) => SHEETS.push({ id, title, who, build });
+
+sheet("text", "The text", "pupil", () => sheetHead(T.title) + textBlock(false) +
+  ((T.glossary || []).length ? `<div class="box"><b>Glossary</b>${T.glossary.map(g => `<div><b>${esc(g.word)}</b> — ${esc(g.definition)}</div>`).join("")}</div>` : ""));
+if (has("prosody_guide")) sheet("prosody_guide", label("prosody_guide"), "teacher", () => sheetHead(label("prosody_guide"), false) + sub +
+  `<div class="box"><b>Key:</b> <b>bold</b> = stress · | = pause · ↑ = rising tone · ↓ = falling tone · <u>underlined</u> = slower</div>` +
+  (R.prosody_guide.annotated || []).map((a, i) => `<div class="p"><span class="pn">${i + 1}</span><div>${esc(a).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\s)_(.+?)_(?=[\s.,!?;:]|$)/g, "$1<u>$2</u>")}</div></div>`).join("") +
+  `<h2>Notes</h2>` + (R.prosody_guide.notes || []).map(n => `<div><b>${quote(n.phrase)}</b> — ${esc(n.tip)}</div>`).join(""));
+if (has("performance_card")) sheet("performance_card", label("performance_card"), "pupil", () => sheetHead(label("performance_card")) + sub +
+  `<table><tr><th style="width:55%">Line from the text</th><th>Performance tip</th></tr>${(R.performance_card.lines || []).map(l => `<tr><td><i>${quote(l.line)}</i></td><td>${esc(l.tip)}</td></tr>`).join("")}</table>` +
+  ((R.performance_card.reminders || []).length ? `<div class="box"><b>Remember:</b><ul>${R.performance_card.reminders.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : ""));
+if (has("paired_reading")) sheet("paired_reading", label("paired_reading"), "pupil", () => sheetHead(label("paired_reading")) + sub +
+  `<p>Read with your partner three times. After each read, colour in 1, 2 or 3 circles for each skill.</p>
+   <table><tr><th></th><th>Accuracy</th><th>Expression</th><th>Confidence</th><th style="width:38%">What I improved</th></tr>
+   ${[1,2,3].map(n => `<tr style="height:70px"><td><b>Read ${n}</b></td>${'<td><span class="circle"></span><span class="circle"></span><span class="circle"></span></td>'.repeat(3)}<td></td></tr>`).join("")}</table>
+   <p>1 circle = I need more practice · 2 circles = getting there · 3 circles = confident and smooth</p><h2>My partner's comment</h2>${lines(3)}`);
+if (has("fluency_reflection")) sheet("fluency_reflection", label("fluency_reflection"), "teacher", () => sheetHead(label("fluency_reflection"), false) + sub + `<ol>${(R.fluency_reflection.questions || []).map(q => `<li style="margin-bottom:8px">${esc(q)}</li>`).join("")}</ol>`);
+if (has("fluency_rubric")) {
+  const fr = who => () => {
+    const d = R.fluency_rubric;
+    return sheetHead(label("fluency_rubric"), who === "pupil") + sub +
+      `<p>Circle a number for each one. 1 = not yet · 2 = getting there · 3 = nearly · 4 = confident and expressive.</p>
+       <table><tr><th style="width:18%">What</th><th style="width:34%">What it sounds like</th>${who === "teacher" ? `<th>Listen for</th>` : ""}<th style="width:20%">1 &nbsp; 2 &nbsp; 3 &nbsp; 4</th></tr>
+       ${(d.criteria || []).map(c => `<tr style="height:58px"><td><b>${esc(c.name)}</b></td><td>${esc(c.pupil)}</td>${who === "teacher" ? `<td>${esc(c.look)}</td>` : ""}<td>${'<span class="circle"></span>'.repeat(4)}</td></tr>`).join("")}</table>` +
+      ((d.tricky || []).length ? `<div class="box"><b>Rehearse these words first:</b> ${d.tricky.map(t => esc(t.word)).join(" · ")}${who === "teacher" ? `<div style="color:#555;margin-top:4px">${d.tricky.map(t => `${esc(t.word)} — ${esc(t.why)}`).join("<br>")}</div>` : ""}</div>` : "") +
+      ((d.targets || []).length ? `<h2>My next step</h2><div class="box"><ul>${d.targets.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>${lines(2)}` : "");
+  };
+  sheet("fluency_rubric", label("fluency_rubric"), "pupil", fr("pupil"));
+  sheet("fluency_rubric_ans", label("fluency_rubric") + " — teacher copy", "teacher", fr("teacher"));
+}
+if (has("stop_and_think")) {
+  const st = ans => () => sheetHead(label("stop_and_think"), !ans) + sub +
+    `<p>${ans ? "Read up to each stop, ask the question, then take answers before reading on." : "Write your answer at each stop."}</p>` +
+    (R.stop_and_think.stops || []).map((x, i) => `<div class="box" style="page-break-inside:avoid"><b>${i + 1}.</b> ${x.paragraph ? `<span class="tag">P${esc(x.paragraph)}</span>` : ""}
+      ${x.after ? `<div style="color:#555"><i>Stop after: ${quote(x.after)}</i></div>` : ""}
+      <div><b>${esc(x.question)}</b></div>${ans ? `<div style="color:#14532d">✔ ${esc(x.listenFor)}</div>` : lines(2)}</div>`).join("");
+  sheet("stop_and_think", label("stop_and_think"), "pupil", st(false));
+  sheet("stop_and_think_ans", label("stop_and_think") + " — teacher notes", "teacher", st(true));
+}
+if (has("question_ladder")) {
+  const ql = ans => () => sheetHead(label("question_ladder"), !ans) + sub +
+    (R.question_ladder.ladders || []).map((l, i) => `<div style="page-break-inside:avoid"><h2>Ladder ${i + 1}${l.focus ? ` — ${esc(l.focus)}` : ""}</h2>
+      ${l.quote ? `<div class="box"><i>${quote(l.quote)}</i></div>` : ""}
+      <table><tr><th style="width:26%">Step</th><th>Question</th></tr>${(l.rungs || []).map(r => `<tr><td><b>${esc(r.level)}</b></td><td>${esc(r.question)}${ans ? `<div style="color:#14532d">✔ ${esc(r.answer)}</div>` : lines(2)}</td></tr>`).join("")}</table></div>`).join("");
+  sheet("question_ladder", label("question_ladder"), "pupil", ql(false));
+  sheet("question_ladder_ans", label("question_ladder") + " — answers", "teacher", ql(true));
+}
+if (has("text_structure")) {
+  const ts = ans => () => {
+    const d = R.text_structure;
+    return sheetHead(label("text_structure"), !ans) + sub +
+      (d.overview && ans ? `<div class="box"><b>Structure:</b> ${esc(d.overview)}</div>` : "") +
+      `<table><tr><th style="width:4em">Para</th><th style="width:42%">What does this paragraph do?</th><th>How do we know?</th></tr>${
+        (d.parts || []).map(pt => `<tr style="height:52px"><td><b>${esc(pt.paragraph)}</b></td><td>${ans ? esc(pt.job) : ""}</td><td>${ans && pt.evidence ? `<i>${quote(pt.evidence)}</i>` : ""}</td></tr>`).join("")}</table>` +
+      ((d.links || []).length ? `<h2>Words that join the text together</h2><table><tr><th style="width:28%">Word or phrase</th><th style="width:28%">What it is</th><th>What it does</th></tr>${
+        d.links.map(l => `<tr style="height:46px"><td><b>${esc(l.device)}</b></td><td>${ans ? esc(l.type) : ""}</td><td>${ans ? esc(l.effect) : ""}</td></tr>`).join("")}</table>` : "") +
+      (d.question ? `<h2>Think about it</h2><div class="box"><b>${esc(d.question)}</b></div>${ans ? "" : lines(4)}` : "");
+  };
+  sheet("text_structure", label("text_structure"), "pupil", ts(false));
+  sheet("text_structure_ans", label("text_structure") + " — answers", "teacher", ts(true));
+}
+if (has("cross_curricular")) sheet("cross_curricular", label("cross_curricular"), "teacher", () => {
+  const d = R.cross_curricular;
+  return sheetHead(label("cross_curricular"), false) + sub +
+    (d.bigQuestion ? `<div class="box"><b>Enquiry question:</b> ${esc(d.bigQuestion)}</div>` : "") +
+    `<table><tr><th style="width:16%">Subject</th><th style="width:30%">Objective</th><th>How this text helps</th><th style="width:26%">Follow-on activity</th></tr>${
+      (d.links || []).map(l => `<tr><td><b>${esc(l.subject)}</b></td><td>${esc(l.objective)}</td><td>${esc(l.how)}</td><td>${esc(l.activity)}</td></tr>`).join("")}</table>` +
+    ((d.vocabulary || []).length ? `<h2>Shared vocabulary</h2>${d.vocabulary.map(v => `<div><b>${esc(v.word)}</b> (${esc(v.subject)}) — ${esc(v.note)}</div>`).join("")}` : "");
+});
+if (has("best_summary")) {
+  const bs = ans => () => {
+    const d = R.best_summary, sums = d.summaries || [];
+    return sheetHead(label("best_summary"), !ans) + sub +
+      `<p><b>${esc(d.question || "Which summary is best, and how do you know?")}</b></p>` +
+      sums.map((su, i) => `<div class="box"><b>${"ABC"[i] || i + 1}.</b> ${esc(su.text)}${ans ? `<div style="color:#14532d">✔ ${esc(su.verdict)}${su.why ? ` — ${esc(su.why)}` : ""}</div>` : ""}</div>`).join("") +
+      (ans ? (d.modelAnswer ? `<h2>A strong answer</h2><div class="box">${esc(d.modelAnswer)}</div>` : "")
+           : `<h2>The best summary is ______ because…</h2>${lines(5)}<h2>One of the others is wrong because…</h2>${lines(4)}`);
+  };
+  sheet("best_summary", label("best_summary"), "pupil", bs(false));
+  sheet("best_summary_ans", label("best_summary") + " — answers", "teacher", bs(true));
+}
+["vocab_cards", "vocab_pretach"].filter(has).forEach(id => sheet(id, label(id) + " (cut out)", "pupil", () => sheetHead(label(id)) + sub +
+  `<div class="cards2">${(R[id].cards || []).map(c => `<div class="cut"><div style="font-size:16pt;font-weight:900">${esc(c.word)}</div><div>${esc(c.definition)}</div>
+    ${c.example ? `<div><i>${esc(c.example)}</i></div>` : ""}${c.synonym ? `<div>Synonym: ${esc(c.synonym)}</div>` : ""}${c.family && c.family.length ? `<div>Word family: ${esc([].concat(c.family).join(", "))}</div>` : ""}${c.talk ? `<div>Talk: ${esc(c.talk)}</div>` : ""}</div>`).join("")}</div>`));
+if (has("margin_questions")) {
+  const mq = ans => () => sheetHead(label("margin_questions"), !ans) + sub + `<table><tr><th style="width:62%">Text</th><th>Questions</th></tr>${T.paragraphs.map((p, i) => {
+    const qs = /^##/.test(p) ? [] : (R.margin_questions.items || []).filter(q => +q.paragraph === pNumOf(i));
+    return `<tr><td>${paraHTML(p, { plain: true }).html}</td><td>${qs.map(q => `<div style="margin-bottom:8px"><b>${esc(q.question)}</b>${ans ? `<div style="color:#14532d">✔ ${esc(q.answer)}</div>` : lines(2)}</div>`).join("")}</td></tr>`;
+  }).join("")}</table>`;
+  sheet("margin_questions", label("margin_questions"), "pupil", mq(false));
+  sheet("margin_questions_ans", label("margin_questions") + " — answers", "teacher", mq(true));
+}
+if (has("text_marking")) sheet("text_marking", label("text_marking"), "pupil", () => sheetHead(label("text_marking")) + sub +
+  `<div class="box">${(R.text_marking.tasks || []).map((t, i) => `<div><b>${i + 1}. ${esc(t.instruction)}</b> (${esc(t.colour || "")} ${esc(t.mark || "")}) — ${esc(t.prompt)}</div>`).join("")}</div>` + textBlock(true));
+if (has("slow_read_questions")) {
+  const sr = ans => () => sheetHead(label("slow_read_questions"), !ans) + sub + (R.slow_read_questions.questions || []).map((q, i) => `<div style="margin-bottom:6px"><b>${i + 1}.</b> <span class="tag">${esc(q.type)}</span>${q.paragraph ? `<span class="tag">P${esc(q.paragraph)}</span>` : ""} ${esc(q.question)}${ans ? `<div style="color:#14532d">✔ ${esc(q.answer)}</div>` : lines(2)}</div>`).join("");
+  sheet("slow_read_questions", label("slow_read_questions"), "pupil", sr(false));
+  sheet("slow_read_questions_ans", label("slow_read_questions") + " — answers", "teacher", sr(true));
+}
+if (has("sentence_effect")) sheet("sentence_effect", label("sentence_effect"), "pupil", () => sheetHead(label("sentence_effect")) + sub +
+  (R.sentence_effect.items || []).map((it, i) => `<div class="box"><b>${i + 1}. ${quote(it.quote)}</b><div>Technique: ${esc(it.technique)}</div>${lines(2)}<div>Effect: ${esc(it.effect)}</div>${lines(2)}</div>`).join(""));
+if (has("discussion_questions")) sheet("discussion_questions", label("discussion_questions"), "teacher", () => sheetHead(label("discussion_questions"), false) + sub +
+  (R.discussion_questions.sections || []).map(s => `<h2>${esc(s.name)} ${s.paragraphs ? `(P${esc(s.paragraphs)})` : ""}</h2>${(s.questions || []).map(q => `<div style="margin-bottom:6px"><b>${esc(q.question)}</b><div style="color:#555">Stems: ${(q.stems || []).map(esc).join(" / ")}</div></div>`).join("")}`).join(""));
+if (has("inference_ladder")) sheet("inference_ladder", label("inference_ladder"), "pupil", () => {
+  const d = R.inference_ladder;
+  const lad = (l, ex) => `<table><tr><th style="width:30%">The text says…</th><td>${quote(l.says)}</td></tr><tr><th>This makes me think…</th><td>${ex ? esc(l.think) : "<br><br>"}</td></tr><tr><th>Therefore I can infer…</th><td>${ex ? esc(l.infer) : "<br><br>"}</td></tr></table>`;
+  return sheetHead(label("inference_ladder")) + sub + (d.example ? `<h2>Worked example</h2>${lad(d.example, true)}` : "") + (d.ladders || []).map((l, i) => `<h2>Your turn ${i + 1}</h2>${lad(l, false)}`).join("");
+});
+if (has("sequencing_task")) sheet("sequencing_task", label("sequencing_task"), "pupil", () => {
+  const ev = R.sequencing_task.events || [];
+  const mixed = shuffle(ev.map((_, i) => i));
+  return sheetHead(label("sequencing_task")) + sub + `<p>Cut out the events and put them in order. Then summarise each one in 10 words or fewer.</p>` +
+    mixed.map(k => `<div class="cut">${esc(ev[k])}</div>`).join("") + `<h2>My summary</h2>` + ev.map((_, i) => `<div><b>${i + 1}.</b>${lines(1)}</div>`).join("");
+});
+if (has("reading_journal")) sheet("reading_journal", label("reading_journal"), "pupil", () => sheetHead(label("reading_journal")) + sub +
+  (R.reading_journal.prompts || []).map(p => `<div class="box"><b>${esc(p.heading)}:</b> ${esc(p.prompt)}${lines(3)}</div>`).join(""));
+if (has("questioning_prompts")) sheet("questioning_prompts", label("questioning_prompts"), "teacher", () => sheetHead(label("questioning_prompts"), false) + sub +
+  `<ol>${(R.questioning_prompts.prompts || []).map(p => typeof p === "string" ? `<li>${esc(p)}</li>` : `<li style="margin-bottom:8px"><b>${esc(p.question)}</b>${p.lookFor ? `<div style="color:#555">Look for: ${esc(p.lookFor)}</div>` : ""}</li>`).join("")}</ol>`);
+if (has("cloze")) sheet("cloze", label("cloze"), "pupil", () => {
+  const tmp = document.createElement("div"); RENDER.cloze(tmp);
+  const words = $$(".wchip", tmp).map(c => c.dataset.w);
+  const body = $$(".clozetext p", tmp).map(p => `<p>${p.innerHTML.replace(/<span class="gap"[^>]*>&nbsp;<\/span>/g, '<span class="gap">&nbsp;</span>')}</p>`).join("");
+  return sheetHead(label("cloze")) + sub + `<div class="bank">Word bank: ${words.map(esc).join(" · ")}</div><div class="wide">${body}</div>`;
+});
+if (has("unpunctuated")) sheet("unpunctuated", label("unpunctuated"), "pupil", () => sheetHead(label("unpunctuated")) + sub +
+  `<p>Add the capital letters and punctuation.</p><div class="wide">${T.paragraphs.map(p => `<p>${esc(unpunctuate(plainText(p)))}</p>`).join("")}</div>`);
+if (has("synonyms")) sheet("synonyms", label("synonyms"), "pupil", () => sheetHead(label("synonyms")) + sub +
+  `<table><tr><th>Word</th><th>Synonyms</th><th>My best choice and why</th></tr>${(R.synonyms.words || []).map(w => `<tr style="height:60px"><td><b>${esc(w.word)}</b></td><td>${(w.synonyms || []).map(esc).join(", ")}</td><td></td></tr>`).join("")}</table>`);
+if (has("mcq")) {
+  const mc = ans => () => sheetHead(label("mcq"), !ans) + sub + (R.mcq.questions || []).map((q, i) => `<div style="margin-bottom:8px;page-break-inside:avoid"><b>${i + 1}. ${esc(q.question)}</b>${(q.options || []).map((o, k) => `<div style="margin-left:14px">${ans && k === +q.answer ? "✔" : '<span class="circle"></span>'} ${"ABCD"[k]}. ${esc(o)}</div>`).join("")}</div>`).join("");
+  sheet("mcq", label("mcq"), "pupil", mc(false));
+  sheet("mcq_ans", label("mcq") + " — answers", "teacher", mc(true));
+}
+if (has("word_matrix")) sheet("word_matrix", label("word_matrix"), "pupil", () => sheetHead(label("word_matrix")) + sub +
+  (R.word_matrix.roots || []).map(r => `<div class="box"><b style="font-size:15pt">${esc(r.root)}</b> — ${esc(r.meaning)}<div>Prefixes: ${(r.prefixes || []).map(esc).join(", ") || "—"} · Suffixes: ${(r.suffixes || []).map(esc).join(", ") || "—"}</div><div>Words I can build:</div>${lines(2)}</div>`).join(""));
+if (has("sentence_improver")) sheet("sentence_improver", label("sentence_improver"), "pupil", () => sheetHead(label("sentence_improver")) + sub +
+  (R.sentence_improver.sentences || []).map((s, i) => `<div class="box"><b>${i + 1}. ${esc(s.original)}</b><div style="color:#555">Hint: ${esc(s.hint)}</div>${lines(3)}</div>`).join(""));
+if (has("comprehension")) {
+  const cq = ans => () => sheetHead(label("comprehension").replace(" + Mark Scheme", "") + (ans ? " — mark scheme" : ""), !ans) + sub +
+    (R.comprehension.questions || []).map((q, i) => `<div style="margin-bottom:6px;page-break-inside:avoid"><b>${i + 1}.</b> <span class="tag">${esc(q.type)}</span>${q.paragraph ? `<span class="tag">P${esc(q.paragraph)}</span>` : ""} ${esc(q.question)}${ans ? `<div style="color:#14532d">✔ ${esc(q.answer)}</div>` : lines(/Deep|What if|Opinion/.test(q.type) ? 4 : 2)}</div>`).join("");
+  sheet("comprehension", "Comprehension questions", "pupil", cq(false));
+  sheet("comprehension_ans", "Comprehension mark scheme", "teacher", cq(true));
+}
+
+$("#sheetList").innerHTML = ["pupil", "teacher"].map(w => `<div class="dl-sec">${w === "pupil" ? "Pupil sheets" : "Teacher sheets"}</div>` +
+  SHEETS.filter(s => s.who === w).map(s => `<div class="ws"><input type="checkbox" id="ws_${s.id}" data-id="${s.id}"><label for="ws_${s.id}">${esc(s.title)}</label><button data-show="${s.id}">Show</button></div>`).join("")).join("");
+$$("#sheetList [data-show]").forEach(b => b.addEventListener("click", () => {
+  const s = SHEETS.find(x => x.id === b.dataset.show);
+  $("#svBody").innerHTML = `<div class="sheet">${s.build()}</div>`;
+  $("#svPrint").onclick = () => printSheets([s]);
+  closeAll(); $("#sheetView").classList.remove("hidden");
+}));
+$("#svClose").addEventListener("click", () => $("#sheetView").classList.add("hidden"));
+$("#selPupil").addEventListener("click", () => $$("#sheetList input").forEach(c => c.checked = SHEETS.find(s => s.id === c.dataset.id).who === "pupil"));
+$("#selNone").addEventListener("click", () => $$("#sheetList input").forEach(c => c.checked = false));
+$("#printBtn").addEventListener("click", () => {
+  const picked = $$("#sheetList input:checked").map(c => SHEETS.find(s => s.id === c.dataset.id));
+  if (!picked.length) { alert("Tick at least one sheet to print."); return; }
+  printSheets(picked);
+});
+function printSheets(list) {
+  $("#printArea").innerHTML = list.map(s => `<div class="sheet">${s.build()}</div>`).join("");
+  setTimeout(() => window.print(), 50);
+}
+
+/* ================================================================
+   LIVE SLIDESHOW — pupils' answers pop up on the slides as they send them
+   (only when opened from the live lesson dashboard)
+   ================================================================ */
+const LV = P._live && P._live.room && P._live.key ? P._live : null;
+if (LV) {
+  let ws = null, retry = 0, ST = {}, ACTS = [], ROSTER = [], ANS = {}, ready = false;
+  let panelOn = true, qSel = "latest", seen = new Set(), firedFor = 0, Lc = null;
+  const load = src => new Promise(r => { const sc = document.createElement("script"); sc.src = src; sc.onload = r; sc.onerror = r; document.head.appendChild(sc); });
+  Promise.all([load(LV.server + "/live-common.js"), load(LV.server + "/qr.js")]).then(() => { Lc = window.RRGLive; connect(); });
+  $("#liveBar").classList.remove("hidden"); $("#liveBtn").classList.add("hidden");
+  $("#lvListen").classList.remove("hidden"); $("#lvCode").classList.remove("hidden");
+  document.body.classList.add("lv");
+  $("#lvCodeTxt").textContent = "📱 Join: " + LV.room.slice(0, 3) + " " + LV.room.slice(3);
+
+  function connect() {
+    ws = new WebSocket(LV.server.replace(/^http/, "ws") + "/api/live/teacher?room=" + LV.room + "&key=" + encodeURIComponent(LV.key));
+    ws.onopen = () => { retry = 0; };
+    ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } onMsg(m); };
+    ws.onclose = () => setTimeout(connect, Math.min(8000, 800 * Math.pow(1.6, retry++)));
+  }
+  setInterval(() => sendLV({ t: "ping" }), 25000);
+  function sendLV(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+  function setSt(o) { sendLV({ t: "st", st: o }); }
+
+  function onMsg(m) {
+    if (m.t === "init") {
+      ST = m.st; ACTS = m.activities || []; ROSTER = m.roster || []; ANS = m.answers || {};
+      allEntries().forEach(x => seen.add(x.id));   // don't pop answers that were already there
+      ready = true; drawBar(); drawPanel(); syncTimer(); window.__lvPush && window.__lvPush();
+    } else if (m.t === "st") { const old = ST.timerEnd; ST = m.st; drawBar(); if (old !== ST.timerEnd) syncTimer(); }
+    else if (m.t === "roster") { ROSTER = m.roster; drawBar(); }
+    else if (m.t === "answer") { (ANS[m.pid] = ANS[m.pid] || {})[m.act] = m.data; if (curAct() === m.act) drawPanel(); drawBar(); }
+  }
+  const nameOf = pid => (ROSTER.find(p => p.pid === pid) || {}).name || "Pupils";
+  const actInfo = id => ACTS.find(a => a.id === id);
+  const curAct = () => slides[cur] && slides[cur].act;
+
+  /* answers that pupils have sent, for one activity */
+  function entries(act) {
+    const a = actInfo(act); if (!a || !Lc) return [];
+    const out = [];
+    if (a.kind === "questions") {
+      const items = Lc.questionItems(act, R[act], R[act], T.paragraphs);
+      Object.entries(ANS).forEach(([pid, all]) => {
+        const d = all[act]; if (!d || !d.sent) return;
+        items.forEach((it, qi) => { const s = d.sent[it.key]; if (s && (s.text || s.pick)) out.push({ id: pid + act + it.key + s.at, pid, qi, q: it, text: s.text, pick: s.pick, ag: (d.ag || {})[it.key], at: s.at }); });
+      });
+    } else {
+      Object.entries(ANS).forEach(([pid, all]) => { const d = all[act]; if (d) out.push({ id: pid + act + (d.at || 0), pid, d, at: d.at || 0 }); });
+    }
+    return out.sort((x, y) => y.at - x.at);
+  }
+  function allEntries() { return ACTS.flatMap(a => entries(a.id)); }
+
+  function drawBar() {
+    const on = ROSTER.filter(p => p.online).length;
+    $("#lvCount").textContent = on + " online";
+    $("#lvListen").classList.toggle("on", !!(ST.listen || ST.frozen));
+    $("#lvListen").querySelector("span").textContent = ST.listen || ST.frozen ? "Unfreeze screens" : "Time to listen";
+    $("#lvTalk").classList.toggle("on", !!ST.talkLock);
+    $("#lvTalk").querySelector(".lbl").textContent = ST.talkLock ? "Typing locked" : "Talk first";
+    const n = curAct() ? entries(curAct()).length : 0;
+    $("#lvAnsN").textContent = n || "";
+    $("#lvAns").classList.toggle("on", panelOn);
+  }
+  $("#lvListen").addEventListener("click", () => { const on = !(ST.listen || ST.frozen); setSt({ listen: on, frozen: on }); });
+  $("#lvTalk").addEventListener("click", () => setSt({ talkLock: !ST.talkLock }));
+  $("#lvAns").addEventListener("click", () => { panelOn = !panelOn; drawPanel(); drawBar(); });
+  $("#lvCode").addEventListener("click", () => {
+    const url = LV.server + "/join?room=" + LV.room; let svg = "";
+    try { const q = qrcode(0, "M"); q.addData(url); q.make(); svg = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch {}
+    const d = document.createElement("div"); d.className = "lvqr";
+    d.innerHTML = `<div class="in"><div style="font-size:1.5rem;font-weight:900">Go to <span style="color:var(--blue-d)">${esc(LV.server.replace(/^https?:\/\//, ""))}/join</span></div><div class="code">${LV.room.slice(0, 3)} ${LV.room.slice(3)}</div>${svg}<div style="color:var(--muted);font-weight:700">Tap anywhere to close</div></div>`;
+    d.addEventListener("click", () => d.remove()); document.body.appendChild(d);
+  });
+  document.addEventListener("keydown", e => { if ((e.key === "l" || e.key === "L") && !e.target.closest("input,textarea")) $("#lvAns").click(); });
+
+  // When the teacher leads, pupils always follow the slide; reading parts and quiz questions go with it
+  let lastSent = "";
+  window.__lvPush = () => {
+    const s = slides[cur];
+    if (!ready || ST.mode === "self" || !s || !s.act || !actInfo(s.act)) return;
+    const o = { activity: s.act, view: { ...(s.view || {}), ...(VIEW_EXTRA[cur] || {}), act: s.act } };
+    const j = JSON.stringify(o); if (j === lastSent) return; lastSent = j; setSt(o);
+  };
+  showHooks.push(s => { qSel = "latest"; window.__lvPush(); drawPanel(); drawBar(); });
+
+  /* the panel */
+  function drawPanel() {
+    const p = $("#ansPanel"), act = curAct(), a = act && actInfo(act);
+    const show = ready && panelOn && a && !["read", "cards", "title"].includes(a.kind);
+    p.classList.toggle("hidden", !show); document.body.classList.toggle("panel", !!show);
+    if (!show) return;
+    const list = entries(act);
+    let chips = "", body = "", title = "";
+    if (a.kind === "questions") {
+      const items = Lc.questionItems(act, R[act], R[act], T.paragraphs);
+      chips = `<div class="qchips"><button data-q="latest" class="${qSel === "latest" ? "on" : ""}">Latest</button>${items.map((it, i) => {
+        const n = list.filter(x => x.qi === i).length; return `<button data-q="${i}" class="${qSel === String(i) ? "on" : ""}">Q${i + 1}${n ? " · " + n : ""}</button>`; }).join("")}</div>`;
+      const shown = qSel === "latest" ? list : list.filter(x => String(x.qi) === qSel);
+      if (qSel !== "latest" && items[+qSel]) title = `<div class="qtitle">${esc(items[+qSel].q)}</div>`;
+      body = shown.length ? shown.map(x => card(x, `<span class="qn">Q${x.qi + 1}</span>`, (x.pick ? "Chose: " + x.pick + (x.text ? " — " : "") : "") + (x.text || ""))).join("")
+        : `<div class="wait">⏳ Waiting for pairs to press <b>Send to the board</b>…</div>`;
+    } else if (a.kind === "mcq") {
+      const qs = R.mcq.questions || [];
+      body = `<div class="bars">${qs.map((q, i) => {
+        const tried = list.filter(x => x.d.pick && x.d.pick[i] != null), right = tried.filter(x => +x.d.pick[i] === +q.answer).length;
+        return `<div class="stat" style="display:flex;gap:8px;align-items:center;margin:8px 0"><b style="flex:0 0 2.2em">Q${i + 1}</b><span style="flex:1;height:22px;border-radius:999px;background:#EDF1F7;overflow:hidden"><i style="display:block;height:100%;width:${tried.length ? right / tried.length * 100 : 0}%;background:linear-gradient(90deg,var(--green),var(--teal))"></i></span><b style="flex:0 0 3.5em;text-align:right">${right}/${tried.length}</b></div>`;
+      }).join("")}</div>` + list.map(x => card(x, "", x.d.total ? `${x.d.score} / ${x.d.total} correct` : "")).join("");
+    } else if (a.kind === "cloze" || a.kind === "sequence") {
+      const checked = list.filter(x => x.d.checked && x.d.total);
+      const avg = checked.length ? Math.round(checked.reduce((t, x) => t + x.d.score / x.d.total, 0) / checked.length * 100) : null;
+      body = `<div class="bars" style="font-size:1.3rem;font-weight:900;margin:6px 0 10px">${avg == null ? "⏳ Waiting for pairs to check…" : `Class average: ${avg}%`}</div>` +
+        checked.map(x => card(x, "", `${x.d.score} / ${x.d.total} ${x.d.score === x.d.total ? "🎉" : ""}`)).join("");
+    } else if (a.kind === "marking") {
+      const W = Lc.words(T.paragraphs), wmap = Object.fromEntries(W.map(w => [w.key, w.w])), tasks = R.text_marking.tasks || [];
+      body = list.map(x => card(x, "", tasks.map((t, ti) => `${t.instruction}: ${Object.entries(x.d.marks || {}).filter(([, v]) => v === ti).map(([k]) => wmap[k]).filter(Boolean).join(", ") || "—"}`).join("\n"))).join("");
+    } else if (a.kind === "edit") body = list.map(x => card(x, "", String(x.d.text || "").slice(0, 300))).join("");
+    else if (a.kind === "rating") body = list.map(x => card(x, "", x.d.improved ? "We improved: " + x.d.improved : "Rated their reading")).join("");
+    else if (a.kind === "perform") body = list.map(x => card(x, "", `Practised ${(x.d.done || []).length} of ${(R.performance_card.lines || []).length} lines`)).join("");
+    if (!body) body = `<div class="wait">⏳ Waiting for answers…</div>`;
+    p.innerHTML = `<div class="ah">💬 Live answers<span class="sp"></span>
+      <button class="tb" data-nn title="Hide or show names">${document.body.classList.contains("nonames") ? "🙈 Names hidden" : "👀 Names"}</button><button class="tb" data-x title="Close (L)">✕</button></div>${chips}${title}<div class="ab">${body}</div>`;
+    list.forEach(x => seen.add(x.id));
+    $$("[data-q]", p).forEach(b => b.addEventListener("click", () => { qSel = b.dataset.q; drawPanel(); }));
+    p.querySelector("[data-x]").onclick = () => { panelOn = false; drawPanel(); drawBar(); };
+    p.querySelector("[data-nn]").onclick = () => { document.body.classList.toggle("nonames"); drawPanel(); };
+    $$(".acard", p).forEach(c => c.addEventListener("click", () => {
+      const x = list.find(y => y.id === c.dataset.id); if (!x) return;
+      const big = $("#ansBig");
+      big.innerHTML = `<div class="in">${x.q ? `<div class="q">Q${x.qi + 1}. ${esc(x.q.q)}</div>` : ""}<div style="white-space:pre-wrap">${esc(c.dataset.tx)}</div>${document.body.classList.contains("nonames") ? "" : `<div class="nm">— ${esc(nameOf(x.pid))}</div>`}</div>`;
+      big.classList.remove("hidden"); big.onclick = () => big.classList.add("hidden");
+    }));
+  }
+  function card(x, pre, text) {
+    const fresh = !seen.has(x.id);
+    return `<div class="acard ${fresh ? "pop" : ""}" data-id="${esc(x.id)}" data-tx="${esc(text)}"><div class="who">${pre}<span class="nm">${esc(nameOf(x.pid))}</span>${x.ag ? `<span class="ag ${x.ag}">${x.ag === "agree" ? "👍 agreed" : "🤔 disagreed"}</span>` : ""}</div><div class="tx">${esc(text)}</div></div>`;
+  }
+
+  /* the timer is shared with every pupil screen */
+  liveTimer = sec => { const now = Date.now(); setSt(sec ? { timerStart: now, timerEnd: now + sec * 1000, frozen: false } : { timerEnd: 0 }); };
+  function syncTimer() {
+    clearInterval(tInt);
+    const t = $("#timer"), end = ST.timerEnd || 0;
+    if (!end) { t.classList.add("hidden"); return; }
+    t.classList.remove("hidden", "done");
+    const tick = () => {
+      const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+      t.textContent = left ? `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}` : "⏰ Time!";
+      if (!left) { clearInterval(tInt); t.classList.add("done"); if (firedFor !== end) { firedFor = end; beep(); setSt({ frozen: true }); } }
+    };
+    tick(); tInt = setInterval(tick, 250);
+  }
+}
+
+/* ================================================================
+   GO LIVE (pupils on devices) — needs the internet and the school's generator site
+   ================================================================ */
+if (!LV && P.server && P.pupilMode && P.pupilMode !== "paper" && /^https?:/.test(P.server)) {
+  $("#liveBtn").classList.remove("hidden");
+  $("#liveBtn").addEventListener("click", () => { goLive(); });
+}
+
+/* ================================================================
+   HOW ARE YOU TEACHING IT? (asked when a downloaded lesson file is opened)
+   ================================================================ */
+function goLive() {
+  if (!P.server || !/^https?:/.test(P.server)) { alert("This lesson file doesn't know the school's web address. Open Reading Studio and choose Run a live lesson."); return; }
+  const w = window.open(P.server + "/live", "_blank");
+  if (!w) { alert("Your browser blocked the new tab. Allow pop-ups, or open " + P.server + "/live and choose this lesson file."); return; }
+  const onMsg = e => {
+    if (e.source !== w || !e.data || e.data.type !== "rrg-live-ready") return;
+    window.removeEventListener("message", onMsg);
+    const pack = Object.assign({}, P); delete pack._start; delete pack._mode;
+    w.postMessage({ type: "rrg-live-pack", pack }, "*");
+  };
+  window.addEventListener("message", onMsg);
+}
+if (!LV && window === window.top && !P._start && !P._mode) {
+  const canLive = P.server && /^https?:/.test(P.server);
+  const d = document.createElement("div"); d.className = "startov";
+  d.innerHTML = `<div class="in"><div style="font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem">${esc((P.meta && P.meta.year) || "")}</div>
+    <h2>${esc(T.title)}</h2><p style="color:var(--muted);font-weight:700;margin:0">How are you teaching this lesson?</p>
+    <div class="ch"><button data-s="board" style="background:linear-gradient(135deg,#17212E,#36495F)"><span class="em">🖥</span><b>On the whiteboard</b>Teacher-led. Children answer aloud, on whiteboards or on paper. Print any sheet from In books.</button>
+      <button data-s="live" style="background:linear-gradient(135deg,#FF7A3D,#F5B225)" ${canLive ? "" : "disabled title='Needs the school site'"}><span class="em">💻</span><b>Pupils on devices</b>Pairs join on laptops or iPads with a code. Their answers pop up on your slides.</button></div></div>`;
+  d.addEventListener("click", e => {
+    const b = e.target.closest("[data-s]"); if (!b || b.disabled) return;
+    d.remove(); if (b.dataset.s === "live") goLive();
+  });
+  document.body.appendChild(d);
+}
+
+/* ================================================================
+   SAVE WHERE YOU'RE UP TO
+   ================================================================ */
+const PLACE_KEY = "rrg-place:" + (T.title || "") + ":" + ((P.meta && P.meta.created) || "");
+function savePlace() {
+  const snap = { cur, at: Date.now(), slide: slides[cur] && slides[cur].title, fs,
+    focus: Object.fromEntries(Object.entries(RANGE).map(([g, v]) => [g, v ? [...v] : null])), plans: READ_PLANS, hl: HL, mcq: MCQ_STATE };
+  try { localStorage.setItem(PLACE_KEY, JSON.stringify(snap)); flash("💾 Saved. Next time you open this lesson you can carry on from here."); }
+  catch { flash("Sorry — this browser won't let the lesson save here."); }
+}
+function restorePlace(snap) {
+  Object.entries(snap.focus || {}).forEach(([g, v]) => { RANGE[g] = v && v.length ? new Set(v) : null; });
+  Object.keys(READ_PLANS).forEach(k => delete READ_PLANS[k]); Object.assign(READ_PLANS, snap.plans || {});
+  Object.keys(HL).forEach(k => delete HL[k]); Object.assign(HL, snap.hl || {});
+  if (snap.mcq) Object.assign(MCQ_STATE, snap.mcq);
+  if (snap.fs) setFs(snap.fs);
+  show(Math.min(slides.length - 1, snap.cur || 0));
+}
+function flash(msg) {
+  const d = document.createElement("div"); d.className = "flash"; d.textContent = msg; document.body.appendChild(d);
+  setTimeout(() => d.remove(), 3500);
+}
+$("#placeBtn").addEventListener("click", savePlace);
+function offerPlace() {
+  let snap = null; try { snap = JSON.parse(localStorage.getItem(PLACE_KEY) || "null"); } catch {}
+  if (!snap) return;
+  const d = document.createElement("div"); d.className = "placebar";
+  const when = new Date(snap.at).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  d.innerHTML = `<span>↩ Carry on where you left off? <b>${esc(snap.slide || "")}</b> · saved ${esc(when)}</span><button data-a="go">Carry on</button><button data-a="new">Start again</button>`;
+  d.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; if (b.dataset.a === "go") restorePlace(snap); d.remove(); });
+  document.body.appendChild(d);
+}
+
+/* ================================================================
+   START
+   ================================================================ */
+window.addEventListener("message", e => {
+  const d = e.data || {};
+  if (d.type === "rrg-goto") {
+    const k = slides.findIndex(s => s.resId === d.id);
+    if (k >= 0) show(k);
+    else if (SHEETS.some(s => s.id === d.id)) { openDrawer("#sheets"); }
+  }
+});
+let start = 0;
+if (P._start) {
+  if (P._start.id) { const k = slides.findIndex(s => s.resId === P._start.id); if (k >= 0) start = k; else if (SHEETS.some(s => s.id === P._start.id)) setTimeout(() => openDrawer("#sheets"), 300); }
+  else if (P._start.index != null) start = Math.min(slides.length - 1, P._start.index);
+}
+show(start);
+if (!P._start && (window === window.top || LV)) offerPlace();
+})();
+</script>
+</body>
+</html>

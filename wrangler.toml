@@ -1,0 +1,28 @@
+name = "reading-studio"          # must match your Worker's name in Cloudflare
+main = "src/worker.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+keep_vars = true                     # don't wipe variables set in the dashboard
+
+# Cloudflare Workers AI (the free option)
+[ai]
+binding = "AI"
+
+# Live lessons (pupils joining in pairs)
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "LiveRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["LiveRoom"]
+
+# Let the code import the HTML pages and the QR library as text
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/*.txt"]
+fallthrough = true
+
+# Secrets are set in the dashboard (Settings → Variables and Secrets):
+#   STAFF_CODE          (required)  the code staff type to use the generator
+#   ANTHROPIC_API_KEY   (optional)  turns on Claude

@@ -1,0 +1,263 @@
+/* Shared by the pupil page and the teacher live dashboard */
+(function (G) {
+"use strict";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const unq = s => String(s == null ? "" : s).trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, "");
+const isHead = p => /^##\s*/.test(String(p || ""));
+const plainText = p => String(p || "").replace(/^##\s*/, "");
+
+/* paragraph number → array index (headings aren't numbered) */
+function paraIndex(paragraphs) {
+  const idx = []; (paragraphs || []).forEach((p, i) => { if (!isHead(p)) idx.push(i); });
+  return idx;
+}
+function paraByNumber(paragraphs, n) {
+  const idx = paraIndex(paragraphs); const i = idx[(+n || 0) - 1];
+  return i == null ? "" : plainText(paragraphs[i]);
+}
+function paraHTML(p) {
+  p = String(p || "");
+  if (isHead(p)) return `<h3>${esc(plainText(p))}</h3>`;
+  const lines = p.split("\n");
+  const isList = lines.length > 1 && lines.every(l => /^\s*(-|•|\d+[.)])\s+/.test(l) || !l.trim());
+  if (isList) {
+    const ordered = /^\s*\d/.test(lines[0]);
+    const items = lines.filter(l => l.trim()).map(l => `<li>${esc(l.replace(/^\s*(-|•|\d+[.)])\s+/, ""))}</li>`).join("");
+    return ordered ? `<ol>${items}</ol>` : `<ul>${items}</ul>`;
+  }
+  return lines.map(esc).join("<br>");
+}
+function prosodyHTML(s) {
+  let h = esc(s);
+  h = h.replace(/\*\*(.+?)\*\*/g, '<span class="stress">$1</span>');
+  h = h.replace(/(^|[\s(“"'])_(.+?)_(?=[\s.,!?;:)”"']|$)/g, '$1<span class="slow">$2</span>');
+  h = h.replace(/\s\|\s?/g, ' <span class="pause">|</span> ').replace(/^\|\s?/, '<span class="pause">|</span> ');
+  h = h.replace(/↑/g, '<span class="up">↑</span>').replace(/↓/g, '<span class="down">↓</span>');
+  return h.replace(/\n/g, "<br>");
+}
+function unpunctuate(s) {
+  return s.replace(/[.,!?;:"“”‘()\[\]—–…]/g, " ").replace(/(^|\s)['’]|['’](\s|$)/g, "$1$2")
+          .replace(/\b([A-Za-z]+)\b/g, w => w === "I" ? w : w.toLowerCase()).replace(/\s+/g, " ").trim();
+}
+/* words for text marking: [{p, i, w}] with key "p-i" */
+function words(paragraphs) {
+  const out = [];
+  (paragraphs || []).forEach((p, pi) => {
+    if (isHead(p)) return;
+    plainText(p).split(/\s+/).filter(Boolean).forEach((w, wi) => out.push({ key: pi + "-" + wi, p: pi, w }));
+  });
+  return out;
+}
+/* seeded shuffle so a pair always sees the same order */
+function seeded(seed) { let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; }
+function shuffled(n, seed) {
+  const r = seeded(seed); const a = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  if (n > 2 && a.every((x, i) => x === i)) [a[0], a[1]] = [a[1], a[0]];
+  return a;
+}
+/* cloze: gapped paragraphs + answers */
+function buildCloze(paragraphs, gaps) {
+  const idx = paraIndex(paragraphs);
+  const paras = paragraphs.map(p => isHead(p) ? null : esc(plainText(p)));
+  const placed = [];
+  (gaps || []).map(g => typeof g === "string" ? { word: g } : g).filter(g => g && g.word).forEach(g => {
+    const re = new RegExp("(^|[^A-Za-z'’-])(" + esc(g.word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z'’-])", "i");
+    const tryP = [g.paragraph && idx[g.paragraph - 1] != null ? idx[g.paragraph - 1] : -1, ...idx].filter(i => i >= 0);
+    for (const i of tryP) {
+      if (paras[i] == null) continue;
+      const segs = paras[i].split(/(⟦\d+⟧)/); let done = false;
+      for (let s = 0; s < segs.length && !done; s += 2) {
+        if (re.test(segs[s])) { segs[s] = segs[s].replace(re, (m, pre, w) => { placed.push(w); return pre + "⟦" + (placed.length - 1) + "⟧"; }); done = true; }
+      }
+      if (done) { paras[i] = segs.join(""); break; }
+    }
+  });
+  return { paras, answers: placed };
+}
+
+/* Question-style activities → a flat list of answer boxes.
+   full = teacher/revealed data (for model answers) or null */
+function questionItems(act, d, full, paragraphs) {
+  d = d || {}; full = full || {};
+  const P = n => n ? paraByNumber(paragraphs, n) : "";
+  const pick = (arr, i, k) => (arr && arr[i] && arr[i][k]) || "";
+  switch (act) {
+    case "fluency_reflection": return (d.questions || []).map((q, i) => ({ key: "q" + i, q }));
+    case "reading_journal": return (d.prompts || []).map((p, i) => ({ key: "q" + i, q: p.prompt, tag: p.heading }));
+    case "comprehension": case "slow_read_questions":
+      return (d.questions || []).map((q, i) => ({ key: "q" + i, q: q.question, tag: q.type, para: q.paragraph, context: P(q.paragraph), model: pick(full.questions, i, "answer") }));
+    case "margin_questions":
+      return (d.items || []).map((q, i) => ({ key: "q" + i, q: q.question, quote: q.focus, para: q.paragraph, context: P(q.paragraph), model: pick(full.items, i, "answer") }));
+    case "sentence_effect": {
+      const out = [];
+      (d.items || []).forEach((it, i) => {
+        out.push({ key: "t" + i, q: it.technique, quote: it.quote, tag: "Technique", model: pick(full.items, i, "notes") });
+        out.push({ key: "e" + i, q: it.effect, quote: it.quote, tag: "Effect" });
+      });
+      return out;
+    }
+    case "discussion_questions": {
+      const out = [];
+      (d.sections || []).forEach((s, si) => (s.questions || []).forEach((q, qi) => out.push({ key: `s${si}q${qi}`, q: q.question, tag: s.name, stems: q.stems || [] })));
+      return out;
+    }
+    case "synonyms": return (d.words || []).map((w, i) => ({ key: "q" + i, q: `Which synonym would you choose for “${w.word}”? Why?`, choices: w.synonyms || [], word: w.word }));
+    case "word_matrix": return (d.roots || []).map((r, i) => ({ key: "q" + i, q: `Build words from “${r.root}” (${r.meaning}).`, root: r, model: ((full.roots || [])[i] && (full.roots[i].words || []).map(w => w.word).join(", ")) || "" }));
+    case "sentence_improver": return (d.sentences || []).map((s, i) => ({ key: "q" + i, q: "Improve: " + s.original, tag: "Hint: " + (s.hint || ""), model: pick(full.sentences, i, "model") }));
+    case "inference_ladder": {
+      const out = [];
+      (d.ladders || []).forEach((l, i) => {
+        out.push({ key: "t" + i, q: "This makes me think…", quote: l.says, tag: "Ladder " + (i + 1), model: pick(full.ladders, i, "think") });
+        out.push({ key: "i" + i, q: "Therefore I can infer…", quote: l.says, tag: "Ladder " + (i + 1), model: pick(full.ladders, i, "infer") });
+      });
+      return out;
+    }
+    case "stop_and_think":
+      return (d.stops || []).map((x, i) => ({ key: "q" + i, q: x.question, tag: x.after ? "After: " + x.after : "", para: x.paragraph, context: P(x.paragraph), model: pick(full.stops, i, "listenFor") }));
+    case "question_ladder": {
+      const out = [];
+      (d.ladders || []).forEach((l, i) => (l.rungs || []).forEach((r, k) => {
+        const fl = (full.ladders || [])[i] || {};
+        out.push({ key: `l${i}r${k}`, q: r.question, tag: r.level, quote: k === 0 ? l.quote : "", model: ((fl.rungs || [])[k] || {}).answer || "" });
+      }));
+      return out;
+    }
+    case "text_structure": {
+      const out = (d.parts || []).map((pt, i) => ({ key: "p" + i, q: `What does paragraph ${pt.paragraph} do for the reader?`, tag: "Paragraph " + pt.paragraph, para: pt.paragraph, context: P(pt.paragraph), quote: pt.evidence || "", model: ((full.parts || [])[i] || {}).job || "" }));
+      (d.links || []).forEach((l, i) => out.push({ key: "d" + i, q: `What does “${l.device}” do in the text?`, tag: "Joining words", model: (((full.links || [])[i] || {}).effect) || "" }));
+      if (d.question) out.push({ key: "big", q: d.question, tag: "Think about it" });
+      return out;
+    }
+    case "best_summary": {
+      const labels = (d.summaries || []).map((su, i) => `${"ABC"[i] || i + 1}. ${su.text}`);
+      const best = (full.summaries || []).findIndex(su => String(su.verdict || "").toLowerCase() === "best");
+      return [{ key: "pick", q: d.question || "Which summary is best, and how do you know?", choices: labels,
+                model: best >= 0 ? `${"ABC"[best] || best + 1} is best. ${full.modelAnswer || ""}`.trim() : (full.modelAnswer || "") }];
+    }
+  }
+  return [];
+}
+
+function reportHTML(o) {
+  const pids = o.single ? ["x"] : null;
+  const people = (o.people || []).filter(p => p.A && Object.keys(p.A).length);
+  const res = id => (o.res ? o.res(id) : (o.pack.resources || {})[id]) || {};
+  const ACTS = o.acts || [];
+  const T = o.pack.text, when = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const title = o.title || T.title;
+  const answerActs = ACTS.filter(a => !["read", "cards", "title"].includes(a.kind));
+  const scored = answerActs.filter(a => ["mcq", "cloze", "sequence"].includes(a.kind));
+  const blank = `<span class="none">— no answer</span>`;
+  const agree = v => v === "agree" ? `<span class="tag ok">👍 agreed</span>` : v === "dis" ? `<span class="tag warn">🤔 disagreed</span>` : "";
+  const W = words(T.paragraphs), wmap = Object.fromEntries(W.map(w => [w.key, w.w]));
+
+  const section = (a, d) => {
+    const r = res(a.id);
+    if (a.kind === "questions") {
+      const items = questionItems(a.id, r, r, T.paragraphs);
+      return items.map((it, i) => {
+        const txt = (d.a || {})[it.key], pick = (d.pick || {})[it.key];
+        return `<div class="qa"><div class="q"><span class="n">${i + 1}</span>${it.tag ? `<span class="tag">${esc(it.tag)}</span>` : ""}${it.quote ? `<i>“${esc(unq(it.quote))}”</i> ` : ""}${esc(it.q)}</div>
+          <div class="a">${pick ? `<b>Chose:</b> ${esc(pick)}<br>` : ""}${txt ? esc(txt).replace(/\n/g, "<br>") : (pick ? "" : blank)} ${agree((d.ag || {})[it.key])}</div>
+          ${it.model ? `<div class="model">Model answer: ${esc(it.model)}</div>` : ""}</div>`;
+      }).join("");
+    }
+    if (a.kind === "mcq") {
+      const qs = r.questions || [];
+      const known = qs.some(q => q.answer != null);
+      const sc = qs.filter((q, i) => q.answer != null && (d.pick || {})[i] != null && +(d.pick || {})[i] === +q.answer).length;
+      return (known ? `<p class="score">${sc} / ${qs.length} correct</p>` : "") + qs.map((q, i) => {
+        const p = (d.pick || {})[i], has = q.answer != null, ok = has && p != null && +p === +q.answer;
+        return `<div class="qa"><div class="q"><span class="n">${i + 1}</span>${esc(q.question)}</div>
+          <div class="a">${p == null ? blank : `${has ? (ok ? "✅ " : "❌ ") : "Chose: "}${esc((q.options || [])[p])}`}</div>
+          ${has && !ok ? `<div class="model">Correct answer: ${esc((q.options || [])[q.answer])}</div>` : ""}</div>`;
+      }).join("");
+    }
+    if (a.kind === "cloze") {
+      const { paras, answers } = buildCloze(T.paragraphs, r.gaps);
+      return `<p class="score">${d.total ? `${d.score} / ${d.total} correct` : "Not checked"}</p><div class="passage">` + paras.filter(p => p != null).map(p => "<p>" + p.replace(/⟦(\d+)⟧/g, (m, g) => {
+        const v = (d.fill || {})[g]; if (v == null) return `<span class="gap">______</span><span class="model inline">(${esc(answers[+g])})</span>`;
+        const ok = answers[+v].toLowerCase() === answers[+g].toLowerCase();
+        return `<span class="gap ${ok ? "good" : "bad"}">${esc(answers[+v])}</span>${ok ? "" : `<span class="model inline">(${esc(answers[+g])})</span>`}`;
+      }) + "</p>").join("") + "</div>";
+    }
+    if (a.kind === "sequence") {
+      const ev = r.events || [];
+      return `<p class="score">${d.total ? `${d.score} / ${d.total} in the right place` : "Not checked"}</p><ol>${(d.order || []).map((k, pos) => `<li>${k === pos ? "✅" : "❌"} ${esc(ev[k])}</li>`).join("")}</ol>
+        <div class="model">Correct order: ${ev.map((e, i) => `${i + 1}. ${esc(e)}`).join(" &nbsp; ")}</div>`;
+    }
+    if (a.kind === "marking") {
+      return (r.tasks || []).map((t, ti) => { const ws = Object.entries(d.marks || {}).filter(([, v]) => v === ti).map(([k]) => wmap[k]).filter(Boolean);
+        return `<div class="qa"><div class="q">${esc(t.instruction)}</div><div class="a">${ws.length ? ws.map(esc).join(", ") : blank}</div>${(t.examples || []).length ? `<div class="model">Examples: ${esc(t.examples.join(", "))}</div>` : ""}</div>`; }).join("");
+    }
+    if (a.kind === "edit") return `<div class="passage">${d.text ? esc(d.text).replace(/\n/g, "<br>") : blank}</div>`;
+    if (a.kind === "rating") {
+      const sk = [["acc", "Accuracy"], ["exp", "Expression"], ["con", "Confidence"]];
+      return ["A", "B"].map(rd => `<table><tr><th>Reader ${rd}</th>${sk.map(x => `<th>${x[1]}</th>`).join("")}</tr>${[1, 2, 3].map(n => `<tr><td>Read ${n}</td>${sk.map(([k]) => { const v = (d.r || {})[`${rd}-${n}-${k}`] || 0; return `<td>${"●".repeat(v)}${"○".repeat(3 - v)}</td>`; }).join("")}</tr>`).join("")}</table>`).join("") +
+        `<div class="qa"><div class="q">What we improved</div><div class="a">${d.improved ? esc(d.improved) : blank}</div></div>`;
+    }
+    if (a.kind === "perform") return `<p>Practised ${(d.done || []).length} of ${(r.lines || []).length} lines.</p>`;
+    return "";
+  };
+
+  const summary = !pids && people.length > 1 ? `<section class="page"><h1>${esc(title)}</h1><p class="sub">Live lesson answers · ${when} · ${people.length} pairs</p>
+    <h2>Class summary</h2><table><tr><th>Pupils</th><th>Activities answered</th>${scored.map(a => `<th>${esc(a.label)}</th>`).join("")}</tr>
+    ${people.map(p => { const A = p.A || {}; return `<tr><td><b>${esc(p.name)}</b></td><td>${answerActs.filter(a => A[a.id]).length} of ${answerActs.length}</td>${scored.map(a => { const d = A[a.id]; if (a.kind === "mcq" && d) { const qs = res(a.id).questions || []; if (qs.some(q => q.answer != null)) return `<td>${qs.filter((q, i) => q.answer != null && (d.pick || {})[i] != null && +(d.pick || {})[i] === +q.answer).length}/${qs.length}</td>`; }
+        return `<td>${d && d.total ? `${d.score}/${d.total}` : "—"}</td>`; }).join("")}</tr>`; }).join("")}</table></section>` : "";
+
+  const pages = people.map(p => {
+    const A = p.A || {};
+    const done = answerActs.filter(a => A[a.id]);
+    return `<section class="page"><div class="head"><div><h1>${esc(p.name)}</h1><p class="sub">${esc(title)} · ${when}</p></div>
+      <div class="chips">${done.length} of ${answerActs.length} activities${scored.filter(a => A[a.id] && A[a.id].total).map(a => ` · ${esc(a.label)} ${A[a.id].score}/${A[a.id].total}`).join("")}</div></div>
+      ${o.pupil && o.objectives && o.objectives.length ? `<div class="objs"><b>What we were learning</b>${o.objectives.map(x => `<div>☐ ${esc(x)}</div>`).join("")}</div>` : ""}
+      ${done.map(a => `<div class="act"><h2>${esc(a.label)}</h2>${section(a, A[a.id])}</div>`).join("") || `<p class="none">No answers yet.</p>`}
+      ${o.pupil ? `<div class="comment"><b>Teacher comment</b><div class="lines"></div><div class="lines"></div><div class="lines"></div></div>` : ""}</section>`;
+  }).join("");
+
+  return `<!DOCTYPE html><html lang="en-GB"><head><meta charset="UTF-8"><title>${o.pupil ? esc(people[0] ? people[0].name : "My work") + " — " : "Answers — "}${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;color:#1f2544;background:#f4f1ea;margin:0}
+.bar{position:sticky;top:0;background:#fff;border-bottom:3px solid #3b82f6;padding:10px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+.bar b{flex:1}
+.bar button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer;background:#eef0f8}
+.bar button.go{background:#3b82f6;color:#fff}
+.bar label{font-weight:800;display:flex;gap:6px;align-items:center}
+.page{background:#fff;max-width:860px;margin:20px auto;padding:34px 40px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+h1{margin:0;font-size:1.7rem}h2{font-size:1.15rem;margin:0 0 8px;color:#3b82f6;border-bottom:2px solid #e6e8f2;padding-bottom:4px}
+.sub{color:#6b7194;font-weight:700;margin:2px 0 0}
+.head{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;border-bottom:3px solid #1f2544;padding-bottom:10px;margin-bottom:18px;flex-wrap:wrap}
+.chips{font-weight:800;color:#6b7194;font-size:.9rem}
+.act{margin-bottom:20px;page-break-inside:avoid}
+.qa{margin:0 0 12px}
+.q{font-weight:800}
+.q .n{display:inline-block;width:1.5em;height:1.5em;line-height:1.5em;text-align:center;border-radius:50%;background:#1f2544;color:#fff;font-size:.8em;margin-right:6px}
+.a{margin:4px 0 0 2.1em;padding:8px 12px;border-left:4px solid #3b82f6;background:#f6f8ff;border-radius:0 10px 10px 0;line-height:1.5}
+.model{margin:4px 0 0 2.1em;color:#15803d;font-size:.9rem;font-weight:700}
+.model.inline{margin:0 0 0 4px;display:inline}
+.tag{display:inline-block;border-radius:999px;padding:0 8px;font-size:.75rem;font-weight:900;background:#eef0f8;margin-right:6px;vertical-align:middle}
+.tag.ok{background:#dcfce7;color:#15803d}.tag.warn{background:#fff1d6;color:#a16207}
+.objs{background:#f6f8ff;border-radius:12px;padding:10px 14px;margin:0 0 18px;line-height:1.7}
+.comment{margin-top:24px;border:2px solid #d5d8e8;border-radius:12px;padding:10px 14px;page-break-inside:avoid}
+.comment .lines{border-bottom:1.5px solid #c4c8da;height:30px}
+.none{color:#9aa0bc;font-style:italic}
+.score{font-weight:900;font-size:1.05rem;margin:0 0 8px}
+.passage{line-height:2;background:#fafbfe;border-radius:10px;padding:8px 14px}
+.gap{font-weight:900;border-bottom:2px solid #999;padding:0 3px}.gap.good{color:#15803d;border-color:#16a34a}.gap.bad{color:#b91c1c;border-color:#dc2626}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px}td,th{border:1.5px solid #d5d8e8;padding:6px 8px;text-align:left}th{background:#f1f2f9}
+body.nomodel .model{display:none}
+@media print{body{background:#fff}.bar{display:none}.page{box-shadow:none;margin:0;padding:0 0 10px;max-width:none;border-radius:0;page-break-after:always}.page:last-child{page-break-after:auto}@page{size:A4;margin:14mm}}
+</style></head><body class="${o.pupil ? "nomodel" : ""}">
+<div class="bar"><b>📄 ${o.pupil ? "My work" : "Answers"} — ${esc(title)}</b>
+<label><input type="checkbox" ${o.pupil ? "" : "checked"} onchange="document.body.classList.toggle('nomodel',!this.checked)"> Show model answers</label>
+<button onclick="saveCopy()">⬇️ Save a copy</button><button class="go" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+${people.length ? summary + pages : `<section class="page"><h1>${esc(title)}</h1><p class="none">No answers yet.</p></section>`}
+<script>function saveCopy(){var h="<!DOCTYPE html>"+document.documentElement.outerHTML;var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=${JSON.stringify((T.title || "lesson").replace(/[\\/:*?"<>|]+/g, "") + " - answers.html")};a.click();}<\/script>
+</body></html>`;
+}
+
+
+G.RRGLive = { reportHTML, esc, unq, isHead, plainText, paraIndex, paraByNumber, paraHTML, prosodyHTML, unpunctuate, words, shuffled, buildCloze, questionItems };
+})(window);

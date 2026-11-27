@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the reading lesson</title>
+<link rel="stylesheet" href="/fonts.css">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212E;--muted:#5E6B7C;--line:#DDE4EC;--blue:#2E9BE0;--blue-d:#1B74AE;--coral:#FF7A3D;--coral-d:#D4551C;--teal:#16A89A;--teal-d:#0E7F74;
+  --purple:#8B6FE8;--purple-d:#6848C8;--green:#5FA324;--green-d:#467818;--amber:#F5B225;--amber-d:#C1850A;--pink:#EC5C8D;--c:var(--blue);--cd:var(--blue-d);--cs:#ECF5FC;--fs:1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Nunito","Segoe UI Rounded",system-ui,sans-serif;color:var(--ink);background:#F7F9FC;
+  background-image:radial-gradient(circle at 8% 10%,rgba(255,122,89,.18) 0 80px,transparent 81px),radial-gradient(circle at 94% 20%,rgba(59,130,246,.16) 0 110px,transparent 111px),
+  radial-gradient(circle at 88% 92%,rgba(139,92,246,.15) 0 130px,transparent 131px),radial-gradient(circle at 6% 88%,rgba(20,184,166,.16) 0 100px,transparent 101px),radial-gradient(rgba(31,37,68,.07) 1.5px,transparent 1.6px);
+  background-size:100% 100%,100% 100%,100% 100%,100% 100%,22px 22px;background-attachment:fixed}
+body.dys{font-family:"Lexend","Verdana",sans-serif;background:#fdf6e3;letter-spacing:.02em;word-spacing:.12em}
+body.dys .ptext,body.dys .q{line-height:2!important}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.hidden{display:none!important}
+.g-read{--c:var(--coral);--cd:var(--coral-d);--cs:#FFF2EA}.g-vocab{--c:var(--green);--cd:var(--green-d);--cs:#F1F8E8}
+.g-explore{--c:var(--blue);--cd:var(--blue-d);--cs:#ECF5FC}.g-activities{--c:var(--purple);--cd:var(--purple-d);--cs:#F3F0FD}
+.g-comp{--c:var(--amber);--cd:var(--amber-d);--cs:#fff6e0}.g-intro{--c:var(--blue);--cd:var(--blue-d);--cs:#ECF5FC}
+.btn{border:0;cursor:pointer;border-radius:999px;padding:12px 22px;font-weight:900;background:#EDF1F7;box-shadow:0 4px 0 #CCD6E2;font-size:1.05rem}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #CCD6E2}
+.btn.go{background:var(--c);color:#fff;box-shadow:0 4px 0 var(--cd)}
+.btn:disabled{opacity:.45}
+.card{background:#fff;border-radius:24px;padding:18px 20px;box-shadow:0 6px 22px rgba(31,37,68,.09);margin-bottom:14px}
+
+/* join */
+.join{min-height:100vh;display:grid;place-items:center;padding:20px}
+.join .card{width:min(520px,100%);text-align:center;padding:30px 26px}
+.join h1{margin:6px 0 4px;font-size:1.8rem;font-weight:900}
+.join .logo{width:70px;height:70px;border-radius:22px;margin:0 auto;display:grid;place-items:center;font-size:2.4rem;background:linear-gradient(135deg,var(--coral),var(--amber));box-shadow:0 5px 0 var(--coral-d)}
+.codein{font-size:2.4rem;font-weight:900;letter-spacing:.3em;text-align:center;width:100%;border:3px solid var(--line);border-radius:20px;padding:12px;margin:16px 0;outline:none}
+.codein:focus{border-color:var(--blue);box-shadow:0 0 0 5px rgba(59,130,246,.15)}
+.pairs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
+.pairs button{border:0;border-radius:16px;padding:12px 0;font-weight:900;font-size:1.2rem;background:#EDF1F7;cursor:pointer}
+.pairs button.on{background:var(--blue);color:#fff}
+.initials{width:100%;border:3px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:800;text-align:center;outline:none;margin-bottom:14px}
+.err{color:#C24A0C;font-weight:800;min-height:1.4em}
+
+/* lesson */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:4px solid var(--c)}
+.top .ttl{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.top .ttl small{display:block;color:var(--muted);font-weight:800;font-size:.8rem}
+.pill{border-radius:999px;padding:6px 12px;font-weight:900;font-size:.85rem;background:var(--c);color:#fff;white-space:nowrap}
+.tb{border:0;background:#EDF1F7;border-radius:999px;padding:9px 12px;font-weight:900;cursor:pointer;white-space:nowrap}
+.tb.on{background:var(--ink);color:#fff}
+.dot{width:12px;height:12px;border-radius:50%;background:#22c55e;flex:0 0 auto}
+.dot.off{background:#ef4444;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.timerbar{position:sticky;top:64px;z-index:19;height:10px;background:#EDF1F7}
+.timerbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--amber));transition:width 1s linear}
+.timertxt{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--ink);color:#fff;border-radius:18px;padding:8px 14px;font-weight:900;font-size:1.4rem}
+.acts{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:thin}
+.acts button{border:0;border-radius:999px;padding:8px 14px;font-weight:800;background:#fff;box-shadow:0 2px 8px rgba(31,37,68,.08);cursor:pointer;white-space:nowrap}
+.acts button.on{background:var(--c);color:#fff}
+.acts button .tick{color:var(--green);margin-left:4px}
+.acts button.on .tick{color:#fff}
+main{max-width:980px;margin:0 auto;padding:14px 14px 90px;font-size:calc(1.12rem * var(--fs))}
+main.wide{max-width:1600px}
+/* title + section screens */
+.titlescreen{min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.titlescreen h1{font-size:clamp(2rem,6vw,3.6rem);margin:0;font-weight:900}
+.titlescreen .tmeta{font-weight:800;color:var(--muted)}
+.titlescreen .tsub{font-weight:800;color:var(--muted);font-size:1.15em;max-width:30em}
+.titlescreen .bigicon{font-size:3.4rem;width:96px;height:96px;border-radius:28px;display:grid;place-items:center;background:var(--c);box-shadow:0 7px 0 var(--cd)}
+.tobj{display:flex;gap:10px;align-items:center;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 4px 16px rgba(31,37,68,.08);font-weight:800;text-align:left;max-width:640px}
+.tobj i{font-style:normal;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);flex:0 0 auto}
+/* text beside the questions */
+.split{display:block}
+.textpane{position:fixed;left:0;right:0;bottom:0;height:72vh;z-index:40;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -10px 40px rgba(31,37,68,.25);transform:translateY(105%);transition:transform .25s;display:flex;flex-direction:column}
+.textpane.open{transform:none}
+.tp-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:2px solid var(--line);border-top:6px solid var(--c);border-radius:26px 26px 0 0}
+.tp-head b{flex:1}
+.tp-body{overflow:auto;padding:10px 14px 30px;position:relative;flex:1}
+.ptext.hi{background:#fff3c4!important;box-shadow:0 0 0 3px #f59e0b inset}
+@media(min-width:1000px){
+  .split.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+  .split.on .textpane{position:sticky;top:78px;height:calc(100vh - 100px);transform:none;border-radius:24px;box-shadow:0 6px 22px rgba(31,37,68,.1);z-index:1}
+  .split.on .tp-head{border-radius:24px 24px 0 0}
+  .split:not(.on) .textpane{display:none}
+}
+h2.at{display:flex;align-items:center;gap:10px;font-size:1.5em;margin:8px 0 4px;font-weight:900}
+h2.at .ic{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.lead{color:var(--muted);font-weight:700;margin:0 0 14px}
+.banner{border-radius:18px;padding:12px 16px;font-weight:900;margin-bottom:12px;background:#fff7e6;color:#8a5300;display:flex;gap:10px;align-items:center}
+.banner.blue{background:#ECF5FC;color:#1e3a8a}
+.ptext{display:flex;gap:10px;line-height:1.85;margin-bottom:10px;border-radius:14px;padding:4px 6px}
+.ptext .pn{flex:0 0 26px;font-size:.75em;font-weight:900;color:#9AA8B8;padding-top:.4em;text-align:right}
+.ptext .rd{flex:0 0 auto;align-self:flex-start;margin-top:.3em;border-radius:999px;font-size:.7em;font-weight:900;padding:2px 8px;color:#fff}
+.rdA{background:var(--coral)} .rdB{background:var(--blue)}
+.ptext.A{background:#fff1ea}.ptext.B{background:#ECF5FC}
+.gw{text-decoration:underline dotted 3px;text-decoration-color:var(--c);text-underline-offset:5px;cursor:help}
+.stress{font-weight:900;color:#C24A0C}.pause{color:var(--blue);font-weight:900;padding:0 .15em}.up{color:#16a34a;font-weight:900}.down{color:#9333ea;font-weight:900}
+.slow{background:#e0f2fe;border-radius:6px;padding:0 .15em;border-bottom:3px solid #38bdf8}
+.pop{position:fixed;z-index:60;background:var(--ink);color:#fff;border-radius:16px;padding:10px 14px;max-width:320px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pop b{display:block;color:#ffd166}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chipbtn{border:0;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;background:#fff;box-shadow:0 2px 8px rgba(31,37,68,.1)}
+.chipbtn.on{background:var(--c);color:#fff}
+
+/* questions */
+.q{margin-bottom:14px}
+.q .meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.75em;font-weight:900;background:var(--c);color:#fff}
+.badge.grey{background:#EDF1F7;color:var(--muted)}
+.q .qq{font-weight:900;margin:2px 0 8px}
+.q .quote{font-style:italic;font-weight:700;color:#3C4857;border-left:5px solid var(--c);padding:4px 10px;margin:4px 0 8px;background:var(--cs);border-radius:0 12px 12px 0}
+.q textarea{width:100%;min-height:90px;border:3px solid var(--line);border-radius:16px;padding:10px 12px;resize:vertical;outline:none;line-height:1.5;font-size:1em}
+.q textarea:focus{border-color:var(--c)}
+.q textarea:disabled{background:#F4F7FB}
+.agree{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.agree button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;cursor:pointer}
+.agree button.on{border-color:var(--c);background:var(--cs)}
+.stems{display:flex;gap:6px;flex-wrap:wrap;margin:-2px 0 8px}
+.stems button{border:2px solid var(--c);background:var(--cs);border-radius:16px 16px 16px 4px;padding:5px 10px;font-weight:800;cursor:pointer;font-size:.9em}
+.ctx{font-size:.88em;color:#3C4857;background:#F4F7FB;border-radius:12px;padding:8px 12px;margin:0 0 8px}
+.model{margin-top:8px;border-radius:14px;background:#F1F8E8;color:#14532d;padding:8px 12px;font-weight:700}
+.model::before{content:"✔ Model answer: ";font-weight:900}
+.sendb{margin-left:auto;border:0!important;background:var(--c)!important;color:#fff;border-radius:999px;padding:8px 16px!important;font-weight:900;cursor:pointer;box-shadow:0 3px 0 var(--cd)}
+.sendb.sent{background:#dcfce7!important;color:#3E7D22;box-shadow:none}
+.saved{font-size:.8em;color:var(--muted);font-weight:800;margin-left:auto}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.flip{perspective:1000px;cursor:pointer;min-height:170px}
+.flip .in{position:relative;min-height:170px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:22px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;box-shadow:0 6px 18px rgba(31,37,68,.1)}
+.flip .f{background:var(--c);color:#fff;align-items:center;text-align:center}
+.flip .f b{font-size:1.6em}
+.flip .b{background:#fff;transform:rotateY(180deg);font-size:.9em;gap:4px;overflow:auto}
+.flip .b em{color:var(--muted);font-style:normal;font-weight:800}
+
+/* rating */
+table.r{width:100%;border-collapse:separate;border-spacing:0 8px}
+table.r th{text-align:left;color:var(--muted);font-size:.85em}
+table.r td{background:#fff;padding:8px 10px}
+table.r td:first-child{border-radius:14px 0 0 14px;font-weight:900}
+table.r td:last-child{border-radius:0 14px 14px 0}
+.stars{display:flex;gap:6px}
+.stars button{width:30px;height:30px;border-radius:50%;border:3px solid var(--c);background:#fff;cursor:pointer;padding:0}
+.stars button.on{background:var(--c)}
+
+.ladderq .rungq{background:#F4F7FB;border-radius:14px;padding:8px 10px;margin-top:8px;border-left:5px solid var(--c)}
+.ladderq .rungq .qq{margin-bottom:4px}
+.rungarrow{text-align:center;color:var(--c);font-weight:900;line-height:1;margin:2px 0 -4px}
+.opt.chosen{outline:3px solid var(--c);background:var(--cs)}
+.mres{font-weight:800;color:var(--muted);font-size:.9rem;margin-top:6px}
+.nowq{border:3px solid var(--c)}
+.script{display:flex;flex-direction:column;gap:6px}
+.pbreak{font-size:.75rem;font-weight:900;color:var(--muted);text-transform:uppercase;margin-top:8px}
+.sline{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:8px 12px;border-radius:14px;background:#fff;border-left:7px solid var(--rc);opacity:.35;line-height:1.55;font-size:1.05rem}
+.sline.now{opacity:1;background:var(--rs);box-shadow:0 6px 18px rgba(31,37,68,.15);font-size:1.2rem;font-weight:700}
+.rpill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:900;color:#fff;background:var(--rc);white-space:nowrap;font-size:.8rem;margin-top:2px}
+.r-echo{--rc:#16a34a;--rs:#F1F8E8}.r-choral{--rc:#8b5cf6;--rs:#F3F0FD}.r-teacher{--rc:#64748b;--rs:#EDF1F7}
+.r-A{--rc:#2563eb;--rs:#ECF5FC}.r-B{--rc:#ea580c;--rs:#fff0e6}.r-both{--rc:#8b5cf6;--rs:#F3F0FD}
+.hw.hr{background:#ffa8a8;border-radius:5px}.hw.hb{background:#a9d2ff;border-radius:5px}.hw.hg{background:#b6ec8a;border-radius:5px}.hw.hy{background:#ffe066;border-radius:5px}
+.spellon .hw.sw{background:#ffe9a8;border-radius:5px;box-shadow:inset 0 -3px 0 #e0a800}
+.ptext.infocus{box-shadow:inset 6px 0 0 var(--c);background:var(--cs);border-radius:12px}
+.fading .ptext.outfocus{opacity:.25}
+.ptext.lit{background:#fffbe6;box-shadow:0 0 0 3px #f59e0b inset;border-radius:12px}
+/* cloze / sequence / mcq / marking */
+.clozetext{background:#fff;border-radius:22px;padding:16px 18px;line-height:2.4;box-shadow:0 6px 18px rgba(31,37,68,.08)}
+.gap{display:inline-block;min-width:5.5em;border-bottom:3px solid var(--c);text-align:center;cursor:pointer;border-radius:8px 8px 0 0;padding:0 .3em;line-height:1.5;background:var(--cs);font-weight:900}
+.gap.ok{background:#dcfce7;border-color:#16a34a}.gap.no{background:#fee2e2;border-color:#dc2626}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;top:76px;z-index:5;background:rgba(255,248,239,.95);padding:8px;border-radius:18px}
+.wchip{border:0;background:#fff;border-radius:999px;padding:8px 14px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #CCD6E2,0 0 0 3px var(--c) inset}
+.wchip.sel{background:var(--c);color:#fff}.wchip.used{opacity:.3}
+.seqcard{display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 14px rgba(31,37,68,.08);cursor:pointer;font-weight:800;border:3px solid transparent;margin-bottom:8px}
+.seqcard.sel{border-color:var(--c);background:var(--cs)}.seqcard.ok{border-color:#16a34a}.seqcard.no{border-color:#dc2626}
+.seqcard .n{width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.seqcard .mv{margin-left:auto;display:flex;gap:6px}
+.seqcard .mv button{border:0;background:#EDF1F7;border-radius:50%;width:36px;height:36px;cursor:pointer;font-weight:900}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
+.opt{border:0;text-align:left;background:#fff;border-radius:18px;padding:12px 14px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #CCD6E2,0 0 0 3px #DDE4EC inset}
+.opt .l{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;margin-right:8px}
+.opt.right{background:#dcfce7;box-shadow:0 4px 0 #16a34a,0 0 0 3px #16a34a inset}.opt.wrong{background:#fee2e2;box-shadow:0 4px 0 #dc2626,0 0 0 3px #dc2626 inset}
+.mkbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:76px;z-index:5}
+.mk{border:3px solid var(--mc);background:#fff;border-radius:16px;padding:8px 12px;cursor:pointer;font-weight:800;text-align:left;max-width:20em}
+.mk.on{background:var(--mc);color:#fff}
+.mk small{display:block;font-weight:700;opacity:.85}
+.w{border-radius:6px;cursor:pointer;padding:0 .05em}
+.score{font-size:1.3em;font-weight:900;text-align:center;padding:12px;border-radius:18px;background:#F1F8E8;color:#3E7D22;margin:10px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+textarea.edit{width:100%;min-height:300px;border:3px solid var(--line);border-radius:18px;padding:14px;line-height:1.8;font-size:1em;outline:none}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:30px;color:#fff;font-weight:900}
+.ov h1{font-size:clamp(2rem,7vw,4.5rem);margin:.2em 0}
+.ov p{font-size:1.3rem;opacity:.95}
+.ov .big{font-size:clamp(4rem,14vw,9rem)}
+#ovFreeze{background:rgba(30,58,138,.92)}
+#ovListen{background:repeating-linear-gradient(45deg,#FF7A3D 0 40px,#f59e0b 40px 80px);animation:flash 1.2s infinite}
+@keyframes flash{50%{filter:brightness(1.15)}}
+#ovEnd{background:linear-gradient(135deg,var(--purple),var(--blue))}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;z-index:120;transition:transform .25s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+<style>
+/* Reading Studio house look */
+:root{--ink:#17212E;--muted:#5E6B7C;--line:#DDE4EC;--blue:#2E9BE0;--blue-d:#1B74AE;--coral:#FF7A3D;--coral-d:#D4551C;--teal:#16A89A;--teal-d:#0E7F74;
+  --purple:#8B6FE8;--purple-d:#6848C8;--green:#5FA324;--green-d:#467818;--amber:#F5B225;--amber-d:#C1850A;--pink:#EC5C8D;--sun:#F5B225;
+  --head:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;--body:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;
+  --sh:0 2px 0 rgba(29,40,70,.06), 0 10px 30px -12px rgba(29,40,70,.22)}
+body{font-family:var(--body);background:#F7F9FC;background-image:none}
+h1,h2,h3,h4{font-family:var(--head);font-weight:600}
+.card{box-shadow:var(--sh)}
+.g-read{--cs:#FFF2EA}.g-vocab{--cs:#F1F8E8}.g-explore{--cs:#ECF5FC}.g-activities{--cs:#F3F0FD}.g-comp{--cs:#FFF7E6}.g-intro{--cs:#E9F8F6}
+
+.join{background-color:#1E2A3A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='white' stroke-opacity='.055' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ctext x='18' y='62' font-size='52' font-family='Arial' font-weight='bold' fill='white' fill-opacity='.05' stroke='none'%3EAa%3C/text%3E%3Ctext x='150' y='40' font-size='46' font-family='Arial' font-weight='bold' fill='white' fill-opacity='.05' stroke='none'%3E%3F%3C/text%3E%3Ctext x='206' y='150' font-size='46' font-family='Arial' font-weight='bold' fill='white' fill-opacity='.05' stroke='none'%3E%21%3C/text%3E%3Ccircle cx='70' cy='190' r='9' fill='white' fill-opacity='.05' stroke='none'/%3E%3Cpath d='M110 110h40M110 128h22'/%3E%3Crect x='186' y='204' width='34' height='34' rx='9'/%3E%3C/svg%3E")}
+.join .card{border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.join h1{font-family:'Lilita One',var(--head);font-weight:400;font-size:2.2rem}
+.join .logo{background:#2A394C;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.top{background:var(--ink);color:#fff;border-bottom:0;box-shadow:inset 0 -5px 0 var(--c)}
+.top .ttl small{color:rgba(255,255,255,.6)}
+.tb{background:rgba(255,255,255,.14);color:#fff}
+.tb.on{background:var(--sun);color:#4a3200}
+h2.at{font-family:var(--head);font-weight:600}
+.btn{border-radius:999px}
+.titlescreen h1{font-family:var(--head)}
+body.dys{background:#fdf6e3}
+</style>
+</head>
+<body class="g-intro">
+
+<!-- JOIN -->
+<section id="joinView" class="join">
+  <div class="card">
+    <div class="logo">📚</div>
+    <h1>Reading lesson</h1>
+    <div id="stepCode">
+      <p class="lead" style="margin:0">Type the code on the board</p>
+      <input class="codein" id="code" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="000000">
+      <div class="err" id="codeErr"></div>
+      <button class="btn go" id="codeBtn">Next →</button>
+    </div>
+    <div id="stepPair" class="hidden">
+      <p class="lead" style="margin:0" id="lessonName"></p>
+      <p style="font-weight:900;margin:14px 0 6px">Type your names</p>
+      <input class="initials" id="initials" maxlength="30" autocomplete="off" placeholder="e.g. Amy & Ben" style="font-size:1.3rem">
+      <div class="err" id="pairErr"></div>
+      <button class="btn go" id="joinBtn" disabled>Join the lesson 🚀</button>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON -->
+<section id="lessonView" class="hidden">
+  <div class="top">
+    <span class="dot" id="conn" title="Connected"></span>
+    <div class="ttl"><span id="tTitle"></span><small id="tPair"></small></div>
+    <button class="tb" id="fsDown" aria-label="Smaller text">A−</button>
+    <button class="tb" id="fsUp" aria-label="Bigger text">A+</button>
+    <button class="tb hidden" id="textBtn" title="Show the text">📖 Text</button>
+    <button class="tb" id="myWorkBtn" title="Save all your answers as a PDF">📄 My work</button>
+    <button class="tb" id="dysBtn" title="Easier-to-read font and colours">Aa</button>
+  </div>
+  <div class="timerbar hidden" id="timerBar"><i id="timerFill"></i></div>
+  <nav class="acts hidden" id="acts"></nav>
+  <main id="main"></main>
+</section>
+
+<div class="ov hidden" id="ovFreeze"><div><div class="big">❄️</div><h1>Screens frozen</h1><p>Look at your teacher.</p></div></div>
+<div class="ov hidden" id="ovListen"><div><div class="big">👀</div><h1>Time to listen!</h1><p>Hands off the keyboard and look this way.</p></div></div>
+<div class="ov hidden" id="ovEnd"><div><div class="big">🎉</div><h1>Lesson finished</h1><p id="endMsg">Well done — your teacher has your answers.</p>
+  <button class="btn" id="endWork" style="margin-top:14px;background:#fff;color:var(--ink)">📄 Save my work as a PDF</button></div></div>
+<div class="timertxt hidden" id="timerTxt"></div>
+<div class="toast" id="toast"></div>
+
+<script src="/live-common.js"></script>
+<script>
+(function(){
+"use strict";
+const L = window.RRGLive, esc = L.esc;
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+let ws = null, room = null, token = null, name = null, joined = false, retry = 0, pingT = null;
+let PACK = null, ACTS = [], ST = {}, REVEALED = {}, ANS = {}, cur = null, timerT = null;
+let fs = 1, dys = false;
+const GROUP_IC = { intro:"👋", read:"📖", vocab:"💬", explore:"🔎", activities:"✨", comp:"❓" };
+const ACT_IC = { text:"📖", glossary:"💬", vocab_cards:"💬", vocab_pretach:"💬", performance_card:"🎭", paired_reading:"👫", fluency_reflection:"💭",
+  stop_and_think:"✋", margin_questions:"🔍", text_marking:"🖍️", slow_read_questions:"🐢", question_ladder:"🪜", sentence_effect:"✒️",
+  discussion_questions:"🗣️", inference_ladder:"🪜", text_structure:"🧱",
+  sequencing_task:"🔢", reading_journal:"📓", cloze:"🧩", unpunctuated:"✏️", synonyms:"🔁", mcq:"🅰️", word_matrix:"🧱",
+  sentence_improver:"🚀", comprehension:"❓", best_summary:"🎯" };
+
+/* ---------------- join ---------------- */
+const params = new URLSearchParams(location.search);
+const codeIn = $("#code");
+codeIn.value = (params.get("room") || "").replace(/\D/g, "").slice(0, 6);
+codeIn.addEventListener("input", () => { codeIn.value = codeIn.value.replace(/\D/g, "").slice(0, 6); $("#codeErr").textContent = ""; });
+codeIn.addEventListener("keydown", e => { if (e.key === "Enter") checkCode(); });
+$("#codeBtn").addEventListener("click", checkCode);
+async function checkCode() {
+  const c = codeIn.value.replace(/\D/g, "");
+  if (c.length !== 6) { $("#codeErr").textContent = "The code has 6 numbers."; return; }
+  $("#codeBtn").disabled = true;
+  try {
+    const r = await fetch("/api/live/info?room=" + c); const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Couldn't find that lesson.");
+    room = c;
+    const saved = loadSaved();
+    if (saved) { token = saved.token; name = saved.name; return start(); }
+    $("#lessonName").textContent = j.title ? `“${j.title}”${j.year ? " · " + j.year : ""}` : "";
+    $("#stepCode").classList.add("hidden"); $("#stepPair").classList.remove("hidden");
+    setTimeout(() => nameIn.focus(), 50);
+  } catch (e) { $("#codeErr").textContent = e.message; }
+  $("#codeBtn").disabled = false;
+}
+const nameIn = $("#initials");
+nameIn.addEventListener("input", () => { $("#joinBtn").disabled = nameIn.value.trim().length < 2; $("#pairErr").textContent = ""; });
+nameIn.addEventListener("keydown", e => { if (e.key === "Enter" && !$("#joinBtn").disabled) $("#joinBtn").click(); });
+$("#joinBtn").addEventListener("click", () => {
+  const n = nameIn.value.replace(/[<>]/g, "").replace(/\s+/g, " ").trim();
+  if (n.length < 2) { $("#pairErr").textContent = "Type your names first."; return; }
+  name = n;
+  token = randomToken();
+  try { localStorage.setItem("rrg-pair-" + room, JSON.stringify({ token, name })); } catch {}
+  start();
+});
+function loadSaved() { try { const s = JSON.parse(localStorage.getItem("rrg-pair-" + room) || "null"); return s && s.token ? s : null; } catch { return null; } }
+function randomToken() { const a = crypto.getRandomValues(new Uint8Array(16)); return Array.from(a, b => b.toString(36).padStart(2, "0")).join("").slice(0, 24); }
+if (codeIn.value.length === 6) checkCode();
+
+function start() {
+  $("#joinView").classList.add("hidden"); $("#lessonView").classList.remove("hidden");
+  $("#tPair").textContent = name;
+  history.replaceState(null, "", "/join?room=" + room);
+  connect();
+}
+
+/* ---------------- connection ---------------- */
+function connect() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(`${proto}//${location.host}/api/live/pupil?room=${room}`);
+  ws.onopen = () => { retry = 0; setConn(true); clearInterval(pingT); pingT = setInterval(() => sendRaw({ t: "ping" }), 25000); };
+  ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch { return; } onMsg(m); };
+  ws.onclose = () => {
+    setConn(false); joined = false; clearInterval(pingT);
+    if (ST.ended) return;
+    setTimeout(connect, Math.min(8000, 800 * Math.pow(1.6, retry++)));
+  };
+}
+function sendRaw(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+function setConn(on) { $("#conn").classList.toggle("off", !on); $("#conn").title = on ? "Connected" : "Reconnecting…"; }
+
+function onMsg(m) {
+  switch (m.t) {
+    case "init":
+      PACK = m.pack; ACTS = m.activities || []; ST = m.st || {}; REVEALED = m.revealed || {};
+      $("#tTitle").textContent = (PACK.text && PACK.text.title) || "Reading lesson";
+      sendRaw({ t: "join", token, name });
+      break;
+    case "joined":
+      joined = true;
+      ANS = m.answers || {};
+      applyState(true);
+      break;
+    case "st": { const old = ST.activity, oldMode = ST.mode, oldView = JSON.stringify(ST.view || null); ST = m.st;
+      const viewChanged = ST.mode !== "self" && oldView !== JSON.stringify(ST.view || null);
+      applyState(oldMode !== ST.mode || (ST.mode !== "self" && old !== ST.activity));
+      if (viewChanged && old === ST.activity && cur === ST.activity) render(true);
+      break; }
+    case "reveal":
+      if (m.on) REVEALED[m.act] = m.data; else delete REVEALED[m.act];
+      if (cur === m.act) render(true);
+      if (m.on && cur === m.act) toast("Your teacher has shown the answers ✔");
+      break;
+    case "saved": markSaved(); break;
+    case "notsaved": toast("Not saved — screens are frozen"); break;
+    case "ended": ST.ended = true; showEnded(); break;
+    case "removed": try { localStorage.removeItem("rrg-pair-" + room); } catch {} ST.ended = true; $("#endMsg").textContent = "Your teacher removed this pair. Ask your teacher if this was a mistake."; showEnded(); break;
+    case "error": toast(m.error); break;
+  }
+}
+
+/* ---------------- state ---------------- */
+let drawn = false;
+function applyState(changed) {
+  $("#ovFreeze").classList.toggle("hidden", !ST.frozen || ST.listen);
+  $("#ovListen").classList.toggle("hidden", !ST.listen);
+  if (ST.ended) return showEnded();
+  if (ST.frozen || ST.listen) document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  drawTimer();
+  const self = ST.mode === "self";
+  $("#acts").classList.toggle("hidden", !self);
+  if (!drawn || changed) {
+    if (!self || !cur) cur = ACTS.some(a => a.id === ST.activity) ? ST.activity : (ACTS[0] && ACTS[0].id);
+    if (self && (ACTS.find(a => a.id === cur) || {}).kind === "title") { const first = ACTS.find(a => a.kind !== "title"); if (first) cur = first.id; }
+    if (!cur) cur = "text";
+    if (self) { drawActs(); sendRaw({ t: "at", act: cur }); }
+    render(false); drawn = true;
+  }
+  lockInputs();
+}
+function showEnded() { $("#ovEnd").classList.remove("hidden"); $("#ovFreeze").classList.add("hidden"); $("#ovListen").classList.add("hidden"); try { ws && ws.close(); } catch {} }
+function drawTimer() {
+  clearInterval(timerT);
+  const end = ST.timerEnd || 0;
+  const bar = $("#timerBar"), txt = $("#timerTxt");
+  if (!end || end < Date.now() - 2000) { bar.classList.add("hidden"); txt.classList.add("hidden"); return; }
+  const total = Math.max(1, end - (ST.timerStart || (end - 60000)));
+  bar.classList.remove("hidden"); txt.classList.remove("hidden");
+  const tick = () => {
+    const left = Math.max(0, end - Date.now());
+    $("#timerFill").style.width = (left / total * 100) + "%";
+    const s = Math.ceil(left / 1000);
+    txt.textContent = left > 0 ? `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "⏰ Time!";
+    if (left <= 0) { clearInterval(timerT); setTimeout(() => { bar.classList.add("hidden"); txt.classList.add("hidden"); }, 4000); }
+  };
+  tick(); timerT = setInterval(tick, 500);
+}
+function lockInputs() {
+  const lock = !!ST.talkLock;
+  $$("#main textarea.ans").forEach(t => t.disabled = lock);
+  const b = $("#talkBanner"); if (b) b.classList.toggle("hidden", !lock);
+}
+function drawActs() {
+  $("#acts").innerHTML = ACTS.filter(a => a.kind !== "title").map(a => `<button data-a="${a.id}" class="g-${a.group} ${a.id === cur ? "on" : ""}">${ACT_IC[a.id] || "•"} ${esc(a.label)}${ANS[a.id] ? '<span class="tick">✓</span>' : ""}</button>`).join("");
+  $("#acts").insertAdjacentHTML("beforeend", `<button id="finishBtn" style="background:var(--green);color:#fff">✅ Finished? Save my work</button>`);
+  $("#finishBtn").addEventListener("click", saveMyWork);
+  $$("#acts button[data-a]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.a; sendRaw({ t: "at", act: cur }); drawActs(); render(false); window.scrollTo(0, 0); }));
+  const on = $("#acts button.on"); on && on.scrollIntoView({ inline: "center", block: "nearest" });
+}
+
+/* ---------------- saving ---------------- */
+let saveT = {};
+function save(act, data, now) {
+  ANS[act] = data;
+  clearTimeout(saveT[act]);
+  const go = () => sendRaw({ t: "answer", act, data });
+  if (now) go(); else saveT[act] = setTimeout(go, 700);
+  const s = $("#savedTxt"); if (s) s.textContent = "Saving…";
+}
+function markSaved() { const s = $("#savedTxt"); if (s) s.textContent = "✓ Saved"; if (ST.mode === "self") drawActs(); }
+
+/* ---------------- rendering ---------------- */
+function render(keepScroll) {
+  const a = ACTS.find(x => x.id === cur) || ACTS[0];
+  if (!a || !PACK) return;
+  document.body.className = document.body.className.replace(/\bg-\w+\b/g, "").trim() + " g-" + a.group + (dys ? " dys" : "");
+  const y = window.scrollY;
+  const main = $("#main");
+  const V = TV(a.id);
+  const head = `<h2 class="at"><span class="ic">${V && V.icon ? V.icon : (ACT_IC[a.id] || GROUP_IC[a.group])}</span>${esc(V && V.label ? V.label : a.label)}<span class="saved" id="savedTxt"></span></h2>${V && V.lead ? `<p class="lead" style="margin-top:-6px">${esc(V.lead)}</p>` : ""}`;
+  const talk = `<div class="banner hidden" id="talkBanner">💬 Talk with your partner first — typing unlocks soon.</div>`;
+  const ledNote = ST.mode !== "self" ? `<div class="banner blue">👩‍🏫 Your teacher will move you on to the next activity.</div>` : "";
+  const fn = R[a.kind] || R.read;
+  const withText = TEXT_KINDS.includes(a.kind) && a.id !== "text";
+  $("#textBtn").classList.toggle("hidden", !withText);
+  main.classList.toggle("wide", withText && textOn);
+  if (a.kind === "title") {
+    main.innerHTML = "";
+    R.title(main, a);
+    return;
+  }
+  main.innerHTML = withText
+    ? `<div class="split ${textOn ? "on" : ""}"><aside class="textpane" id="textPane"></aside><div class="qpane">${head + talk}<div id="box"></div></div></div>`
+    : head + talk + `<div id="box"></div>`;
+  const box = $("#box");
+  if (withText) drawTextPane();
+  fn(box, a.id, PACK.resources[a.id] || {});
+  if (ST.mode !== "self") (withText ? $(".qpane") : main).insertAdjacentHTML("beforeend", ledNote);
+  lockInputs();
+  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+}
+
+const T = () => PACK.text || { paragraphs: [], glossary: [] };
+/* what the teacher's slide is showing, when the teacher is leading */
+const TV = act => (ST && ST.mode !== "self" && ST.view && ST.activity === act && ST.view.act === act) ? ST.view : null;
+/* the same sentence split as the teacher's slides, so reading parts line up */
+function sentences() {
+  const out = []; let n = 0;
+  T().paragraphs.forEach((p, i) => {
+    if (L.isHead(p)) return; n++;
+    const txt = String(p).replace(/\s*\n\s*/g, " \n ").trim();
+    txt.replace(/([.!?…]["”’']?)\s+(?=["“‘'(]?[A-Z0-9])/g, "$1\u0001").split(/\u0001|\s\n\s/).map(x => x.trim()).filter(Boolean)
+      .forEach(t => out.push({ i, n, t, k: out.length }));
+  });
+  return out;
+}
+const READ_AB = { on: false, swap: false };
+const SPELL = () => new Set((T().spellingsUsed || []).map(w => String(w).toLowerCase()));
+function markWords(root, i, hl) {
+  const starts = []; root.textContent.replace(/\S+/g, (m, off) => { starts.push(off); return m; });
+  const wordAt = off => { let lo = 0, hi = starts.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (starts[m] <= off) { r = m; lo = m + 1; } else hi = m - 1; } return r; };
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let pos = 0;
+  while (tw.nextNode()) { nodes.push([tw.currentNode, pos]); pos += tw.currentNode.nodeValue.length; }
+  const sp = SPELL();
+  nodes.forEach(([c, base]) => {
+    if (!/\S/.test(c.nodeValue)) return;
+    const frag = document.createDocumentFragment(); let off = 0;
+    c.nodeValue.split(/(\s+)/).forEach(tok => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) frag.appendChild(document.createTextNode(tok));
+      else { const s = document.createElement("span"); const k = i + ":" + wordAt(base + off); s.className = "hw" + (hl[k] ? " " + hl[k] : "") + (sp.has(tok.replace(/[^A-Za-z'’]/g, "").toLowerCase()) ? " sw" : ""); s.textContent = tok; frag.appendChild(s); }
+      off += tok.length;
+    });
+    c.replaceWith(frag);
+  });
+}
+const ROLE_NAMES = { echo: "🔁 Echo it back", choral: "👥 Everyone together", teacher: "👩‍🏫 Teacher reads", A: "🅰 Partner A", B: "🅱 Partner B", both: "👫 Both partners" };
+
+/* ---------- the text beside the questions ----------
+   Laptops and landscape iPads: the text sits on the left, questions on the right.
+   Narrow screens: the 📖 Text button slides the text up from the bottom. */
+const TEXT_KINDS = ["questions", "mcq", "sequence", "perform"];
+let textOn = true;
+const wideScreen = () => window.matchMedia("(min-width: 1000px)").matches;
+function drawTextPane(hiNo) {
+  const pane = $("#textPane"); if (!pane) return;
+  let n = 0;
+  pane.innerHTML = `<div class="tp-head"><b>📖 ${esc(T().title)}</b><button class="tb" id="tpClose" aria-label="Close">✕</button></div><div class="tp-body">` +
+    T().paragraphs.map(p => {
+      if (L.isHead(p)) return `<div class="ptext"><span class="pn"></span><div>${L.paraHTML(p)}</div></div>`;
+      n++;
+      return `<div class="ptext ${n === +hiNo ? "hi" : ""}" data-n="${n}"><span class="pn">${n}</span><div>${glossDecorate(L.paraHTML(p))}</div></div>`;
+    }).join("") + `</div>`;
+  $("#tpClose").onclick = () => { if (wideScreen()) setTextOn(false); else pane.classList.remove("open"); };
+  const hi = pane.querySelector(".hi");
+  if (hi) setTimeout(() => { const body = pane.querySelector(".tp-body"); body.scrollTo({ top: hi.offsetTop - body.offsetTop - body.clientHeight / 3, behavior: "smooth" }); }, 60);
+}
+function setTextOn(v) {
+  textOn = v;
+  const sp = $(".split"); if (sp) sp.classList.toggle("on", v);
+  $("#main").classList.toggle("wide", v);
+  $("#textBtn").classList.toggle("on", v);
+}
+function showPara(n) {
+  if (!$("#textPane")) return;
+  drawTextPane(n);
+  if (wideScreen()) setTextOn(true); else $("#textPane").classList.add("open");
+}
+$("#textBtn").addEventListener("click", () => {
+  if (wideScreen()) setTextOn(!textOn);
+  else { const p = $("#textPane"); if (p) { drawTextPane(); p.classList.toggle("open"); } }
+});
+function glossDecorate(h) {
+  const gl = (T().glossary || []).filter(g => g.word);
+  if (!gl.length) return h;
+  const re = new RegExp("\\b(" + gl.map(g => esc(g.word).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|") + ")\\b", "gi");
+  const seen = new Set();
+  return h.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => tag ? m : txt.replace(re, w => { const k = w.toLowerCase(); if (seen.has(k)) return w; seen.add(k); return `<span class="gw" data-g="${esc(k)}">${w}</span>`; }));
+}
+
+const R = {
+  title(el, a) {
+    const t = T(), m = PACK.meta || {}, objs = PACK.objectives || {};
+    const SEC = { read: ["📖", "Read it really well"], vocab: ["💬", "Learn some new words"], explore: ["🔎", "Dig into the text"],
+                  activities: ["✨", "Do something with it"], comp: ["❓", "Show what we understand"] };
+    const AIM = { read: "Read it accurately, smoothly and with expression.", vocab: "Learn the words we need.",
+                  explore: "Ask questions about the text and find the evidence.", activities: "Use the text to practise our reading and writing.",
+                  comp: "Answer the questions using evidence from the text." };
+    const secs = (PACK.groups || []).filter(g => SEC[g]);
+    if (a.id === "title") {
+      el.innerHTML = `<div class="titlescreen"><div class="tmeta">${esc([m.year, m.type].filter(Boolean).join(" · "))}</div><h1>${esc(t.title)}</h1>
+        ${secs.map(g => `<div class="tobj g-${g}"><i>${SEC[g][0]}</i>${esc(objs[g] || SEC[g][1])}</div>`).join("")}
+        <p class="tsub">👋 Welcome, ${esc(name)}! Look at the board — your teacher will start soon.</p></div>`;
+    } else {
+      const g = a.id.slice(4), sec = SEC[g] || ["📚", a.label];
+      const msg = objs[g] || AIM[g] || "";
+      el.innerHTML = `<div class="titlescreen"><div class="bigicon">${sec[0]}</div><h1>${esc(sec[1])}</h1><p class="tsub">${esc(msg)}</p><p class="tsub" style="opacity:.7">👀 Look at the board</p></div>`;
+    }
+  },
+  read(el, id) {
+    const V = TV(id);
+    if (V && V.read && V.read.plan) {
+      const plan = V.read.plan, S = sentences(), lines = S.filter(x => plan[x.k]);
+      let last = null;
+      el.innerHTML = `<div class="script">${lines.map(x => { const br = x.n !== last ? `<div class="pbreak">Paragraph ${x.n}</div>` : ""; last = x.n;
+        return br + `<div class="sline r-${plan[x.k]} ${+V.read.cur === x.k ? "now" : ""}"><span class="rpill r-${plan[x.k]}">${esc(ROLE_NAMES[plan[x.k]] || "")}</span><span>${esc(x.t)}</span></div>`; }).join("") || "<p>Your teacher is choosing who reads what…</p>"}</div>`;
+      const now = el.querySelector(".sline.now"); if (now) setTimeout(() => now.scrollIntoView({ block: "center", behavior: "smooth" }), 60);
+      return;
+    }
+    const t = T(), fl = !!(PACK.resources && (PACK.resources.paired_reading || PACK.resources.performance_card)) || (PACK.groups || []).includes("read");
+    const ann = PACK.resources.prosody_guide && PACK.resources.prosody_guide.annotated;
+    const TX = V && V.text ? V.text : null;           // the teacher's annotations, live
+    const showAB = fl && (!V || V.readers);
+    let mode = TX && TX.pros ? "pros" : "plain", readers = showAB && READ_AB.on, swap = READ_AB.swap;
+    const focus = TX && TX.focus && TX.focus.length ? new Set(TX.focus) : null;
+    el.innerHTML = `<div class="tools">
+        ${showAB ? `<button class="chipbtn" data-t="ab">👫 Reader A / Reader B</button><button class="chipbtn hidden" data-t="swap">🔄 Swap readers</button>` : ""}
+        ${ann ? `<button class="chipbtn" data-t="pros">🎵 Reading marks</button>` : ""}
+      </div><div class="card ${TX && TX.spell ? "spellon" : ""} ${TX && TX.fade && focus ? "fading" : ""}"><h2 style="margin:0 0 10px">${esc(t.title)}</h2><div id="tb"></div></div>
+      <p class="lead">Tap an <span class="gw">underlined word</span> to see what it means.</p>`;
+    const draw = () => {
+      let n = 0;
+      $("#tb", el).innerHTML = t.paragraphs.map((p, i) => {
+        if (L.isHead(p)) return `<div class="ptext"><span class="pn"></span><div>${L.paraHTML(p)}</div></div>`;
+        n++;
+        const who = readers ? (((n % 2 === 1) !== swap) ? "A" : "B") : "";
+        const body = mode === "pros" && ann && ann[n - 1] != null ? L.prosodyHTML(ann[n - 1]) : glossDecorate(L.paraHTML(p));
+        const fc = focus ? (focus.has(n) ? "infocus" : "outfocus") : "";
+        return `<div class="ptext ${who} ${fc} ${TX && TX.lit === i ? "lit" : ""}" data-i="${i}"><span class="pn">${n}</span>${who ? `<span class="rd rd${who}">${who}</span>` : ""}<div class="pbody">${body}</div></div>`;
+      }).join("");
+      if (TX && mode !== "pros") $$(".ptext[data-i]", el).forEach(pt => markWords(pt.querySelector(".pbody"), pt.dataset.i, TX.hl || {}));
+      const lit = el.querySelector(".ptext.lit"); if (lit) setTimeout(() => lit.scrollIntoView({ block: "center", behavior: "smooth" }), 60);
+    };
+    draw();
+    if (readers) { const ab = $('[data-t="ab"]', el); if (ab) ab.classList.add("on"); const sw = $('[data-t="swap"]', el); if (sw) sw.classList.remove("hidden"); }
+    $$(".chipbtn", el).forEach(b => b.addEventListener("click", () => {
+      const k = b.dataset.t;
+      if (k === "ab") { readers = !readers; READ_AB.on = readers; b.classList.toggle("on", readers); $('[data-t="swap"]', el).classList.toggle("hidden", !readers); }
+      if (k === "swap") { swap = !swap; READ_AB.swap = swap; }
+      if (k === "pros") { mode = mode === "pros" ? "plain" : "pros"; b.classList.toggle("on", mode === "pros"); }
+      draw();
+    }));
+  },
+  cards(el, id, d) {
+    const cards = id === "glossary" ? (T().glossary || []) : (d.cards || []);
+    el.innerHTML = `<p class="lead">Tap a card to flip it. Take turns to explain each word to your partner.</p><div class="cards">${cards.map(c => `
+      <div class="flip"><div class="in"><div class="f"><b>${esc(c.word)}</b><small>tap to flip</small></div>
+      <div class="b"><div><b>${esc(c.word)}</b> — ${esc(c.definition)}</div>
+        ${c.example ? `<div><em>Example:</em> ${esc(c.example)}</div>` : ""}${c.synonym ? `<div><em>Synonym:</em> ${esc(c.synonym)}</div>` : ""}
+        ${c.family && c.family.length ? `<div><em>Word family:</em> ${esc([].concat(c.family).join(", "))}</div>` : ""}${c.talk ? `<div><em>Talk:</em> ${esc(c.talk)}</div>` : ""}</div></div></div>`).join("")}</div>`;
+    $$(".flip", el).forEach(f => f.addEventListener("click", () => f.classList.toggle("on")));
+  },
+  perform(el, id, d) {
+    const a = ANS[id] || { done: [] };
+    el.innerHTML = `<p class="lead">Practise each line with your partner using the tip. Tick it when you've both tried it.</p>` +
+      (d.lines || []).map((l, i) => `<div class="card q"><div class="quote">“${esc(L.unq(l.line))}”</div><div style="font-weight:700">${esc(l.tip)}</div>
+        <div class="agree"><button data-i="${i}" class="${a.done.includes(i) ? "on" : ""}">${a.done.includes(i) ? "✅ We practised this" : "⬜ We practised this"}</button></div></div>`).join("") +
+      ((d.reminders || []).length ? `<div class="card"><b>Remember for your performance:</b><ul>${d.reminders.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>` : "");
+    $$(".agree button", el).forEach(b => b.addEventListener("click", () => {
+      if (blocked()) return;
+      const i = +b.dataset.i; const s = new Set(a.done); s.has(i) ? s.delete(i) : s.add(i); a.done = [...s];
+      save(id, a, true); render(true);
+    }));
+  },
+  rating(el, id) {
+    const a = ANS[id] || { r: {}, improved: "" };
+    const skills = [["acc", "Accuracy"], ["exp", "Expression"], ["con", "Confidence"]];
+    el.innerHTML = `<p class="lead">After each read, colour 1–3 circles for each reader. 1 = need more practice · 2 = getting there · 3 = confident and smooth.</p>` +
+      ["A", "B"].map(rd => `<div class="card"><h3 style="margin:0 0 6px"><span class="rd rd${rd}" style="color:#fff;border-radius:999px;padding:2px 10px">Reader ${rd}</span></h3>
+        <table class="r"><tr><th></th>${skills.map(s => `<th>${s[1]}</th>`).join("")}</tr>
+        ${[1, 2, 3].map(n => `<tr><td>Read ${n}</td>${skills.map(([k]) => { const key = `${rd}-${n}-${k}`, v = a.r[key] || 0;
+          return `<td><div class="stars" data-k="${key}">${[1, 2, 3].map(x => `<button aria-label="${x}" data-v="${x}" class="${x <= v ? "on" : ""}"></button>`).join("")}</div></td>`; }).join("")}</tr>`).join("")}</table></div>`).join("") +
+      `<div class="card q"><div class="qq">What did we improve?</div><textarea class="ans" id="impr">${esc(a.improved)}</textarea></div>`;
+    $$(".stars button", el).forEach(b => b.addEventListener("click", () => {
+      if (blocked()) return;
+      const k = b.parentNode.dataset.k, v = +b.dataset.v; a.r[k] = a.r[k] === v ? v - 1 : v; save(id, a, true);
+      $$("button", b.parentNode).forEach(x => x.classList.toggle("on", +x.dataset.v <= a.r[k]));
+    }));
+    $("#impr", el).addEventListener("input", e => { a.improved = e.target.value; save(id, a); });
+  },
+  questions(el, id, d) {
+    const full = REVEALED[id] || null;
+    const V0 = TV(id);
+    let items = L.questionItems(id, d, full, T().paragraphs);
+    if (V0 && V0.q != null) items = items.slice(0, +V0.q + 1);
+    const a = ANS[id] || { a: {}, ag: {}, pick: {} };
+    a.a = a.a || {}; a.ag = a.ag || {}; a.pick = a.pick || {}; a.sent = a.sent || {};
+    let html = "";
+    if (id === "inference_ladder" && d.example) {
+      html += `<div class="card"><span class="badge">Worked example</span><div class="quote">The text says: “${esc(L.unq(d.example.says))}”</div>
+        <div><b>This makes me think…</b> ${esc(d.example.think)}</div><div><b>Therefore I can infer…</b> ${esc(d.example.infer)}</div></div>`;
+    }
+    if (id === "inference_ladder") {
+      const n = items.length / 2;
+      html += Array.from({ length: n }, (_, j) => { const t = items[2 * j], f = items[2 * j + 1];
+        const box = it => `<div class="rungq"><div class="qq">${esc(it.q)}</div><textarea class="ans" data-key="${it.key}" placeholder="Talk first, then type together…">${esc(a.a[it.key] || "")}</textarea>${full && it.model ? `<div class="model">${esc(it.model)}</div>` : ""}</div>`;
+        return `<div class="card q ladderq" data-k="${t.key}" data-k2="${f.key}"><div class="meta"><span class="badge">${esc(t.tag)}</span></div>
+          <div class="quote">The text says: “${esc(L.unq(t.quote))}”</div>${box(t)}<div class="rungarrow">⬇</div>${box(f)}
+          <div class="agree"><button data-ag="agree" class="${a.ag[t.key] === "agree" ? "on" : ""}">👍 We agreed</button><button data-ag="dis" class="${a.ag[t.key] === "dis" ? "on" : ""}">🤔 We disagreed</button>
+          <button class="sendb" data-send>${sendLabel(a, t.key)}</button></div></div>`; }).join("");
+      el.innerHTML = `<p class="lead">Start with what the text says, then work down the ladder. Talk with your partner, then type. It saves by itself.</p>` + html;
+      $$(".ladderq", el).forEach(card => {
+        const k1 = card.dataset.k, k2 = card.dataset.k2, sb = $("[data-send]", card);
+        const paintSend = () => { sb.textContent = sendLabel(a, k1); sb.classList.toggle("sent", !!a.sent[k1] && a.sent[k1].text === (a.a[k1] || "") && (!a.sent[k2] || a.sent[k2].text === (a.a[k2] || ""))); };
+        $$("textarea", card).forEach(ta => ta.addEventListener("input", () => { a.a[ta.dataset.key] = ta.value; save(id, a); paintSend(); }));
+        sb.addEventListener("click", () => {
+          if (blocked() || $("textarea", card).disabled) return;
+          if (!(a.a[k1] || "").trim() && !(a.a[k2] || "").trim()) { toast("Type your answer first"); return; }
+          const at = Date.now(); [k1, k2].forEach(k => { if ((a.a[k] || "").trim()) a.sent[k] = { text: a.a[k] || "", pick: null, at }; });
+          save(id, a, true); paintSend(); toast("Sent to the board 📤");
+        });
+        $$("[data-ag]", card).forEach(b => b.addEventListener("click", () => {
+          if (blocked()) return;
+          const v = a.ag[k1] === b.dataset.ag ? null : b.dataset.ag; a.ag[k1] = v; a.ag[k2] = v; save(id, a, true);
+          $$("[data-ag]", card).forEach(x => x.classList.toggle("on", v === x.dataset.ag));
+        }));
+        paintSend();
+      });
+      $$("[data-para]", el).forEach(b => b.addEventListener("click", () => showPara(b.dataset.para)));
+      return;
+    }
+    html += items.map((it, i) => `<div class="card q" data-k="${it.key}">
+      <div class="meta">${it.tag ? `<span class="badge">${esc(it.tag)}</span>` : ""}${it.para ? `<button class="badge grey" data-para="${esc(it.para)}" style="border:0;cursor:pointer">📄 Paragraph ${esc(it.para)} — show me</button>` : ""}</div>
+      ${it.quote ? `<div class="quote">“${esc(L.unq(it.quote))}”</div>` : ""}
+      <div class="ctx hidden" id="ctx${i}">${esc(it.context || "")}</div>
+      <div class="qq">${esc(it.q)}</div>
+      ${it.root ? `<div class="row">${(it.root.prefixes || []).map(p => `<span class="badge grey">${esc(p)}-</span>`).join("")}<span class="badge">${esc(it.root.root)}</span>${(it.root.suffixes || []).map(s => `<span class="badge grey">-${esc(s)}</span>`).join("")}</div>` : ""}
+      ${it.choices ? `<div class="stems">${it.choices.map(c => `<button data-pick="${esc(c)}" class="${a.pick[it.key] === c ? "chosen" : ""}" style="${a.pick[it.key] === c ? "background:var(--c);color:#fff" : ""}">${esc(c)}</button>`).join("")}</div>` : ""}
+      ${it.stems && it.stems.length ? `<div class="stems">${it.stems.map(s => `<button data-stem="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
+      <textarea class="ans" placeholder="Talk first, then type your answer together…">${esc(a.a[it.key] || "")}</textarea>
+      <div class="agree"><button data-ag="agree" class="${a.ag[it.key] === "agree" ? "on" : ""}">👍 We agreed</button><button data-ag="dis" class="${a.ag[it.key] === "dis" ? "on" : ""}">🤔 We disagreed</button>
+        <button class="sendb ${a.sent[it.key] ? (a.sent[it.key].text === (a.a[it.key] || "") ? "sent" : "") : ""}" data-send>${sendLabel(a, it.key)}</button></div>
+      ${full && it.model ? `<div class="model">${esc(it.model)}</div>` : ""}
+    </div>`).join("");
+    el.innerHTML = `<p class="lead">Talk with your partner, then type your answer. It saves by itself.</p>` + html;
+    $$(".q[data-k]", el).forEach(card => {
+      const k = card.dataset.k, ta = $("textarea", card);
+      const sb = $("[data-send]", card);
+      const paintSend = () => { sb.textContent = sendLabel(a, k); sb.classList.toggle("sent", !!a.sent[k] && a.sent[k].text === (a.a[k] || "") && a.sent[k].pick === (a.pick[k] || null)); };
+      ta.addEventListener("input", () => { a.a[k] = ta.value; save(id, a); paintSend(); });
+      sb.addEventListener("click", () => {
+        if (blocked() || ta.disabled) return;
+        const txt = (a.a[k] || "").trim();
+        if (!txt && !a.pick[k]) { toast("Type your answer first"); return; }
+        a.sent[k] = { text: a.a[k] || "", pick: a.pick[k] || null, at: Date.now() };
+        save(id, a, true); paintSend(); toast("Sent to the board 📤");
+      });
+      $$("[data-ag]", card).forEach(b => b.addEventListener("click", () => {
+        if (blocked()) return;
+        a.ag[k] = a.ag[k] === b.dataset.ag ? null : b.dataset.ag; save(id, a, true);
+        $$("[data-ag]", card).forEach(x => x.classList.toggle("on", a.ag[k] === x.dataset.ag));
+      }));
+      $$("[data-stem]", card).forEach(b => b.addEventListener("click", () => {
+        if (blocked() || ta.disabled) return;
+        ta.value = (ta.value.trim() ? ta.value.trim() + " " : "") + b.dataset.stem.replace(/…$|\.\.\.$/, "") + " ";
+        ta.focus(); a.a[k] = ta.value; save(id, a);
+      }));
+      $$("[data-pick]", card).forEach(b => b.addEventListener("click", () => {
+        if (blocked()) return;
+        a.pick[k] = b.dataset.pick; save(id, a, true); paintSend();
+        $$("[data-pick]", card).forEach(x => x.style.cssText = x === b ? "background:var(--c);color:#fff" : "");
+      }));
+    });
+    $$("[data-para]", el).forEach(b => b.addEventListener("click", () => showPara(b.dataset.para)));
+  },
+  cloze(el, id, d) {
+    const { paras, answers } = L.buildCloze(T().paragraphs, d.gaps);
+    const a = ANS[id] || { fill: {} }; a.fill = a.fill || {};
+    const bank = answers.map((w, i) => ({ w, i })).sort((x, y) => x.w.localeCompare(y.w));
+    const reveal = !!REVEALED[id];
+    el.innerHTML = `<p class="lead">Tap a word, then tap the gap where it belongs. Tap a filled gap to empty it.</p>
+      <div class="bank">${bank.map(b => `<button class="wchip" data-b="${b.i}">${esc(b.w)}</button>`).join("")}</div>
+      <div class="clozetext">${paras.filter(p => p != null).map(p => `<p>${p.replace(/⟦(\d+)⟧/g, (m, n) => `<span class="gap" data-g="${n}"></span>`).replace(/\n/g, "<br>")}</p>`).join("")}</div>
+      <div class="row"><button class="btn go" id="chk">✔ Check our answers</button></div><div id="sc"></div>`;
+    let sel = null;
+    const draw = (mark) => {
+      const used = new Set(Object.values(a.fill).map(Number));
+      $$(".wchip", el).forEach(c => { c.classList.toggle("used", used.has(+c.dataset.b)); c.classList.toggle("sel", sel === +c.dataset.b); });
+      $$(".gap", el).forEach(g => {
+        const v = a.fill[g.dataset.g];
+        const showAns = reveal && v == null;
+        g.innerHTML = v != null ? esc(answers[+v]) : showAns ? esc(answers[+g.dataset.g]) : "&nbsp;";
+        g.classList.toggle("ok", (mark && v != null && answers[+v].toLowerCase() === answers[+g.dataset.g].toLowerCase()) || showAns);
+        g.classList.toggle("no", !!(mark && v != null && answers[+v].toLowerCase() !== answers[+g.dataset.g].toLowerCase()));
+      });
+    };
+    $$(".wchip", el).forEach(c => c.addEventListener("click", () => { if (blocked() || c.classList.contains("used")) return; sel = sel === +c.dataset.b ? null : +c.dataset.b; draw(); }));
+    $$(".gap", el).forEach(g => g.addEventListener("click", () => {
+      if (blocked()) return;
+      if (a.fill[g.dataset.g] != null) delete a.fill[g.dataset.g];
+      else if (sel != null) { a.fill[g.dataset.g] = sel; sel = null; }
+      a.checked = false; save(id, a); draw();
+    }));
+    $("#chk", el).addEventListener("click", () => {
+      if (blocked()) return;
+      let s = 0; answers.forEach((w, g) => { const v = a.fill[g]; if (v != null && answers[+v].toLowerCase() === w.toLowerCase()) s++; });
+      a.score = s; a.total = answers.length; a.checked = true; save(id, a, true); draw(true);
+      $("#sc", el).innerHTML = `<div class="score">${s} / ${answers.length} correct ${s === answers.length ? "🎉" : ""}</div>`;
+    });
+    draw(a.checked);
+    if (a.checked) $("#sc", el).innerHTML = `<div class="score">${a.score} / ${a.total} correct</div>`;
+  },
+  sequence(el, id, d) {
+    const ev = (d.events || []).map(String);
+    const a = ANS[id] || {};
+    if (!Array.isArray(a.order) || a.order.length !== ev.length) a.order = L.shuffled(ev.length, token + id);
+    let sel = null;
+    const reveal = !!REVEALED[id];
+    el.innerHTML = `<p class="lead">Put the events in order. Tap two cards to swap them, or use the arrows. Then press Check.</p><div id="sq"></div>
+      <div class="row"><button class="btn go" id="chk">✔ Check our order</button></div><div id="sc"></div>
+      ${reveal ? `<div class="card"><b>✔ Correct order</b><ol>${ev.map(e => `<li>${esc(e)}</li>`).join("")}</ol></div>` : ""}`;
+    const draw = mark => {
+      $("#sq", el).innerHTML = a.order.map((k, pos) => `<div class="seqcard ${sel === pos ? "sel" : ""} ${mark ? (k === pos ? "ok" : "no") : ""}" data-pos="${pos}"><span class="n">${pos + 1}</span>${esc(ev[k])}
+        <span class="mv"><button data-up="${pos}">▲</button><button data-dn="${pos}">▼</button></span></div>`).join("");
+    };
+    const swap = (x, y) => { if (y < 0 || y >= a.order.length) return; [a.order[x], a.order[y]] = [a.order[y], a.order[x]]; a.checked = false; save(id, a); };
+    $("#sq", el).addEventListener("click", e => {
+      if (blocked()) return;
+      const up = e.target.closest("[data-up]"), dn = e.target.closest("[data-dn]");
+      if (up) { swap(+up.dataset.up, +up.dataset.up - 1); sel = null; return draw(); }
+      if (dn) { swap(+dn.dataset.dn, +dn.dataset.dn + 1); sel = null; return draw(); }
+      const c = e.target.closest(".seqcard"); if (!c) return;
+      const pos = +c.dataset.pos; if (sel == null) sel = pos; else { swap(sel, pos); sel = null; } draw();
+    });
+    $("#chk", el).addEventListener("click", () => {
+      if (blocked()) return;
+      const s = a.order.filter((k, pos) => k === pos).length;
+      a.score = s; a.total = ev.length; a.checked = true; save(id, a, true); draw(true);
+      $("#sc", el).innerHTML = `<div class="score">${s} / ${ev.length} in the right place ${s === ev.length ? "🎉" : ""}</div>`;
+    });
+    draw(a.checked);
+    if (a.checked) $("#sc", el).innerHTML = `<div class="score">${a.score} / ${a.total} in the right place</div>`;
+  },
+  mcq(el, id, d) {
+    const all = d.questions || [];
+    const V = TV(id), full = REVEALED[id] && REVEALED[id].questions;
+    const upto = V && V.mcq != null ? Math.min(all.length - 1, +V.mcq) : all.length - 1;
+    const qs = all.slice(0, upto + 1);
+    const answerOf = i => full && full[i] ? +full[i].answer : (V && V.mcqAns && V.mcqAns[i] != null ? +V.mcqAns[i] : null);
+    const a = ANS[id] || { pick: {} }; a.pick = a.pick || {};
+    el.innerHTML = `<p class="lead">${V ? "Your teacher will show one question at a time." : "Choose one answer for each question."} Talk with your partner, then choose. You only get one go.</p>` + qs.map((q, i) => `
+      <div class="card q ${V && i === upto ? "nowq" : ""}" data-i="${i}"><div class="qq">${i + 1}. ${esc(q.question)}</div>
+        <div class="opts">${(q.options || []).map((o, k) => `<button class="opt" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${esc(o)}</button>`).join("")}</div>
+        <div class="mres"></div></div>`).join("") + `<div id="sc"></div>`;
+    const draw = () => {
+      let s = 0, known = 0;
+      $$(".q[data-i]", el).forEach(card => {
+        const i = +card.dataset.i, p = a.pick[i], right = answerOf(i);
+        if (right != null) { known++; if (p != null && +p === right) s++; }
+        $$(".opt", card).forEach(b => {
+          const k = +b.dataset.k;
+          b.classList.toggle("chosen", p != null && k === +p && right == null);
+          b.classList.toggle("right", right != null && k === right);
+          b.classList.toggle("wrong", right != null && p != null && k === +p && k !== right);
+          b.disabled = p != null;
+        });
+        card.querySelector(".mres").textContent = p != null && right == null ? "✔ Answer chosen — wait for your teacher to show the answer." : "";
+      });
+      $("#sc", el).innerHTML = known ? `<div class="score">${s} / ${known} correct so far</div>` : "";
+    };
+    $$(".opt", el).forEach(b => b.addEventListener("click", () => {
+      if (blocked()) return;
+      const i = +b.closest(".q").dataset.i; if (a.pick[i] != null) return;
+      a.pick[i] = +b.dataset.k; draw(); save(id, a, true);
+    }));
+    draw();
+    const nq = el.querySelector(".nowq"); if (nq && upto > 0) setTimeout(() => nq.scrollIntoView({ block: "center", behavior: "smooth" }), 60);
+  },
+  marking(el, id, d) {
+    const tasks = d.tasks || [];
+    const cols = ["#ef4444", "#3b82f6", "#16a34a", "#8b5cf6"];
+    const pal = { red:"#ef4444", blue:"#3b82f6", green:"#16a34a", orange:"#f97316", purple:"#8b5cf6", pink:"#ec4899", yellow:"#eab308" };
+    tasks.forEach((t, i) => { t._c = pal[String(t.colour || "").toLowerCase()] || cols[i % 4]; const s = (t.mark + " " + t.instruction).toLowerCase(); t._k = /circle/.test(s) ? "circle" : /underline/.test(s) ? "underline" : /box/.test(s) ? "box" : "highlight"; });
+    const a = ANS[id] || { marks: {} }; a.marks = a.marks || {};
+    let active = tasks.length ? 0 : -1;
+    const full = REVEALED[id];
+    el.innerHTML = `<p class="lead">Choose a task, then tap words in the text. Tap a word again to remove the mark.</p>
+      <div class="mkbar">${tasks.map((t, i) => `<button class="mk ${i === 0 ? "on" : ""}" data-i="${i}" style="--mc:${t._c}">${esc(t.instruction)}<small>${esc(t.prompt)}</small></button>`).join("")}</div>
+      <div class="card" id="mt"></div>
+      ${full ? `<div class="card"><b>✔ Examples to look for</b>${(full.tasks || []).map(t => `<div><b>${esc(t.instruction)}:</b> ${esc((t.examples || []).join(", "))}</div>`).join("")}</div>` : ""}`;
+    const W = L.words(T().paragraphs);
+    const style = k => { const ti = a.marks[k]; if (ti == null || !tasks[ti]) return ""; const t = tasks[ti], c = t._c;
+      return t._k === "circle" ? `outline:3px solid ${c};outline-offset:1px;border-radius:999px` : t._k === "underline" ? `text-decoration:underline 4px ${c};text-underline-offset:5px` : t._k === "box" ? `outline:3px solid ${c};border-radius:3px` : `background:${c}40`; };
+    const draw = () => {
+      let html = "", lastP = -1, n = 0;
+      W.forEach(w => { if (w.p !== lastP) { if (lastP >= 0) html += "</div></div>"; n++; html += `<div class="ptext"><span class="pn">${n}</span><div>`; lastP = w.p; } html += `<span class="w" data-k="${w.key}" style="${style(w.key)}">${esc(w.w)}</span> `; });
+      if (lastP >= 0) html += "</div></div>";
+      $("#mt", el).innerHTML = html;
+    };
+    draw();
+    $$(".mk", el).forEach(b => b.addEventListener("click", () => { active = +b.dataset.i; $$(".mk", el).forEach(x => x.classList.toggle("on", x === b)); }));
+    $("#mt", el).addEventListener("click", e => {
+      const w = e.target.closest(".w"); if (!w || active < 0 || blocked()) return;
+      const k = w.dataset.k; if (a.marks[k] === active) delete a.marks[k]; else a.marks[k] = active;
+      w.style.cssText = style(k); save(id, a);
+    });
+  },
+  edit(el, id) {
+    const a = ANS[id] || {};
+    const start = T().paragraphs.map(p => L.unpunctuate(L.plainText(p))).join("\n\n");
+    const full = !!REVEALED[id];
+    el.innerHTML = `<p class="lead">Add the capital letters and punctuation. Read it aloud together to help you.</p>
+      <textarea class="ans edit" spellcheck="false">${esc(a.text != null ? a.text : start)}</textarea>
+      ${full ? `<div class="card"><b>✔ The original</b>${T().paragraphs.map(p => `<p>${esc(L.plainText(p))}</p>`).join("")}</div>` : ""}`;
+    $("textarea", el).addEventListener("input", e => { a.text = e.target.value; save(id, a); });
+  }
+};
+/* ---------- save all my answers as a document / PDF ---------- */
+function saveMyWork() {
+  if (!PACK) return;
+  const done = ACTS.filter(a => ANS[a.id] && !["read", "cards", "title"].includes(a.kind)).length;
+  if (!done) { toast("Answer some questions first, then save your work."); return; }
+  const w = window.open("", "_blank");
+  if (!w) { toast("Your device blocked the new page — ask your teacher to allow pop-ups."); return; }
+  const objectives = (PACK.groups || []).map(g => (PACK.objectives || {})[g]).filter(Boolean);
+  const html = L.reportHTML({
+    pack: PACK, acts: ACTS, res: id => REVEALED[id] || PACK.resources[id] || {},
+    people: [{ name, A: ANS }], single: true, pupil: true, objectives,
+    title: `${PACK.text.title}${PACK.meta && PACK.meta.year ? " · " + PACK.meta.year : ""}`
+  });
+  w.location.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+}
+$("#myWorkBtn").addEventListener("click", saveMyWork);
+$("#endWork").addEventListener("click", saveMyWork);
+
+function sendLabel(a, k) {
+  const s = a.sent && a.sent[k];
+  if (!s) return "📤 Send to the board";
+  return (s.text === ((a.a || {})[k] || "") && s.pick === ((a.pick || {})[k] || null)) ? "✅ On the board" : "📤 Send again";
+}
+function blocked() { if (ST.frozen || ST.listen || ST.ended) { toast("Screens are frozen"); return true; } return false; }
+
+/* glossary popups */
+document.addEventListener("click", e => {
+  const g = e.target.closest(".gw");
+  $$(".pop").forEach(p => p.remove());
+  if (!g || !g.dataset.g) return;
+  const d = (T().glossary || []).find(x => x.word.toLowerCase() === g.dataset.g); if (!d) return;
+  const r = g.getBoundingClientRect(), pop = document.createElement("div");
+  pop.className = "pop"; pop.innerHTML = `<b>${esc(d.word)}</b>${esc(d.definition)}`; document.body.appendChild(pop);
+  pop.style.left = Math.min(innerWidth - pop.offsetWidth - 10, Math.max(10, r.left)) + "px";
+  pop.style.top = (r.bottom + 8 + pop.offsetHeight > innerHeight ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + "px";
+});
+
+/* text size + dyslexia-friendly */
+const setFs = v => { fs = Math.max(.8, Math.min(1.8, v)); document.documentElement.style.setProperty("--fs", fs); };
+$("#fsUp").addEventListener("click", () => setFs(fs + .1));
+$("#fsDown").addEventListener("click", () => setFs(fs - .1));
+$("#dysBtn").addEventListener("click", () => { dys = !dys; document.body.classList.toggle("dys", dys); $("#dysBtn").classList.toggle("on", dys); });
+
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
+})();
+</script>
+</body>
+</html>
