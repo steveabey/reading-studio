@@ -74,6 +74,36 @@ interrogation resources makes it leave more implied.
 | Multiple Choice Questions | Ten questions, self-marking when pupils are on devices. |
 | Which Summary is Best? | Three summaries — one good, two flawed in different ways — for pupils to judge and justify. |
 
+### Scanning a book page
+
+Teachers don't have to generate the text. **Scan a book page** on the home
+screen takes photographs or scans of pages from a book, reads the text off
+them, and then everything else works exactly as normal — all 29 resources, the
+slideshow and the worksheets.
+
+Add up to eight pages (on a tablet or phone the button opens the camera),
+reorder or turn them, then pick how the text is read:
+
+| | What it does | When it works |
+|---|---|---|
+| **✨ Read it here** | Claude reads the pages in one click. The most accurate. | Hosted version with `ANTHROPIC_API_KEY` set |
+| **💻 Read it on this computer** | Built-in reader. Nothing leaves the computer, no internet needed. | Whenever the app is at a web address — see the note below |
+| **🤖 Use your own AI** | Gives you a transcription instruction to paste into ChatGPT, Copilot, Claude or Gemini along with your photos. Paste the text back. | Always |
+
+The text then appears in a **Check the text** box before it goes any further.
+Reading from a photo is never perfect, so this step matters — names, numbers
+and punctuation are where mistakes show up.
+
+**The on-device reader and `file://`.** It runs in a browser worker, and
+browsers will not start one for a page opened straight off disk by
+double-clicking. So in the offline edition it works when the folder is at a web
+address (GitHub Pages, school web space, any local server) and is switched off,
+with a reason shown, when the file is double-clicked. The other two ways work
+either way.
+
+A flat scan reads very accurately. A phone photo of a curved page under a lamp
+reads well but will need a few corrections.
+
 ### Ready-made sets
 If a blank list of 29 is daunting, one click fills in a sensible selection:
 **Fluency session · Comprehension lesson · Close reading · Vocabulary focus · Quick check · Everything.**
@@ -142,12 +172,62 @@ pasting. Long replies sent in two parts work too.
 
 ---
 
-## Installing it
+## Two builds, one codebase
+
+Reading Studio ships in two forms, both generated from the same `src/` folder.
+Adapt `src/` once and rebuild both.
+
+| | **Hosted** (Cloudflare) | **Offline** (zero backend) |
+|---|---|---|
+| Text generation | Built-in AI, or bring your own | Bring your own (prompt → paste reply) |
+| All 29 resources | Yes | Yes |
+| Whiteboard slideshow | Yes | Yes |
+| Printable worksheets | Yes | Yes |
+| Teaching ideas page | Yes | Yes |
+| Scan a book page | Yes | Yes |
+| &nbsp;&nbsp;· read by Claude | With an API key | No |
+| &nbsp;&nbsp;· read on the computer | Yes | Only when the folder is at a web address |
+| &nbsp;&nbsp;· read by your own AI | Yes | Yes |
+| Pupils on devices (live) | Yes | No — needs a server |
+| Shared staff library | Yes | This browser only |
+| To set up | A GitHub repo, a Cloudflare Worker, a staff code | Nothing. Open `index.html` |
+| Cost | Free tier | Free, always |
+
+### Rebuilding the offline version
+
+```
+node build-static.mjs
+```
+
+It writes `dist-static/` containing `index.html`, `ideas.html`, `fonts.css` and a
+README. Those four files are the whole app: put them on a USB stick, a shared
+drive, GitHub Pages or any web space, and open `index.html`.
+
+The offline build works by inlining the lesson template, the fonts and the
+resource catalogue into the page, then intercepting the four requests the app
+would otherwise make to a server. The prompt for another AI is built in the
+browser. Nothing else in `src/` is duplicated, so there is no second copy of the
+app to keep in step.
+
+If a browser gives a page opened straight off disk nowhere to store data, the
+"Saved on this computer" library switches itself off and **Download lesson file**
+is offered instead. A downloaded lesson file is self-contained — slides, every
+worksheet and the fonts — and works offline anywhere.
+
+---
+
+## Installing the hosted version
 
 ### 1. Create the Worker
 1. Put the contents of `DRAG-EVERYTHING-IN-HERE-TO-GITHUB` into a GitHub repository.
 2. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**.
 3. Point it at your repository. `wrangler.toml` sets everything else up.
+
+The repository also contains **`public/ocr/`** (about 9 MB): the on-device page
+reader. `wrangler.toml` publishes it as static assets, which are served from
+Cloudflare's edge and do **not** count towards the Worker's size limit. Delete
+the folder if you don't want on-device reading — the app checks for it and
+falls back gracefully.
 
 ### 2. Set the staff code
 **Settings → Variables and Secrets** on your Worker:
@@ -155,7 +235,7 @@ pasting. Long replies sent in two parts work too.
 | Name | Required | What it does |
 |---|---|---|
 | `STAFF_CODE` | Yes | The code staff type once to use the app. |
-| `ANTHROPIC_API_KEY` | No | Adds Claude as a second AI option. |
+| `ANTHROPIC_API_KEY` | No | Adds Claude as a second AI option, and lets Claude read scanned book pages in one click. |
 | `ANTHROPIC_MODEL` | No | Overrides the Claude model. |
 | `WORKERS_AI_MODEL` | No | Overrides the Cloudflare model. |
 

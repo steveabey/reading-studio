@@ -17,6 +17,14 @@ class_name = "LiveRoom"
 tag = "v1"
 new_sqlite_classes = ["LiveRoom"]
 
+# The on-device page reader (OCR). These are plain files served from
+# Cloudflare's edge, not part of the Worker script, so they don't count
+# towards its size limit. Delete the public/ folder if you don't want
+# on-device reading — the app checks for it and hides the option.
+[assets]
+directory = "public"
+binding = "ASSETS"
+
 # Let the code import the HTML pages and the QR library as text
 [[rules]]
 type = "Text"

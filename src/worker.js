@@ -69,6 +69,8 @@ export default {
           },
           live: !!env.ROOMS,
           library: !!env.ROOMS,
+          /* reading a photographed page: Claude can do it here in one click */
+          vision: !!env.ANTHROPIC_API_KEY,
           staffCodeRequired: !!env.STAFF_CODE,
           user: request.headers.get("Cf-Access-Authenticated-User-Email") || null
         });
@@ -92,6 +94,7 @@ export default {
         let b; try { b = await request.json(); } catch { return json({ error: "Bad request." }, 400); }
         return json({ prompt: buildFullPrompt(b.settings || {}, b.tasks || [], { text: b.text, lesson: b.lesson }) });
       }
+      if (request.method === "POST" && path === "/api/vision") return await handleVision(request, env);
       if (request.method === "POST" && path === "/api/live/create") return await createRoom(request, env);
       if (path.startsWith("/api/library")) return await library(request, env, path);
       return new Response("Not found", { status: 404 });
@@ -483,6 +486,69 @@ async function callClaude(env, messages, maxTokens) {
     throw e;
   }
   return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
+}
+
+/* ==================================================================
+   READING A PHOTOGRAPHED PAGE
+   The teacher scans or photographs pages from a book; Claude reads them
+   back as plain text. Only the text comes back — no commentary — so it
+   can drop straight into the normal pipeline for checking.
+   ================================================================== */
+const VISION_PROMPT = [
+  "These images are consecutive pages of a text a primary school teacher wants to use in a reading lesson.",
+  "Transcribe the body text exactly as it is printed, in reading order, across all the pages given.",
+  "Rules:",
+  "- Reproduce the wording, spelling and punctuation exactly as printed. Do not correct, modernise, summarise, shorten or rewrite anything.",
+  "- Keep paragraph breaks. Separate paragraphs with a blank line.",
+  "- Put a chapter title or subheading on its own line, starting with \"## \".",
+  "- Join a word split by a hyphen across a line break back into one word, and do not keep the line breaks inside a paragraph.",
+  "- If the text is verse (a poem, a song or a playscript), keep every line exactly as printed, each on its own line, and leave a blank line between stanzas.",
+  "- Leave out page numbers, running heads, footnotes and image captions.",
+  "- For a word you genuinely cannot read, write [?].",
+  "- If the pages continue from one to the next mid-sentence, join them up.",
+  "Reply with the transcribed text and nothing else: no introduction, no notes, no code fences."
+].join("\n");
+
+async function handleVision(request, env) {
+  if (!env.ANTHROPIC_API_KEY) {
+    return json({ error: "Reading a photo here needs Claude. Add the ANTHROPIC_API_KEY secret, or use the on-device reader, or your own AI." }, 501);
+  }
+  let b; try { b = await request.json(); } catch { return json({ error: "Bad request." }, 400); }
+  const imgs = Array.isArray(b.images) ? b.images.slice(0, 8) : [];
+  if (!imgs.length) return json({ error: "No pages were sent." }, 400);
+
+  const content = [];
+  for (const raw of imgs) {
+    const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(raw || ""));
+    if (!m) return json({ error: "One of the pages wasn't a readable image." }, 400);
+    if (m[2].length > 7_000_000) return json({ error: "One of the pages is too big. Try photographing it again, a little further away." }, 413);
+    content.push({ type: "image", source: { type: "base64", media_type: m[1], data: m[2] } });
+  }
+  content.push({ type: "text", text: VISION_PROMPT });
+
+  try {
+    const payload = {
+      model: env.ANTHROPIC_MODEL || DEFAULT_CLAUDE_MODEL,
+      max_tokens: 8000,
+      system: "You transcribe printed pages accurately and completely. You never summarise, correct or rewrite what is printed.",
+      messages: [{ role: "user", content }]
+    };
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = (data && data.error && data.error.message) || res.statusText;
+      return json({ error: `Claude couldn't read the pages (${res.status}): ${msg}` }, 502);
+    }
+    const text = (data.content || []).filter(x => x.type === "text").map(x => x.text).join("").trim();
+    if (!text) return json({ error: "Nothing came back. Try a clearer photo." }, 502);
+    return json({ text });
+  } catch (e) {
+    return json({ error: "Couldn't reach Claude: " + (e.message || e) }, 502);
+  }
 }
 
 async function callWorkersAI(env, messages, maxTokens) {

@@ -123,6 +123,39 @@ details.ph .chips{margin:10px 0 0}
 .tile.on{color:#fff;box-shadow:none}
 .tile.on span{color:rgba(255,255,255,.9)}
 .tile.on .tick{background:rgba(255,255,255,.3);box-shadow:none}
+/* ---- pasted text: how it will break into paragraphs ---- */
+.keeplines{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.92rem;margin:9px 0 2px;cursor:pointer}
+.keeplines input{width:19px;height:19px;accent-color:var(--blue);cursor:pointer}
+.ppreview{margin:8px 0 2px;max-height:190px;overflow:auto}
+.ppreview>b{display:block;font-size:.9rem;color:var(--blue-d);margin-bottom:5px}
+.ppreview .pp{display:flex;gap:9px;align-items:flex-start;font-size:.86rem;font-weight:600;color:var(--muted);padding:3px 0;border-bottom:1px dashed var(--line)}
+.ppreview .pp:last-child{border:0}
+.ppreview .pp span{flex:0 0 auto;min-width:1.55em;height:1.55em;padding:0 .3em;border-radius:7px;background:#ECF5FC;color:var(--blue-d);font-weight:900;font-size:.76rem;display:grid;place-items:center}
+.ppreview .pp i{color:var(--blue);font-style:normal}
+
+/* ---- scanning a book page ---- */
+.scanbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pagegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:10px 0}
+.pagecard{border:2.5px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.pagecard img{display:block;width:100%;height:150px;object-fit:cover;background:#EDF1F7}
+.pagecard .pn{position:absolute;top:6px;left:6px;background:var(--ink);color:#fff;border-radius:999px;width:1.7em;height:1.7em;display:grid;place-items:center;font-weight:900;font-size:.82rem}
+.pagecard .pbar{display:flex;gap:2px;padding:5px;background:#F4F7FB;justify-content:center}
+.pagecard .pbar button{border:0;background:#fff;border-radius:8px;width:28px;height:26px;cursor:pointer;font-size:.8rem;color:var(--ink)}
+.pagecard .pbar button:hover{background:var(--line)}
+.pagecard .pbar button:disabled{opacity:.3;cursor:default}
+.pagedrop{border:3px dashed var(--line);border-radius:var(--r);padding:26px 18px;text-align:center;color:var(--muted);font-weight:700}
+.pagedrop.over{border-color:var(--blue);background:#ECF5FC;color:var(--blue-d)}
+.ocrway{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));margin:10px 0}
+.ocrway button{border:2.5px solid var(--line);background:#fff;border-radius:var(--r-sm);padding:13px 15px;text-align:left;cursor:pointer;font:inherit}
+.ocrway button:hover:not(:disabled){border-color:var(--blue);transform:translateY(-2px)}
+.ocrway button:disabled{opacity:.5;cursor:default}
+.ocrway b{display:block;font-weight:900}
+.ocrway small{color:var(--muted);font-weight:700;display:block;margin-top:2px}
+.ocrprog{background:#ECF5FC;border-radius:var(--r-sm);padding:11px 14px;font-weight:800;color:var(--blue-d);margin:10px 0}
+.ocrprog .bar{height:8px;border-radius:99px;background:#CFE3F4;margin-top:7px;overflow:hidden}
+.ocrprog .bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .25s}
+.cla{font-size:.84rem;color:var(--muted);font-weight:700;background:#F4F7FB;border-radius:10px;padding:8px 12px;margin:8px 0 0}
+
 /* ready-made sets */
 .bundles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 6px}
 @media(max-width:860px){.bundles{grid-template-columns:repeat(2,1fr)}}
@@ -359,7 +392,7 @@ body.homeview main{max-width:none;padding:0}
 @keyframes wobble{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-12deg)}94%{transform:rotate(9deg)}97%{transform:rotate(-3deg)}}
 .word{font-family:var(--g-display);font-size:1.75rem;line-height:1;white-space:nowrap}
 .word span:nth-child(6n+1){color:var(--tomato)}.word span:nth-child(6n+2){color:var(--orangeb)}.word span:nth-child(6n+3){color:var(--sun2)}.word span:nth-child(6n+4){color:var(--lime)}.word span:nth-child(6n+5){color:var(--sky2)}.word span:nth-child(6n){color:var(--grape2)}
-.hpills{display:flex;gap:8px;flex-wrap:wrap}
+.hpills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .pill{display:inline-flex;align-items:center;gap:7px;background:var(--g-panel);color:var(--g-ink);border-radius:999px;padding:10px 16px;font-weight:800;font-size:.92rem;box-shadow:0 3px 0 rgba(0,0,0,.3);border:0;cursor:pointer}
 .pill:hover{background:var(--g-panel2)}
 .pill:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
@@ -382,14 +415,17 @@ body.homeview main{max-width:none;padding:0}
 .gbtn.big{padding:14px 26px;font-size:1.08rem;border-radius:16px}
 .favh{font-family:var(--g-display);font-weight:400;font-size:1.6rem;margin:30px 0 6px;display:flex;align-items:center;gap:12px;color:var(--g-ink)}
 .favh small{font-family:var(--body);font-size:.9rem;color:var(--g-muted);font-weight:700}
-.ltiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
-.ltile{display:flex;flex-direction:column;text-align:left;background:var(--c);color:var(--g-dark);border-radius:20px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s;min-width:0;border:0;cursor:pointer;font-family:var(--body)}
+/* Flex rather than grid: a part-filled last row centres, instead of leaving
+   the odd tile stranded on the left. Builds that hide a tile (no live lesson,
+   no library) then still look deliberate. */
+.ltiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;justify-content:center}
+.ltile{display:flex;flex:1 1 155px;max-width:250px;flex-direction:column;text-align:left;background:var(--c);color:var(--g-dark);border-radius:20px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s;min-width:0;border:0;cursor:pointer;font-family:var(--body)}
 .ltile:hover,.ltile:focus-visible{transform:translateY(-4px) rotate(-.8deg);box-shadow:0 10px 0 rgba(0,0,0,.3);outline:none}
 .ltile:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.3)}
 .ltile .thumb{position:relative;display:grid;place-items:center;border-radius:13px;aspect-ratio:16/9;border:2.5px solid var(--g-dark);background:#2A394C;overflow:hidden}
 .ltile .thumb .big{font-family:var(--g-display);color:var(--c);font-size:1.9rem;line-height:1.04;text-align:center;padding:0 8px}
 .ltile .thumb .sub{position:absolute;bottom:5px;font-size:.6rem;font-weight:900;letter-spacing:.1em;color:var(--g-muted);text-transform:uppercase}
-.ltile .tb{display:flex;flex-direction:column;gap:2px;padding:9px 7px 5px;flex:1}
+.ltile .tb{display:flex;flex-direction:column;gap:2px;padding:9px 9px 6px;flex:1;text-align:center;align-items:center}
 .ltile .name{font-family:var(--g-display);font-size:1.18rem;line-height:1.1}
 .ltile .blurb{font-size:.8rem;font-weight:700;opacity:.82}
 .carry{display:flex;align-items:center;gap:14px;background:var(--g-panel);color:var(--g-ink);border-radius:22px;padding:15px 20px;box-shadow:0 5px 0 rgba(0,0,0,.28);margin-top:26px;flex-wrap:wrap}
@@ -484,6 +520,7 @@ body.homeview main{max-width:none;padding:0}
       <button class="ltile" data-h="new" style="--c:var(--sun2)"><span class="thumb"><span class="big">New</span><span class="sub">step by step</span></span><span class="tb"><span class="name">Make something new</span><span class="blurb">Choose the year group, the type of writing and what you want to make. Then use the app's own AI, or any other AI you like.</span></span></button>
       <button class="ltile" data-h="reply" style="--c:var(--lime)"><span class="thumb"><span class="big">Paste</span><span class="sub">AI reply</span></span><span class="tb"><span class="name">Paste an AI reply</span><span class="blurb">Turn the AI's answer into a lesson for the board and for pupils.</span></span></button>
       <button class="ltile" data-h="import" style="--c:var(--pinkb)"><span class="thumb"><span class="big">File</span><span class="sub">lesson or text</span></span><span class="tb"><span class="name">Import a file</span><span class="blurb">A lesson or text file you've downloaded or been sent.</span></span></button>
+      <button class="ltile" data-h="scan" style="--c:var(--orangeb)"><span class="thumb"><span class="big">Scan</span><span class="sub">book page</span></span><span class="tb"><span class="name">Scan a book page</span><span class="blurb">Photograph or scan pages from a book and turn them into a text, then make all the same resources from it.</span></span></button>
       <button class="ltile" data-h="paste" style="--c:var(--mint)"><span class="thumb"><span class="big">My text</span><span class="sub">your own</span></span><span class="tb"><span class="name">Use your own text</span><span class="blurb">Paste a text you have and make the resources from it.</span></span></button>
       <button class="ltile" data-h="library" style="--c:var(--grape2)"><span class="thumb"><span class="big">Library</span><span class="sub">shared by staff</span></span><span class="tb"><span class="name">School library</span><span class="blurb">Open a lesson or text saved by any teacher.</span></span></button>
       <button class="ltile" data-h="live" style="--c:var(--tomato)"><span class="thumb"><span class="big">Live</span><span class="sub">pupils on devices</span></span><span class="tb"><span class="name">Run a live lesson</span><span class="blurb">Pairs join on laptops or iPads with a code.</span></span></button>
@@ -510,7 +547,7 @@ body.homeview main{max-width:none;padding:0}
                 <option>Year 4</option><option>Year 5</option><option>Year 6</option>
               </select></div>
             <div><label class="f" for="type">Type of writing</label><select id="type"></select></div>
-            <div><label class="f" for="length">Approximate length</label>
+            <div class="genonly"><label class="f" for="length">Approximate length</label>
               <select id="length">
                 <option value="">Suggest for the year group</option>
                 <option>about 100 words</option><option>about 150 words</option><option>about 200 words</option>
@@ -518,7 +555,7 @@ body.homeview main{max-width:none;padding:0}
                 <option>about 700 words</option><option>about 900 words</option><option>about 1200 words</option><option>about 1500 words</option>
                 <option value="custom">Another length…</option>
               </select></div>
-            <div><label class="f" for="level">Reading level</label>
+            <div class="genonly"><label class="f" for="level">Reading level</label>
               <select id="level">
                 <option value="">Same as year group</option>
                 <option value="below year group level (suitable for lower ability or SEN readers)">Below year group level</option>
@@ -526,13 +563,13 @@ body.homeview main{max-width:none;padding:0}
                 <option value="above year group level (suitable for higher ability readers)">Above year group level</option>
               </select></div>
             <div class="full"><label class="f" for="curriculum">Curriculum link <em>(optional)</em></label><select id="curriculum"></select></div>
-            <div class="full"><label class="f" for="context">Context / topic</label>
+            <div class="full genonly"><label class="f" for="context">Context / topic</label>
               <textarea id="context" placeholder="e.g. A girl who discovers a hidden door in her school library… Instructions on how to build a bird feeder… A newspaper report about a volcanic eruption…"></textarea></div>
             <div class="full"><label class="f" for="differentiation">Differentiation / SEN <em>(optional — describe needs, please don't use pupils' names)</em></label>
               <textarea id="differentiation" style="min-height:52px" placeholder="e.g. dyslexia-friendly, EAL learners, shorter sentences, higher ability extension…"></textarea></div>
           </div>
         </div>
-        <div class="navrow"><span></span><button class="btn primary big" data-go="2">Next: Language →</button></div>
+        <div class="navrow"><span></span><button class="btn primary big" id="s1Next" data-go="2">Next: Language →</button></div>
       </div>
       <aside><div class="card" id="summary1"></div></aside>
     </div>
@@ -595,7 +632,7 @@ body.homeview main{max-width:none;padding:0}
           <p class="sub">You ticked the comprehension question sheet, so choose the mix. A mark scheme is always included.</p>
           <div class="counts" id="counts"></div>
         </div>
-        <div class="navrow"><button class="btn" data-go="2">← Back</button><button class="btn coral big" data-go="4">Next: Write the text →</button></div>
+        <div class="navrow"><button class="btn" id="s3Back" data-go="2">← Back</button><button class="btn coral big" id="s3Next" data-go="4">Next: Write the text →</button></div>
       </div>
       <aside><div class="card" id="summary3"></div></aside>
     </div>
@@ -605,7 +642,7 @@ body.homeview main{max-width:none;padding:0}
   <section data-step="4" class="hidden">
     <div class="card accent" style="--accent:var(--coral)" id="textCard">
       <h2><span class="ico" style="--soft:#FFF2EA">📝</span>The text</h2>
-      <p class="sub">Generate the text, then read it, edit anything you like and approve it. All resources are built from the approved version.</p>
+      <p class="sub" id="textCardSub">Generate the text, then read it, edit anything you like and approve it. All resources are built from the approved version.</p>
       <div id="textEmpty" class="big-gen">
         <div style="font-weight:800;font-size:1.1rem" id="textEmptyMsg">Which AI would you like to use?</div>
         <div class="ways">
@@ -654,8 +691,8 @@ body.homeview main{max-width:none;padding:0}
         <div class="checks" id="stats"></div>
         <div id="checkDetail"></div>
 
-        <h3>Not quite right?</h3>
-        <div class="note-row"><input type="text" id="reviseNote" placeholder="e.g. make it more exciting, shorter sentences, add more dialogue, change the ending…">
+        <h3 id="reviseH">Not quite right?</h3>
+        <div class="note-row" id="reviseRow"><input type="text" id="reviseNote" placeholder="e.g. make it more exciting, shorter sentences, add more dialogue, change the ending…">
           <button class="btn" id="reviseBtn">🔄 Rewrite with changes</button>
           <button class="btn ghost" id="newTextBtn" title="Start again with a completely new text">🎲 Brand new text</button></div>
       </div>
@@ -827,6 +864,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (cfg.user) $("#userEmail").textContent = cfg.user;
     if (cfg.staffCodeRequired) await askStaffCode();
     if (!cfg.live) { $("#liveBtn").classList.add("hidden"); }
+    applyFlags(cfg);
     setupEngine();
     buildResourcePicker();
     refreshObjectives();
@@ -912,6 +950,40 @@ function bindBasics() {
 /* ================================================================
    ENGINE SWITCH
    ================================================================ */
+/* Feature flags from the server.
+   byoAI = this build has no AI of its own, so the teacher brings their own
+   (make a prompt → paste the reply back). Everything AI-driven is hidden. */
+function applyFlags(cfg) {
+  if (!cfg.live) {
+    const t = $('.ltile[data-h="live"]'); if (t) t.remove();
+  }
+  if (!cfg.library) {
+    $$('[data-h="library"]').forEach(e => e.remove());
+  } else if (cfg.libraryLocal) {
+    // the library lives in this browser, not on a shared server
+    $$('[data-h="library"]').forEach(e => {
+      const nm = e.querySelector(".name"), bl = e.querySelector(".blurb"), sub = e.querySelector(".sub");
+      if (nm) nm.textContent = "Saved on this computer";
+      if (bl) bl.textContent = "Lessons and texts you have saved in this browser. Download a file to share one with someone else.";
+      if (sub) sub.textContent = "in this browser";
+      if (!nm && !bl) e.textContent = "💾 Saved on this computer";
+    });
+  }
+  if (!cfg.byoAI) return;
+  state.provider = "otherai";
+  ["#engine", "#wayHere", "#genAllBtn", "#reviseH", "#reviseRow"].forEach(sel => { const e = $(sel); if (e) e.classList.add("hidden"); });
+  const msg = $("#textEmptyMsg");
+  if (msg) msg.textContent = "Make the prompt, then paste the reply back";
+  const wo = $("#wayOther");
+  if (wo) {
+    wo.style.maxWidth = "640px";
+    const h = wo.querySelector("h3"); if (h) h.textContent = "📋 Use your AI";
+    const pp = wo.querySelector("p");
+    if (pp) pp.textContent = "This builds one prompt from everything you chose. Paste it into ChatGPT, Copilot, Claude, Gemini or Copilot in Microsoft 365, then paste the reply back here and the app builds the whole lesson — text, resources, slides and worksheets.";
+  }
+  const rs = $("#resSub");
+  if (rs) rs.textContent = "Press 📋 Use another AI for a prompt covering everything still to make, then 📥 Paste a reply.";
+}
 function setupEngine() {
   const p = state.config.providers;
   $$("#engine button").forEach(b => {
@@ -923,20 +995,58 @@ function setupEngine() {
   if (!p.cloudflare.available && p.claude.available) state.provider = "claude";
   paintEngine();
   $("#engine").classList.toggle("hidden", [p.cloudflare, p.claude].filter(x => x && x.available).length < 2);
-  if (!p.cloudflare.available && !p.claude.available) toast("No AI is connected yet — see the setup guide.", true);
+  /* In a bring-your-own-AI build there is deliberately no AI here, so this
+     would be a warning about something that is working as intended. */
+  if (!state.config.byoAI && !p.cloudflare.available && !p.claude.available) toast("No AI is connected yet — see the setup guide.", true);
 }
 function paintEngine() { $$("#engine button").forEach(b => b.classList.toggle("on", b.dataset.p === state.provider)); }
-function engineName(p) { return p === "claude" ? "Claude" : p === "cloudflare" ? "Cloudflare AI" : p === "local" ? "Built in" : p === "file" ? "From file" : p === "pasted" ? "Your own text" : p === "otherai" ? "Your AI" : p || ""; }
+function engineName(p) { return p === "claude" ? "Claude" : p === "cloudflare" ? "Cloudflare AI" : p === "local" ? "Built in" : p === "file" ? "From file" : p === "pasted" ? "Your own text" : p === "scanned" ? "Scanned" : p === "otherai" ? "Your AI" : p || ""; }
 
 /* ================================================================
    STEPPER
    ================================================================ */
 const STEPS = ["Text settings","Language","What to make","Write the text","Make it"];
+
+/* The teacher brought the text themselves — pasted, scanned, or opened from a
+   saved file. Everything about WRITING a text is then beside the point: the
+   length, the reading level, the brief, and the whole language step. What
+   still matters is the year group and type, because the resources are pitched
+   from them. */
+function ownText() {
+  const p = state.textMeta && state.textMeta.provider;
+  return p === "pasted" || p === "scanned" || p === "file";
+}
+function applyOwnText() {
+  const own = ownText();
+  $$(".genonly").forEach(e => e.classList.toggle("hidden", own));
+  const sub = $("#settingsSub");
+  if (sub) sub.textContent = own
+    ? "Your text is ready. These two just pitch the resources made from it."
+    : "What kind of text should the AI write?";
+  const n1 = $("#s1Next");
+  if (n1) { n1.dataset.go = own ? "3" : "2"; n1.textContent = own ? "Next: What to make →" : "Next: Language →"; }
+  const b3 = $("#s3Back");
+  if (b3) b3.dataset.go = own ? "1" : "2";
+  const n3 = $("#s3Next");
+  if (n3) n3.textContent = own ? "Next: check the text →" : "Next: Write the text →";
+  const t4 = $("#textCardSub");
+  if (t4) t4.textContent = own
+    ? "Read it through, fix anything you need to, add a glossary, then approve it. All resources are built from the approved version."
+    : "Generate the text, then read it, edit anything you like and approve it. All resources are built from the approved version.";
+  if (state.step) renderStepper();   // the Language step appears or disappears with it
+}
 function renderStepper() {
-  $("#stepper").innerHTML = STEPS.map((s, i) => {
+  const own = ownText();
+  const names = own ? ["Text settings", null, "What to make", "Check the text", "Make it"] : STEPS;
+  /* A hidden step would leave a gap in the numbering, so the pills are
+     numbered by what the teacher can actually see. data-n stays the real one. */
+  let shown = 0;
+  $("#stepper").innerHTML = names.map((s, i) => {
     const n = i + 1;
+    if (!s) return "";
+    shown++;
     const cls = n === state.step ? "active" : (n < state.step || n <= state.maxStep) && n !== state.step ? "done" : "";
-    return `<button class="step-pill ${cls}" data-n="${n}" ${n > state.maxStep ? "disabled" : ""}><span class="n">${n < state.step ? "✓" : n}</span>${s}</button>`;
+    return `<button class="step-pill ${cls}" data-n="${n}" ${n > state.maxStep ? "disabled" : ""}><span class="n">${n < state.step ? "✓" : shown}</span>${s}</button>`;
   }).join("");
   $$("#stepper .step-pill").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.n)));
 }
@@ -951,6 +1061,8 @@ function goStep(n) {
     return;
   }
   $("#stepper").classList.remove("hidden");
+  applyOwnText();
+  if (n === 2 && ownText()) { goStep(state.step > 2 ? 1 : 3); return; }
   if (n >= 2 && !$("#year").value) { toast("Please choose a year group first."); goStep(1); $("#year").focus(); return; }
   if (n >= 2 && !$("#type").value) { toast("Please choose a type of writing first."); if (state.step !== 1) goStep(1); $("#type").focus(); return; }
   if (n === 5 && !state.textApproved) { toast("Approve the text first."); return; }
@@ -1118,14 +1230,19 @@ function collectSettings() {
   let grammar = bullets(state.chips.grammar);
   const extra = $("#langExtra").value.trim();
   if (extra) grammar = (grammar ? grammar + "\n" : "") + "• " + extra;
-  return {
-    year: y, type: $("#type").value, length: $("#length").value || suggestLength(y), level: $("#level").value,
-    curriculum: $("#curriculum").value, context: $("#context").value.trim(), differentiation: $("#differentiation").value.trim(),
-    grammar, punctuation: bullets(state.chips.punct), affixes: bullets(state.chips.affix),
-    spellings: $("#spellings").value.trim(),
-    phonics: (y === "EYFS" || y === "Year 1") ? phonicsSummary() : "",
+  const base = {
+    year: y, type: $("#type").value,
+    curriculum: $("#curriculum").value, differentiation: $("#differentiation").value.trim(),
     counts: { ...state.counts },
     groups: activeGroups()
+  };
+  if (ownText()) return { ...base, length: "", level: "", context: "", grammar: "", punctuation: "", affixes: "", spellings: "", phonics: "" };
+  return {
+    ...base,
+    length: $("#length").value || suggestLength(y), level: $("#level").value, context: $("#context").value.trim(),
+    grammar, punctuation: bullets(state.chips.punct), affixes: bullets(state.chips.affix),
+    spellings: $("#spellings").value.trim(),
+    phonics: (y === "EYFS" || y === "Year 1") ? phonicsSummary() : ""
   };
 }
 function suggestLength(y) {
@@ -1138,13 +1255,15 @@ function renderSummaries() {
   const aiCalls = ids.filter(id => { const t = state.config && state.config.tasks.find(x => x.id === id); return t && !t.local; }).length + 1;
   const lt = activeGroups().map(g => `<span class="pilltag" style="background:${GROUP_META[g] ? GROUP_META[g].color : "var(--muted)"}">${esc((state.config.groups[g] || {}).label || g)}</span>`).join("");
   const objCount = state.chips.grammar.size + state.chips.punct.size + state.chips.affix.size;
+  const own = ownText();
   const html = `
     <h2 style="font-size:1.1rem"><span class="ico" style="width:34px;height:34px">📋</span>What you're making</h2>
     <div class="sum-row"><span>Year group</span><span>${esc(s.year) || "—"}</span></div>
     <div class="sum-row"><span>Text type</span><span>${esc(s.type) || "—"}</span></div>
+    ${own ? `<div class="sum-row"><span>Text</span><span>${esc(state.text ? state.text.title : "your own")}</span></div>` : `
     <div class="sum-row"><span>Length</span><span>${esc(s.length)}</span></div>
     <div class="sum-row"><span>Objectives</span><span>${objCount || "—"}</span></div>
-    <div class="sum-row"><span>Spellings</span><span>${state.chips.spellYears.size ? [...state.chips.spellYears].join(", ") : "—"}</span></div>
+    <div class="sum-row"><span>Spellings</span><span>${state.chips.spellYears.size ? [...state.chips.spellYears].join(", ") : "—"}</span></div>`}
     <div class="sum-row" style="align-items:flex-start"><span>Making</span><span style="text-align:right">${lt || "—"}</span></div>
     <div class="sum-row"><span>Resources</span><span>${ids.length}</span></div>
     <div class="sum-row"><span>Questions</span><span>${state.selected.has("comprehension") ? compTotal() : "—"}</span></div>
@@ -1213,7 +1332,7 @@ function renderEditor() {
   $("#tTitle").value = t.title;
   $("#tSummary").textContent = t.teacherSummary || "";
   $("#tSummary").classList.toggle("hidden", !t.teacherSummary);
-  $("#textEngine").textContent = !state.textMeta ? "" : state.textMeta.provider === "pasted" ? "Your own text" : state.textMeta.provider === "file" ? "Saved text" : `Written by ${engineName(state.textMeta.provider)}`;
+  $("#textEngine").textContent = !state.textMeta ? "" : state.textMeta.provider === "pasted" ? "Your own text" : state.textMeta.provider === "scanned" ? "Scanned from a book" : state.textMeta.provider === "file" ? "Saved text" : `Written by ${engineName(state.textMeta.provider)}`;
   $("#textEngine").classList.toggle("hidden", !state.textMeta);
   let pn = 0;
   $("#paras").innerHTML = t.paragraphs.map((p, i) => `
@@ -1375,7 +1494,7 @@ function renderResStatus() {
         else st = `<span class="status st-wait">Waiting</span>`;
         return `<div class="ritem"><div class="nm">${esc(t.label)}<div style="margin-top:3px">${st}</div>${r.status === "error" ? `<small>${esc(r.error)}</small>` : ""}</div>
           <button class="iconbtn" data-view="${t.id}" title="Show in preview">👁</button>
-          ${t.local ? "" : `<button class="iconbtn" data-redo="${t.id}" title="Make this again (optionally with a note)" ${r.status === "busy" ? "disabled" : ""}>↻</button>`}</div>`;
+          ${t.local || (state.config && state.config.byoAI) ? "" : `<button class="iconbtn" data-redo="${t.id}" title="Make this again (optionally with a note)" ${r.status === "busy" ? "disabled" : ""}>↻</button>`}</div>`;
       }).join("")}</div>`).join("");
   if (!ids.length) $("#resStatus").innerHTML = `<p class="sub" style="margin:6px 0 0">You didn't tick any resources, so this is the text on its own — still a perfectly good lesson for the board, and the text prints from <b>🖨 In books</b>.<br><br>Want to add something? <button class="btn small" data-go="3" style="margin-top:6px">← Back to choose resources</button></p>`;
   $$("#resStatus [data-go]").forEach(b => b.addEventListener("click", () => goStep(+b.dataset.go)));
@@ -1460,6 +1579,8 @@ function buildPack() {
     text: state.text,
     resources,
     pupilMode: state.pupilMode,
+    /* a lesson file made by a build with no live lessons shouldn't offer them */
+    ...(state.config && state.config.live ? {} : { noLive: true }),
     server: location.origin
   };
 }
@@ -1561,13 +1682,12 @@ function paintStart() {
   const box = $("#usingText");
   if (state.startMode !== "new" && state.text) {
     box.classList.remove("hidden");
-    box.innerHTML = `✅ Using ${state.startMode === "paste" ? "your own" : "a saved"} text: “${esc(state.text.title)}” <span style="flex:1"></span><button class="btn small" id="dropText">✕ Don't use it</button>`;
+    box.innerHTML = `✅ Using ${state.textMeta && state.textMeta.provider === "scanned" ? "a scanned" : state.startMode === "paste" ? "your own" : "a saved"} text: “${esc(state.text.title)}” <span style="flex:1"></span><button class="btn small" id="dropText">✕ Don't use it</button>`;
     $("#dropText").onclick = () => { clearText(); state.startMode = "new"; paintStart(); };
-    $("#settingsSub").textContent = "Check the year group and type — the resources are pitched from these.";
   } else {
     box.classList.add("hidden");
-    $("#settingsSub").textContent = "What kind of text should the AI write?";
   }
+  applyOwnText();
   $("#genTextBtn").closest("#textEmpty") && renderSummaries();
 }
 function clearText() {
@@ -1588,26 +1708,494 @@ function useSavedText(pack) {
 async function pasteText() {
   const bg = document.createElement("div"); bg.className = "modal-bg";
   bg.innerHTML = `<div class="modal" style="width:min(760px,94vw)"><h3>📋 Paste your own text</h3>
-    <p class="sub" style="margin:0 0 10px">Leave a blank line between paragraphs. Start a line with # for a subheading. Please only use texts you have permission to copy.</p>
+    <p class="sub" style="margin:0 0 10px">Paste from anywhere — Word, a PDF, a website. The paragraphs are worked out for you, and you can check below what you'll get. Start a line with # to make it a subheading. Please only use texts you have permission to copy.</p>
     <input type="text" id="pTitle" placeholder="Title" style="margin-bottom:8px">
-    <textarea id="pBody" style="min-height:300px" placeholder="Paste the text here…"></textarea>
+    <textarea id="pBody" style="min-height:230px" placeholder="Paste the text here…"></textarea>
+    <label class="keeplines"><input type="checkbox" id="pKeep"> Keep every line break — for poems, playscripts and song lyrics</label>
+    <div class="ppreview" id="pPrev"></div>
     <div class="row"><button class="btn ghost" data-a="x">Cancel</button><button class="btn primary" data-a="ok">Use this text</button></div></div>`;
   document.body.appendChild(bg);
   $("#pTitle").focus();
+  const repaint = () => paintParaPreview($("#pBody").value, $("#pKeep").checked, $("#pPrev"));
+  $("#pBody").addEventListener("input", repaint);
+  $("#pKeep").addEventListener("change", repaint);
+  repaint();
   bg.querySelector('[data-a=x]').onclick = () => bg.remove();
   bg.querySelector('[data-a=ok]').onclick = () => {
-    const body = $("#pBody").value.replace(/\r/g, "").trim();
+    const body = $("#pBody").value.trim();
     if (!body) { toast("Paste some text first."); return; }
-    const paras = body.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => /^#+\s*/.test(p) ? "## " + p.replace(/^#+\s*/, "") : p);
-    state.text = { title: $("#pTitle").value.trim() || "My text", paragraphs: paras, glossary: [], spellingsUsed: [], teacherSummary: "" };
-    state.textMeta = { provider: "pasted" }; state.textApproved = false; state.textSig = null; state.resources = {};
-    state.startMode = "paste"; paintStart();
-    state.maxStep = 1; state.libId = null; state.savedSig = null;
+    useOwnText($("#pTitle").value, body, "pasted", $("#pKeep").checked);
     bg.remove();
-    goStep(1);
-    toast("Text added — choose the year group and type, then what you want to make from it. You can add glossary words on step 4.");
   };
 }
+/* Show what the paragraphs will be, before committing to them. */
+function paintParaPreview(body, keepLines, el) {
+  if (!el) return;
+  const paras = splitParagraphs(body, keepLines);
+  if (!paras.length) { el.innerHTML = ""; return; }
+  const head = p => {
+    const first = p.replace(/^## /, "");
+    const cut = first.length > 86 ? first.slice(0, 86).replace(/\s\S*$/, "") + "…" : first;
+    return esc(cut).replace(/\n/g, " <i>&crarr;</i> ");
+  };
+  el.innerHTML = `<b>This will make ${paras.length} paragraph${paras.length === 1 ? "" : "s"}</b>
+    ${paras.map((p, i) => `<div class="pp"><span>${/^## /.test(p) ? "H" : i + 1}</span>${head(p)}</div>`).join("")}`;
+}
+/* Turn pasted or scanned text into paragraphs.
+   Copying from Word, a PDF, a website or an e-reader each gives a different
+   shape, so work out which shape this is rather than assuming blank lines. */
+
+/* Tidy away the invisible characters a copy-paste drags along. */
+function normaliseText(s) {
+  let out = "";
+  for (const ch of String(s == null ? "" : s)) {
+    const c = ch.codePointAt(0);
+    if (c === 0x2028 || c === 0x2029) { out += "\n"; continue; }   // line / paragraph separator
+    if (c === 0x00ad || c === 0x200b || c === 0x200c || c === 0x200d || c === 0xfeff) continue; // soft hyphen, zero width
+    if (c === 0x00a0 || c === 0x2007 || c === 0x202f) { out += " "; continue; }                 // non-breaking spaces
+    out += ch;
+  }
+  return out;
+}
+/* Does this line finish a thought? */
+function endsSentence(line) {
+  const s = line.trim();
+  if (!s) return false;
+  const ch = s[s.length - 1], c = s.charCodeAt(s.length - 1);
+  return ".!?:;)]\"'".indexOf(ch) >= 0 || c === 0x2026 || c === 0x201d || c === 0x2019;
+}
+/* A word broken across two lines ends in a hyphen of some sort. */
+function endsHyphen(s) {
+  const c = s.charCodeAt(s.length - 1);
+  return c === 0x2d || c === 0x2010 || c === 0x2011;
+}
+
+function splitParagraphs(raw, keepLines) {
+  const t = normaliseText(raw)
+    .replace(/\r\n?/g, "\n")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .trim();
+  if (!t) return [];
+
+  const lines = t.split("\n");
+  const full = lines.filter(l => l.trim());
+
+  let blocks;
+  if (/\n\n/.test(t)) {
+    blocks = t.split(/\n{2,}/);                       // blank lines between paragraphs
+  } else {
+    const ends = full.filter(endsSentence).length;
+    const indented = lines.filter(l => /^[ \t]+\S/.test(l)).length;
+    if (indented >= 2) {                              // a PDF that kept its indents
+      blocks = [];
+      for (const l of lines) {
+        if (!l.trim()) continue;
+        if (/^[ \t]+\S/.test(l) || !blocks.length) blocks.push(l.trim());
+        else blocks[blocks.length - 1] += "\n" + l.trim();
+      }
+    } else if (full.length > 1 && ends / full.length >= 0.6) {
+      blocks = full;                                  // every line finishes a thought
+    } else {
+      blocks = [full.join("\n")];                     // hard-wrapped prose
+    }
+  }
+
+  const out = [];
+  for (let b of blocks) {
+    b = b.trim();
+    if (!b) continue;
+    if (/^#{1,6}\s+/.test(b)) { out.push("## " + b.replace(/^#{1,6}\s+/, "").trim()); continue; }
+    out.push(keepLines ? b : joinWrapped(b));
+  }
+  if (keepLines) return out;
+
+  /* a block that stopped mid-sentence carries on into the next one */
+  const merged = [];
+  for (const p of out) {
+    const prev = merged[merged.length - 1];
+    if (prev && p.slice(0, 3) !== "## " && prev.slice(0, 3) !== "## " &&
+        !endsSentence(prev) && /^[a-z,;]/.test(p)) {
+      merged[merged.length - 1] = prev + " " + p;
+    } else merged.push(p);
+  }
+  return merged;
+}
+
+/* Inside one paragraph a line break is wrapping, not meaning. */
+function joinWrapped(block) {
+  const parts = block.split("\n").map(l => l.trim()).filter(Boolean);
+  let s = "";
+  for (const l of parts) {
+    if (!s) { s = l; continue; }
+    if (endsHyphen(s) && /^[a-z]/.test(l)) s = s.slice(0, -1) + l;
+    else s += " " + l;
+  }
+  return s.replace(/\s{2,}/g, " ").trim();
+}
+
+/* Text the teacher brought themselves — pasted in, or read off a scan.
+   From here on it behaves exactly like a text the AI wrote. */
+function useOwnText(title, body, provider, keepLines) {
+  const paras = splitParagraphs(body, keepLines);
+  state.text = { title: String(title || "").trim() || "My text", paragraphs: paras, glossary: [], spellingsUsed: [], teacherSummary: "" };
+  state.textMeta = { provider: provider || "pasted" }; state.textApproved = false; state.textSig = null; state.resources = {};
+  state.startMode = "paste"; paintStart();
+  state.maxStep = 1; state.libId = null; state.savedSig = null;
+  goStep(1);
+  toast("Text added — choose the year group and type, then what you want to make from it. You can add glossary words when you check the text.");
+}
+/* ==================================================================
+   SCAN A BOOK PAGE
+   Photograph or scan pages, read the text off them, check it, then use
+   it like any other text. Three ways to read a page, in order of how
+   good the result is:
+     1. Claude, on the school's own site (one click)
+     2. the on-device reader, which needs nothing and never leaves the computer
+     3. the teacher's own AI, which reads the photo wherever they already work
+   ================================================================== */
+const OCR_DIR = "ocr/";
+const scan = { pages: [], busy: false };
+let _ocrReady = null;
+
+/* The on-device reader runs in a web worker, which a browser will not start
+   for a page opened straight off disk. Then only the other two ways work. */
+const ocrPossible = () => location.protocol !== "file:";
+
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const el = document.createElement("script");
+    el.src = src; el.onload = res; el.onerror = () => rej(new Error("not found: " + src));
+    document.head.appendChild(el);
+  });
+}
+async function ocrEngine() {
+  if (_ocrReady) return _ocrReady;
+  _ocrReady = (async () => {
+    if (!ocrPossible()) throw new Error("file");
+    if (typeof Tesseract === "undefined") await loadScript(OCR_DIR + "tesseract.min.js");
+    return Tesseract;
+  })();
+  _ocrReady.catch(() => { _ocrReady = null; });
+  return _ocrReady;
+}
+
+/* Shrink a photo and lift the contrast: smaller to send, easier to read. */
+function prepImage(file, maxEdge, forOCR) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onerror = () => rej(new Error("Couldn't open that file."));
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error("That file isn't an image."));
+      im.onload = () => {
+        const sc = Math.min(1, maxEdge / Math.max(im.width, im.height));
+        const w = Math.max(1, Math.round(im.width * sc)), h = Math.max(1, Math.round(im.height * sc));
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        const x = c.getContext("2d");
+        x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+        x.drawImage(im, 0, 0, w, h);
+        if (forOCR) {
+          const d = x.getImageData(0, 0, w, h), a = d.data;
+          for (let i = 0; i < a.length; i += 4) {
+            let g = (a[i] * 0.299 + a[i + 1] * 0.587 + a[i + 2] * 0.114 - 128) * 1.45 + 128;
+            g = g < 0 ? 0 : g > 255 ? 255 : g;
+            a[i] = a[i + 1] = a[i + 2] = g;
+          }
+          x.putImageData(d, 0, 0);
+        }
+        res(c.toDataURL("image/jpeg", forOCR ? 0.92 : 0.82));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+async function addScanFiles(files) {
+  const list = [...files].filter(f => /^image\//.test(f.type));
+  if (!list.length) { toast("Those weren't photos. Use a photo or a scan saved as a picture.", true); return; }
+  if (scan.pages.length + list.length > 8) { toast("Eight pages at a time is the limit — do a long text in two goes.", true); }
+  for (const f of list.slice(0, Math.max(0, 8 - scan.pages.length))) {
+    try {
+      scan.pages.push({ id: "p" + Math.random().toString(36).slice(2, 8), name: f.name || "page", url: await prepImage(f, 2000, false), file: f });
+    } catch (e) { toast(e.message, true); }
+  }
+  paintPages();
+}
+
+function paintPages() {
+  const g = $("#pageGrid"); if (!g) return;
+  g.innerHTML = scan.pages.map((p, i) => `<div class="pagecard"><span class="pn">${i + 1}</span>
+    <img src="${p.url}" alt="Page ${i + 1}">
+    <div class="pbar">
+      <button data-mv="${i}:-1" title="Move earlier" ${i === 0 ? "disabled" : ""}>◀</button>
+      <button data-rot="${i}" title="Turn">⟳</button>
+      <button data-del="${i}" title="Remove">✕</button>
+      <button data-mv="${i}:1" title="Move later" ${i === scan.pages.length - 1 ? "disabled" : ""}>▶</button>
+    </div></div>`).join("");
+  $("#pageDrop").classList.toggle("hidden", scan.pages.length > 0);
+  $$("#pageGrid [data-mv]").forEach(b => b.onclick = () => {
+    const [i, d] = b.dataset.mv.split(":").map(Number), j = i + d;
+    if (j < 0 || j >= scan.pages.length) return;
+    [scan.pages[i], scan.pages[j]] = [scan.pages[j], scan.pages[i]]; paintPages();
+  });
+  $$("#pageGrid [data-del]").forEach(b => b.onclick = () => { scan.pages.splice(+b.dataset.del, 1); paintPages(); });
+  $$("#pageGrid [data-rot]").forEach(b => b.onclick = async () => {
+    const p = scan.pages[+b.dataset.rot];
+    p.url = await rotate90(p.url); p.rotated = true; paintPages();
+  });
+  const n = scan.pages.length;
+  $("#scanCount").textContent = n ? `${n} page${n === 1 ? "" : "s"} ready` : "No pages yet";
+  $$("#scanWays button").forEach(b => {
+    const possible = b.dataset.cap === "1";              // is this way available in this build at all?
+    const needsPages = !b.dataset.always;                // "use your own AI" works before any page is added
+    b.disabled = !possible || scan.busy || (needsPages && !n);
+  });
+}
+function rotate90(url) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const c = document.createElement("canvas"); c.width = im.height; c.height = im.width;
+      const x = c.getContext("2d"); x.translate(c.width / 2, c.height / 2); x.rotate(Math.PI / 2);
+      x.drawImage(im, -im.width / 2, -im.height / 2);
+      res(c.toDataURL("image/jpeg", 0.85));
+    };
+    im.src = url;
+  });
+}
+
+function scanProgress(msg, pct) {
+  const el = $("#ocrProg"); if (!el) return;
+  el.classList.remove("hidden");
+  $("#ocrMsg").textContent = msg;
+  $("#ocrBar").style.width = Math.round(Math.max(0, Math.min(100, pct))) + "%";
+}
+/* The reader gives one line per printed line. Keep that, so ticking
+   "keep every line break" after the event can still get it back. */
+function renderScanText() {
+  const keep = $("#scanKeep") && $("#scanKeep").checked;
+  if (!scan.raw) return "";
+  return keep ? scan.raw.split("\n").map(l => l.trim()).filter(l => l && !/^\d{1,4}$/.test(l)).join("\n")
+              : tidyOCR(scan.raw);
+}
+function scanDone(text, raw) {
+  $("#ocrProg").classList.add("hidden");
+  scan.busy = false; paintPages();
+  scan.raw = raw || "";
+  const box = $("#scanText");
+  box.value = text;
+  scan.shown = text;
+  $("#scanResult").classList.remove("hidden");
+  $("#scanResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  $("#scanWords").textContent = words ? `${words} words read. Check it carefully before you use it.` : "";
+  paintParaPreview(text, $("#scanKeep") && $("#scanKeep").checked, $("#scanPrev"));
+}
+
+/* 1. the school's own site reads it with Claude */
+async function readWithClaude() {
+  scan.busy = true; paintPages();
+  scanProgress("Claude is reading the pages…", 25);
+  try {
+    const images = [];
+    for (const p of scan.pages) images.push(await prepImage(p.file && !p.rotated ? p.file : dataURLtoFile(p.url), 1600, false));
+    const res = await fetch("/api/vision", {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-staff-code": state.staffCode },
+      body: JSON.stringify({ images })
+    });
+    let j = {}; try { j = await res.json(); } catch (_) { throw new Error(`Server error (${res.status}).`); }
+    if (res.status === 401 && j.code === "STAFF_CODE") { await askStaffCode(true); scan.busy = false; return readWithClaude(); }
+    if (!res.ok || j.error) throw new Error(j.error || `Server error (${res.status})`);
+    scanDone(j.text || "");
+  } catch (e) {
+    $("#ocrProg").classList.add("hidden"); scan.busy = false; paintPages();
+    toast(e.message || "Claude couldn't read the pages.", true);
+  }
+}
+function dataURLtoFile(url) {
+  const [head, b64] = url.split(",");
+  const mime = (/data:([^;]+)/.exec(head) || [])[1] || "image/jpeg";
+  const bin = atob(b64), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return new File([arr], "page.jpg", { type: mime });
+}
+
+/* 2. the on-device reader */
+async function readOnDevice() {
+  scan.busy = true; paintPages();
+  scanProgress("Getting the reader ready — this takes a moment the first time…", 4);
+  let T;
+  try { T = await ocrEngine(); }
+  catch (e) {
+    $("#ocrProg").classList.add("hidden"); scan.busy = false; paintPages();
+    toast(e.message === "file"
+      ? "The on-device reader can't run when the app is opened straight from a folder. Use your own AI below, or put the app on a web address."
+      : "The on-device reader isn't installed with this copy. Use your own AI below.", true);
+    return;
+  }
+  let worker;
+  try {
+    worker = await T.createWorker("eng", 1, {
+      workerPath: OCR_DIR + "worker.min.js",
+      corePath: OCR_DIR + "tesseract-core-simd-lstm.wasm.js",
+      langPath: OCR_DIR,
+      workerBlobURL: true,
+      logger: m => {
+        if (m.status === "loading language traineddata") scanProgress("Getting the reader ready…", 4 + (m.progress || 0) * 16);
+      }
+    });
+    const out = [];
+    for (let i = 0; i < scan.pages.length; i++) {
+      scanProgress(`Reading page ${i + 1} of ${scan.pages.length}…`, 20 + (i / scan.pages.length) * 78);
+      const img = await prepImage(dataURLtoFile(scan.pages[i].url), 2200, true);
+      const { data } = await worker.recognize(img);
+      out.push(data.text || "");
+    }
+    await worker.terminate();
+    const raw = out.join("\n\n");
+    scanDone(tidyOCR(raw), raw);
+  } catch (e) {
+    try { if (worker) await worker.terminate(); } catch (_) {}
+    $("#ocrProg").classList.add("hidden"); scan.busy = false; paintPages();
+    toast("The on-device reader stopped: " + (e.message || e), true);
+  }
+}
+/* OCR gives one line per printed line; join them back into paragraphs. */
+function tidyOCR(raw) {
+  const lines = raw.replace(/\r/g, "").split("\n").map(l => l.replace(/\s+$/, ""));
+  const out = []; let buf = [];
+  const flush = () => { if (buf.length) { out.push(buf.join(" ").replace(/\s{2,}/g, " ").trim()); buf = []; } };
+  for (let l of lines) {
+    const t = l.trim();
+    if (!t) { flush(); continue; }
+    if (/^\d{1,4}$/.test(t)) continue;                       // a page number on its own
+    if (buf.length && /[-‐‑]$/.test(buf[buf.length - 1])) {
+      buf[buf.length - 1] = buf[buf.length - 1].replace(/[-‐‑]$/, "") + t;   // word split over a line
+      continue;
+    }
+    buf.push(t);
+  }
+  flush();
+  /* A shadow or a crease can leave a blank line in the middle of a sentence.
+     If a block doesn't end a sentence and the next starts lower case, it was
+     one paragraph on the page. */
+  const joined = [];
+  for (const para of out) {
+    const prev = joined[joined.length - 1];
+    if (prev && !/[.!?:;"\u201d\u2019)]\s*$/.test(prev) && /^[a-z,]/.test(para)) joined[joined.length - 1] = prev + " " + para;
+    else joined.push(para);
+  }
+  return joined.join("\n\n");
+}
+
+/* 3. the teacher's own AI reads the photo wherever they already work */
+const TRANSCRIBE_PROMPT = [
+  "I am going to give you photographs of consecutive pages of a text for a primary school reading lesson.",
+  "Transcribe the body text exactly as printed, in reading order, across all the pages.",
+  "Keep the wording, spelling and punctuation exactly as they are. Do not correct, shorten, summarise or rewrite anything.",
+  "Keep paragraph breaks, with a blank line between paragraphs. Put a chapter title or subheading on its own line starting with ## .",
+  "Join a word split by a hyphen at the end of a line back together, and do not keep the line breaks inside a paragraph.",
+  "If the text is verse (a poem, a song or a playscript), keep every line exactly as printed, each on its own line, and leave a blank line between stanzas.",
+  "Leave out page numbers, running heads and image captions. Write [?] for any word you cannot read.",
+  "Reply with the text only — no introduction and no notes."
+].join("\n");
+
+async function scanPages() {
+  scan.pages = []; scan.busy = false;
+  const cfg = state.config || {};
+  const canClaude = !!cfg.vision;
+  const canDevice = ocrPossible();
+  const bg = document.createElement("div"); bg.className = "modal-bg";
+  bg.innerHTML = `<div class="modal" style="width:min(920px,96vw);max-height:93vh;overflow:auto"><h3>📷 Scan a book page</h3>
+    <p class="sub" style="margin:0 0 10px">Photograph or scan the pages, read the text off them, check it, then make all the usual resources from it.</p>
+
+    <div class="scanbar">
+      <button class="btn primary" id="addPagesBtn">📷 Add pages</button>
+      <span class="sub" style="margin:0" id="scanCount">No pages yet</span>
+      <span style="flex:1"></span>
+      <button class="btn small ghost" id="clearPages">Clear</button>
+      <input type="file" id="pageInput" accept="image/*" multiple capture="environment" class="hidden">
+    </div>
+    <div class="pagedrop" id="pageDrop">Take a photo, or drag in a scan.<br><small>On a tablet or phone this opens the camera. Keep the page flat, fill the frame and avoid shadow.</small></div>
+    <div class="pagegrid" id="pageGrid"></div>
+
+    <h3 style="margin-top:14px">Read the text off the pages</h3>
+    <div class="ocrway" id="scanWays">
+      <button data-w="claude" data-cap="${canClaude ? 1 : 0}"><b>✨ Read it here</b><small>${canClaude ? "One click, and the most accurate." : "Needs Claude on the school site."}</small></button>
+      <button data-w="device" data-cap="${canDevice ? 1 : 0}"><b>💻 Read it on this computer</b><small>${canDevice ? "Nothing leaves the computer. Slower, and very good on a flat page." : "Not available when the app is opened straight from a folder."}</small></button>
+      <button data-w="own" data-cap="1" data-always="1"><b>🤖 Use your own AI</b><small>Attach the photos in ChatGPT, Copilot, Claude or Gemini and paste the text back.</small></button>
+    </div>
+
+    <div class="ocrprog hidden" id="ocrProg"><span id="ocrMsg">Working…</span><div class="bar"><i id="ocrBar"></i></div></div>
+
+    <div class="hidden" id="ownPanel">
+      <p class="sub" style="margin:8px 0 6px"><b>1.</b> Open your AI and attach your photos. <b>2.</b> Paste this with them. <b>3.</b> Paste its answer into the box below.</p>
+      <textarea id="ownPrompt" style="min-height:120px" readonly>${esc(TRANSCRIBE_PROMPT)}</textarea>
+      <div class="row"><button class="btn small" id="copyOwn">📋 Copy the instruction</button></div>
+    </div>
+
+    <div class="hidden" id="scanResult">
+      <h3 style="margin-top:14px">Check the text</h3>
+      <p class="sub" style="margin:0 0 6px">Reading from a photo is never perfect. Read it through and fix anything wrong — especially names, numbers and punctuation. <span id="scanWords"></span></p>
+      <input type="text" id="scanTitle" placeholder="Title for this text" style="margin-bottom:8px">
+      <textarea id="scanText" style="min-height:230px" placeholder="The text will appear here…"></textarea>
+      <label class="keeplines"><input type="checkbox" id="scanKeep"> Keep every line break — for poems, playscripts and song lyrics</label>
+      <div class="ppreview" id="scanPrev"></div>
+    </div>
+
+    <p class="cla">Please only scan what your school's copyright licence allows — for most schools that is a short extract, not a whole book.</p>
+    <div class="row"><button class="btn ghost" data-a="x">Cancel</button><button class="btn primary" data-a="ok">Use this text →</button></div></div>`;
+  document.body.appendChild(bg);
+  paintPages();
+
+  const inp = $("#pageInput");
+  $("#addPagesBtn").onclick = () => inp.click();
+  inp.onchange = () => { addScanFiles(inp.files); inp.value = ""; };
+  $("#clearPages").onclick = () => { scan.pages = []; paintPages(); };
+  const drop = $("#pageDrop");
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files) addScanFiles(e.dataTransfer.files); });
+
+  $$("#scanWays button").forEach(b => b.onclick = () => {
+    if (b.dataset.w === "own") {
+      $("#ownPanel").classList.remove("hidden");
+      $("#scanResult").classList.remove("hidden");
+      $("#scanText").placeholder = "Paste what your AI gives you here…";
+      $("#ownPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+    if (!scan.pages.length) { toast("Add a page first.", true); return; }
+    (b.dataset.w === "claude" ? readWithClaude : readOnDevice)();
+  });
+  const repaintScan = () => paintParaPreview($("#scanText").value, $("#scanKeep").checked, $("#scanPrev"));
+  $("#scanText").addEventListener("input", repaintScan);
+  $("#scanKeep").addEventListener("change", () => {
+    /* re-read from the original lines, unless the teacher has edited the text */
+    if (scan.raw && $("#scanText").value === scan.shown) {
+      const t = renderScanText();
+      $("#scanText").value = t; scan.shown = t;
+    }
+    repaintScan();
+  });
+  $("#copyOwn").onclick = async () => {
+    const ta = $("#ownPrompt");
+    try { await navigator.clipboard.writeText(ta.value); } catch (_) { ta.select(); document.execCommand("copy"); }
+    toast("Copied — paste it in with your photos.");
+  };
+
+  bg.querySelector('[data-a=x]').onclick = () => { scan.pages = []; bg.remove(); };
+  bg.querySelector('[data-a=ok]').onclick = () => {
+    const body = ($("#scanText").value || "").trim();
+    if (!body) { toast("Read the pages first, or paste the text in.", true); return; }
+    useOwnText($("#scanTitle").value, body, "scanned", $("#scanKeep").checked);
+    scan.pages = []; bg.remove();
+  };
+}
+
 function saveText() {
   readEditor();
   const s = collectSettings();
@@ -2052,6 +2640,7 @@ async function homeAction(h) {
   if (h === "new") { resetWork(); goStep(1); toast("Choose the year group and type of writing."); }
   if (h === "import") { $("#openLessonFile").click(); }
   if (h === "paste") { resetWork(); pasteText(); }
+  if (h === "scan") { resetWork(); scanPages(); }
 }
 async function okToReplace() {
   if (!hasWork() || workSig() === state.savedSig) return true;

@@ -1977,7 +1977,7 @@ function goLive() {
   };
   window.addEventListener("message", onMsg);
 }
-if (!LV && window === window.top && !P._start && !P._mode) {
+if (!LV && window === window.top && !P._start && !P._mode && !P.noLive) {
   const canLive = P.server && /^https?:/.test(P.server);
   const d = document.createElement("div"); d.className = "startov";
   d.innerHTML = `<div class="in"><div style="font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.8rem">${esc((P.meta && P.meta.year) || "")}</div>
