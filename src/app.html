@@ -337,7 +337,7 @@ aside .card{position:sticky;top:96px}
   --head:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;
   --body:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;
   --g-bg:#1E2A3A; --g-panel:#2A394C; --g-panel2:#36495F; --g-ink:#F7FAFF; --g-muted:#A9BBD0; --g-dark:#121A24;
-  --sun2:#FFC34D; --tomato:#FF7A3D; --sky2:#56B8F0; --lime:#A8D84A; --grape2:#A68CF5; --pinkb:#FF84B0; --mint:#3FD3BE; --orangeb:#FF9A3D;
+  --sun2:#FFC34D; --tomato:#FF7A3D; --sky2:#56B8F0; --lime:#A8D84A; --grape2:#A68CF5; --pinkb:#FF84B0; --mint:#3FD3BE; --orangeb:#FF9A3D; --aqua:#2FC7D4;
   --g-display:'Lilita One','Arial Rounded MT Bold',sans-serif;
 }
 body{font-family:var(--body);background:var(--bg)!important;background-image:none!important;-webkit-font-smoothing:antialiased;font-size:16.5px}
@@ -415,19 +415,22 @@ body.homeview main{max-width:none;padding:0}
 .gbtn.big{padding:14px 26px;font-size:1.08rem;border-radius:16px}
 .favh{font-family:var(--g-display);font-weight:400;font-size:1.6rem;margin:30px 0 6px;display:flex;align-items:center;gap:12px;color:var(--g-ink)}
 .favh small{font-family:var(--body);font-size:.9rem;color:var(--g-muted);font-weight:700}
-/* Flex rather than grid: a part-filled last row centres, instead of leaving
-   the odd tile stranded on the left. Builds that hide a tile (no live lesson,
-   no library) then still look deliberate. */
-.ltiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;justify-content:center}
-.ltile{display:flex;flex:1 1 155px;max-width:250px;flex-direction:column;text-align:left;background:var(--c);color:var(--g-dark);border-radius:20px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s;min-width:0;border:0;cursor:pointer;font-family:var(--body)}
+/* A set number per row, so eight tiles break as 4 + 4 rather than 7 + 1.
+   Flex rather than grid, so a part-filled last row centres itself when a
+   build hides a tile (no live lesson, no library). */
+.ltiles{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;justify-content:center;align-items:stretch}
+.ltile{display:flex;flex:0 1 calc(25% - 11px);max-width:330px;min-width:0;flex-direction:column;text-align:left;background:var(--c);color:var(--g-dark);border-radius:20px;padding:8px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .18s cubic-bezier(.3,1.5,.5,1),box-shadow .18s;min-width:0;border:0;cursor:pointer;font-family:var(--body)}
 .ltile:hover,.ltile:focus-visible{transform:translateY(-4px) rotate(-.8deg);box-shadow:0 10px 0 rgba(0,0,0,.3);outline:none}
 .ltile:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.3)}
-.ltile .thumb{position:relative;display:grid;place-items:center;border-radius:13px;aspect-ratio:16/9;border:2.5px solid var(--g-dark);background:#2A394C;overflow:hidden}
+.ltile .thumb{position:relative;display:grid;place-items:center;border-radius:13px;aspect-ratio:16/7;border:2.5px solid var(--g-dark);background:#2A394C;overflow:hidden}
 .ltile .thumb .big{font-family:var(--g-display);color:var(--c);font-size:1.9rem;line-height:1.04;text-align:center;padding:0 8px}
 .ltile .thumb .sub{position:absolute;bottom:5px;font-size:.6rem;font-weight:900;letter-spacing:.1em;color:var(--g-muted);text-transform:uppercase}
 .ltile .tb{display:flex;flex-direction:column;gap:2px;padding:9px 9px 6px;flex:1;text-align:center;align-items:center}
 .ltile .name{font-family:var(--g-display);font-size:1.18rem;line-height:1.1}
-.ltile .blurb{font-size:.8rem;font-weight:700;opacity:.82}
+.ltile .blurb{font-size:.82rem;font-weight:700;opacity:.84;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.ltile{flex-basis:calc(33.333% - 10px)}}
+@media(max-width:760px){.ltile{flex-basis:calc(50% - 7px)}}
+@media(max-width:430px){.ltile{flex-basis:100%;max-width:none}}
 .carry{display:flex;align-items:center;gap:14px;background:var(--g-panel);color:var(--g-ink);border-radius:22px;padding:15px 20px;box-shadow:0 5px 0 rgba(0,0,0,.28);margin-top:26px;flex-wrap:wrap}
 .carry .em{width:42px;height:42px;border-radius:12px;background:var(--sun2);display:grid;place-items:center;font-size:1.3rem}
 .carry b{font-family:var(--g-display);font-weight:400;font-size:1.4rem}
@@ -517,14 +520,14 @@ body.homeview main{max-width:none;padding:0}
     <div id="carryOn"></div>
     <h3 class="favh">Everything you can do</h3>
     <div class="ltiles">
-      <button class="ltile" data-h="new" style="--c:var(--sun2)"><span class="thumb"><span class="big">New</span><span class="sub">step by step</span></span><span class="tb"><span class="name">Make something new</span><span class="blurb">Choose the year group, the type of writing and what you want to make. Then use the app's own AI, or any other AI you like.</span></span></button>
-      <button class="ltile" data-h="reply" style="--c:var(--lime)"><span class="thumb"><span class="big">Paste</span><span class="sub">AI reply</span></span><span class="tb"><span class="name">Paste an AI reply</span><span class="blurb">Turn the AI's answer into a lesson for the board and for pupils.</span></span></button>
-      <button class="ltile" data-h="import" style="--c:var(--pinkb)"><span class="thumb"><span class="big">File</span><span class="sub">lesson or text</span></span><span class="tb"><span class="name">Import a file</span><span class="blurb">A lesson or text file you've downloaded or been sent.</span></span></button>
-      <button class="ltile" data-h="scan" style="--c:var(--orangeb)"><span class="thumb"><span class="big">Scan</span><span class="sub">book page</span></span><span class="tb"><span class="name">Scan a book page</span><span class="blurb">Photograph or scan pages from a book and turn them into a text, then make all the same resources from it.</span></span></button>
-      <button class="ltile" data-h="paste" style="--c:var(--mint)"><span class="thumb"><span class="big">My text</span><span class="sub">your own</span></span><span class="tb"><span class="name">Use your own text</span><span class="blurb">Paste a text you have and make the resources from it.</span></span></button>
-      <button class="ltile" data-h="library" style="--c:var(--grape2)"><span class="thumb"><span class="big">Library</span><span class="sub">shared by staff</span></span><span class="tb"><span class="name">School library</span><span class="blurb">Open a lesson or text saved by any teacher.</span></span></button>
-      <button class="ltile" data-h="live" style="--c:var(--tomato)"><span class="thumb"><span class="big">Live</span><span class="sub">pupils on devices</span></span><span class="tb"><span class="name">Run a live lesson</span><span class="blurb">Pairs join on laptops or iPads with a code.</span></span></button>
-      <button class="ltile" data-h="cpd" style="--c:var(--sky2)"><span class="thumb"><span class="big">Ideas</span><span class="sub">for any text</span></span><span class="tb"><span class="name">Teaching ideas</span><span class="blurb">Ways to build fluency, and ways to interrogate a text so children really understand it. Use them with any text, not just one made here.</span></span></button>
+      <button class="ltile" data-h="new" style="--c:var(--sun2)"><span class="thumb"><span class="big">New</span><span class="sub">step by step</span></span><span class="tb"><span class="name">Make something new</span><span class="blurb">Choose the year group, the type of writing, and what you want to make.</span></span></button>
+      <button class="ltile" data-h="reply" style="--c:var(--lime)"><span class="thumb"><span class="big">Paste</span><span class="sub">AI reply</span></span><span class="tb"><span class="name">Paste an AI reply</span><span class="blurb">Turn an AI's answer into a lesson for the board and for pupils.</span></span></button>
+      <button class="ltile" data-h="import" style="--c:var(--pinkb)"><span class="thumb"><span class="big">File</span><span class="sub">lesson or text</span></span><span class="tb"><span class="name">Import a file</span><span class="blurb">Open a lesson or text file you have downloaded or been sent.</span></span></button>
+      <button class="ltile" data-h="scan" style="--c:var(--aqua)"><span class="thumb"><span class="big">Scan</span><span class="sub">book page</span></span><span class="tb"><span class="name">Scan a book page</span><span class="blurb">Photograph pages from a book and build all the same resources from them.</span></span></button>
+      <button class="ltile" data-h="paste" style="--c:var(--mint)"><span class="thumb"><span class="big">My text</span><span class="sub">your own</span></span><span class="tb"><span class="name">Use your own text</span><span class="blurb">Paste in a text you already have and build the resources from that.</span></span></button>
+      <button class="ltile" data-h="library" style="--c:var(--grape2)"><span class="thumb"><span class="big">Library</span><span class="sub">shared by staff</span></span><span class="tb"><span class="name">School library</span><span class="blurb">Open a lesson or text saved by anyone on the staff.</span></span></button>
+      <button class="ltile" data-h="live" style="--c:var(--tomato)"><span class="thumb"><span class="big">Live</span><span class="sub">pupils on devices</span></span><span class="tb"><span class="name">Run a live lesson</span><span class="blurb">Pairs join on laptops or iPads with a six-digit code.</span></span></button>
+      <button class="ltile" data-h="cpd" style="--c:var(--sky2)"><span class="thumb"><span class="big">Ideas</span><span class="sub">for any text</span></span><span class="tb"><span class="name">Teaching ideas</span><span class="blurb">Ways to build fluency, and to interrogate any text so children understand it.</span></span></button>
     </div>
     <p class="foot" id="footVer"></p>
    </div>
@@ -806,7 +809,7 @@ const PHONICS = [
 const COUNT_TYPES = [["retrieval","Retrieval","find it in the text",2],["inference","Inference","read between the lines",2],["vocabulary","Vocabulary","explore word meaning",1],["opinion","Opinion","what do you think?",1],["whatIf","\"What if\"","change one thing",1],["deep","Deep thinking","big ideas",1]];
 /* The version, in one place. Everything else reads it from here, so the
    number on screen can't drift away from the number in the files. */
-const APP_VERSION = "1.4";
+const APP_VERSION = "1.5";
 const EDITION = { tag: "", foot: "works offline on any classroom computer" };
 function paintVersion() {
   const b = $("#brandVer");
@@ -977,7 +980,7 @@ function applyFlags(cfg) {
     $$('[data-h="library"]').forEach(e => {
       const nm = e.querySelector(".name"), bl = e.querySelector(".blurb"), sub = e.querySelector(".sub");
       if (nm) nm.textContent = "Saved on this computer";
-      if (bl) bl.textContent = "Lessons and texts you have saved in this browser. Download a file to share one with someone else.";
+      if (bl) bl.textContent = "Lessons and texts you have saved in this browser.";
       if (sub) sub.textContent = "in this browser";
       if (!nm && !bl) e.textContent = "💾 Saved on this computer";
     });

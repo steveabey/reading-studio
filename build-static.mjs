@@ -216,8 +216,8 @@ app = app.replace(
 
 /* copy that assumes a hosted app */
 app = app.replace(
-  "Choose the year group, the type of writing and what you want to make. Then use the app's own AI, or any other AI you like.",
-  "Choose the year group, the type of writing and what you want to make. This version builds a prompt for the AI you already use."
+  "Choose the year group, the type of writing, and what you want to make.",
+  "Choose the year group, the type of writing, and what to make. Bring your own AI."
 );
 app = app.replace(
   "The school library isn't set up on this server yet.",
