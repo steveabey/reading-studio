@@ -464,7 +464,7 @@ body.homeview main{max-width:none;padding:0}
 <body>
 
 <header class="top">
-  <div class="brand" id="brandHome" style="cursor:pointer" title="Home"><div class="logo">📖</div><div>Reading Studio<small>One text · every resource — v1.0</small></div></div>
+  <div class="brand" id="brandHome" style="cursor:pointer" title="Home"><div class="logo">📖</div><div>Reading Studio<small id="brandVer">One text · every resource</small></div></div>
   <button class="btn small" id="homeBtn" title="Back to the home screen">🏠 Home</button>
   <div class="spacer"></div>
   <div class="engine" id="engine"><span class="lbl">AI:</span>
@@ -526,7 +526,7 @@ body.homeview main{max-width:none;padding:0}
       <button class="ltile" data-h="live" style="--c:var(--tomato)"><span class="thumb"><span class="big">Live</span><span class="sub">pupils on devices</span></span><span class="tb"><span class="name">Run a live lesson</span><span class="blurb">Pairs join on laptops or iPads with a code.</span></span></button>
       <button class="ltile" data-h="cpd" style="--c:var(--sky2)"><span class="thumb"><span class="big">Ideas</span><span class="sub">for any text</span></span><span class="tb"><span class="name">Teaching ideas</span><span class="blurb">Ways to build fluency, and ways to interrogate a text so children really understand it. Use them with any text, not just one made here.</span></span></button>
     </div>
-    <p class="foot">Reading Studio v1.0 · one text, every resource · works offline on any classroom computer</p>
+    <p class="foot" id="footVer"></p>
    </div>
   </section>
 
@@ -804,6 +804,17 @@ const PHONICS = [
   {id:"p5", name:"Phase 5 — Alternative spellings & split digraphs (optional)", items:["ay","ou","ie","ea","oy","ir","ue","aw","wh","ph","ew","oe","au","a-e","e-e","i-e","o-e","u-e"]}
 ];
 const COUNT_TYPES = [["retrieval","Retrieval","find it in the text",2],["inference","Inference","read between the lines",2],["vocabulary","Vocabulary","explore word meaning",1],["opinion","Opinion","what do you think?",1],["whatIf","\"What if\"","change one thing",1],["deep","Deep thinking","big ideas",1]];
+/* The version, in one place. Everything else reads it from here, so the
+   number on screen can't drift away from the number in the files. */
+const APP_VERSION = "1.3";
+const EDITION = { tag: "", foot: "works offline on any classroom computer" };
+function paintVersion() {
+  const b = $("#brandVer");
+  if (b) b.textContent = `One text · every resource — v${APP_VERSION}${EDITION.tag ? " " + EDITION.tag : ""}`;
+  const f = $("#footVer");
+  if (f) f.textContent = `Reading Studio v${APP_VERSION}${EDITION.tag ? " " + EDITION.tag : ""} · one text, every resource · ${EDITION.foot}`;
+}
+
 const GROUP_META = {
   intro:{label:"Start",color:"var(--teal)"}, read:{label:"Reading it aloud",color:"var(--coral)"},
   vocab:{label:"Vocabulary",color:"var(--green)"}, explore:{label:"Interrogating the text",color:"var(--blue)"},
@@ -866,6 +877,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!cfg.live) { $("#liveBtn").classList.add("hidden"); }
     applyFlags(cfg);
     setupEngine();
+    paintVersion();
     buildResourcePicker();
     refreshObjectives();
     renderSummaries();

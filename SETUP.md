@@ -1,4 +1,4 @@
-# Reading Studio (v1.0) — setup guide
+# Reading Studio (v1.3) — setup guide
 
 **One text, every resource.** Write a reading text for your class — any year group, any
 type of writing, linked to anything you are teaching — then build whatever you want from
