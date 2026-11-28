@@ -806,7 +806,7 @@ const PHONICS = [
 const COUNT_TYPES = [["retrieval","Retrieval","find it in the text",2],["inference","Inference","read between the lines",2],["vocabulary","Vocabulary","explore word meaning",1],["opinion","Opinion","what do you think?",1],["whatIf","\"What if\"","change one thing",1],["deep","Deep thinking","big ideas",1]];
 /* The version, in one place. Everything else reads it from here, so the
    number on screen can't drift away from the number in the files. */
-const APP_VERSION = "1.3";
+const APP_VERSION = "1.4";
 const EDITION = { tag: "", foot: "works offline on any classroom computer" };
 function paintVersion() {
   const b = $("#brandVer");
@@ -933,6 +933,7 @@ function bindBasics() {
     try { await navigator.clipboard.writeText(ta.value); } catch { ta.select(); document.execCommand("copy"); }
     $("#opCopied").textContent = "✓ Copied — now paste it into your AI.";
   });
+  richPaste($("#opReply"));
   $("#opBuild").addEventListener("click", () => {
     const raw = $("#opReply").value.trim();
     if (!raw) { $("#opErr").textContent = "Paste the AI's reply first."; return; }
@@ -1729,6 +1730,7 @@ async function pasteText() {
   document.body.appendChild(bg);
   $("#pTitle").focus();
   const repaint = () => paintParaPreview($("#pBody").value, $("#pKeep").checked, $("#pPrev"));
+  richPaste($("#pBody"), repaint);
   $("#pBody").addEventListener("input", repaint);
   $("#pKeep").addEventListener("change", repaint);
   repaint();
@@ -1834,16 +1836,87 @@ function splitParagraphs(raw, keepLines) {
   return merged;
 }
 
-/* Inside one paragraph a line break is wrapping, not meaning. */
+/* Inside one paragraph a line break is wrapping, not meaning — except in a
+   list, where every item belongs on its own line. */
+const isListLine = l => /^(?:[-*\u2022]\s+|\d{1,2}[.)]\s+)/.test(l);
 function joinWrapped(block) {
   const parts = block.split("\n").map(l => l.trim()).filter(Boolean);
   let s = "";
   for (const l of parts) {
     if (!s) { s = l; continue; }
-    if (endsHyphen(s) && /^[a-z]/.test(l)) s = s.slice(0, -1) + l;
+    if (isListLine(l) || isListLine(s.slice(s.lastIndexOf("\n") + 1))) s += "\n" + l;
+    else if (endsHyphen(s) && /^[a-z]/.test(l)) s = s.slice(0, -1) + l;
     else s += " " + l;
   }
-  return s.replace(/\s{2,}/g, " ").trim();
+  return s.replace(/[ \t]{2,}/g, " ").trim();
+}
+/* A rich copy (Gemini, ChatGPT, Word, a web page) puts two things on the
+   clipboard: tidy HTML, and a plain-text version that often loses the
+   paragraph breaks. Read the HTML and keep the structure. */
+function htmlToText(html) {
+  let doc;
+  try { doc = new DOMParser().parseFromString(String(html), "text/html"); } catch (e) { return ""; }
+  if (!doc || !doc.body) return "";
+  doc.body.querySelectorAll("script,style,noscript,svg,head").forEach(e => e.remove());
+  const BLOCK = /^(P|DIV|SECTION|ARTICLE|MAIN|ASIDE|HEADER|FOOTER|BLOCKQUOTE|PRE|UL|OL|DL|DD|DT|TABLE|TR|FIGURE|FIGCAPTION|HR|H1|H2|H3|H4|H5|H6)$/;
+  let out = "";
+  const gap = n => { out = out.replace(/[ \t]+$/, ""); if (out && !out.endsWith("\n".repeat(n))) out += "\n".repeat(n - (out.endsWith("\n") ? 1 : 0)); };
+  const walk = node => {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) { out += String(n.nodeValue).replace(/[\r\n\t]+/g, " ").replace(/ {2,}/g, " "); continue; }
+      if (n.nodeType !== 1) continue;
+      const tag = n.tagName.toUpperCase();
+      if (tag === "BR") { out += "\n"; continue; }
+      if (tag === "LI") { gap(1); out += "- "; walk(n); gap(1); continue; }   // one list item per line
+      if (BLOCK.test(tag)) {
+        gap(2);
+        if (/^H[1-6]$/.test(tag)) out += "# ";
+        walk(n);
+        gap(2);
+        continue;
+      }
+      walk(n);
+    }
+  };
+  walk(doc.body);
+  return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/* Use the HTML only when it actually keeps more structure than the plain text. */
+function bestPaste(plain, html) {
+  const p = String(plain || "");
+  if (!html) return p;
+  const h = htmlToText(html);
+  if (!h) return p;
+  const breaks = s => (s.match(/\n/g) || []).length;
+  const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+  // the HTML must say roughly the same thing, and break it up better
+  if (words(h) < words(p) * 0.8) return p;
+  return breaks(h) > breaks(p) ? h : p;
+}
+
+/* Make a textarea keep the paragraph structure of whatever is pasted into it. */
+function richPaste(el, after) {
+  if (!el) return;
+  el.addEventListener("paste", e => {
+    const cd = e.clipboardData || window.clipboardData;
+    if (!cd) return;
+    const plain = cd.getData("text/plain") || "";
+    let html = "";
+    try { html = cd.getData("text/html") || ""; } catch (_) {}
+    const text = bestPaste(plain, html);
+    if (!text || text === plain) return;        // nothing better to offer: let the browser do it
+    e.preventDefault();
+    /* insertText keeps Ctrl+Z working; fall back to splicing the value */
+    let done = false;
+    try { done = document.execCommand("insertText", false, text); } catch (_) { done = false; }
+    if (!done) {
+      const a = el.selectionStart, b = el.selectionEnd, v = el.value;
+      el.value = v.slice(0, a) + text + v.slice(b);
+      el.selectionStart = el.selectionEnd = a + text.length;
+    }
+    if (after) after();
+  });
 }
 
 /* Text the teacher brought themselves — pasted in, or read off a scan.
@@ -2184,6 +2257,7 @@ async function scanPages() {
     (b.dataset.w === "claude" ? readWithClaude : readOnDevice)();
   });
   const repaintScan = () => paintParaPreview($("#scanText").value, $("#scanKeep").checked, $("#scanPrev"));
+  richPaste($("#scanText"), () => { scan.shown = null; repaintScan(); });
   $("#scanText").addEventListener("input", repaintScan);
   $("#scanKeep").addEventListener("change", () => {
     /* re-read from the original lines, unless the teacher has edited the text */
