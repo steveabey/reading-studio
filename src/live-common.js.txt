@@ -113,28 +113,6 @@ function questionItems(act, d, full, paragraphs) {
       });
       return out;
     }
-    case "stop_and_think":
-      return (d.stops || []).map((x, i) => ({ key: "q" + i, q: x.question, tag: x.after ? "After: " + x.after : "", para: x.paragraph, context: P(x.paragraph), model: pick(full.stops, i, "listenFor") }));
-    case "question_ladder": {
-      const out = [];
-      (d.ladders || []).forEach((l, i) => (l.rungs || []).forEach((r, k) => {
-        const fl = (full.ladders || [])[i] || {};
-        out.push({ key: `l${i}r${k}`, q: r.question, tag: r.level, quote: k === 0 ? l.quote : "", model: ((fl.rungs || [])[k] || {}).answer || "" });
-      }));
-      return out;
-    }
-    case "text_structure": {
-      const out = (d.parts || []).map((pt, i) => ({ key: "p" + i, q: `What does paragraph ${pt.paragraph} do for the reader?`, tag: "Paragraph " + pt.paragraph, para: pt.paragraph, context: P(pt.paragraph), quote: pt.evidence || "", model: ((full.parts || [])[i] || {}).job || "" }));
-      (d.links || []).forEach((l, i) => out.push({ key: "d" + i, q: `What does “${l.device}” do in the text?`, tag: "Joining words", model: (((full.links || [])[i] || {}).effect) || "" }));
-      if (d.question) out.push({ key: "big", q: d.question, tag: "Think about it" });
-      return out;
-    }
-    case "best_summary": {
-      const labels = (d.summaries || []).map((su, i) => `${"ABC"[i] || i + 1}. ${su.text}`);
-      const best = (full.summaries || []).findIndex(su => String(su.verdict || "").toLowerCase() === "best");
-      return [{ key: "pick", q: d.question || "Which summary is best, and how do you know?", choices: labels,
-                model: best >= 0 ? `${"ABC"[best] || best + 1} is best. ${full.modelAnswer || ""}`.trim() : (full.modelAnswer || "") }];
-    }
   }
   return [];
 }

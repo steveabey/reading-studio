@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading CPD — Fluency, Extended and Close Reads</title>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{--ink:#1D2846;--muted:#5d6488;--paper:#FFF7EC;--card:#fff;--line:#eadfce;--teal:#0f3d45;--teal2:#155560;
+  --flu:#ff6b5b;--flu-s:#fff0ec;--ext:#8b5cf6;--ext-s:#f3eeff;--clo:#14b8a6;--clo-s:#e6f8f5;--sun:#ffcb3d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif}
+h1,h2,h3{font-family:"Fredoka","Nunito",sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+header.hero{background:var(--teal);color:#fffaf0;padding:34px 22px 30px;position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.kick{display:inline-block;background:var(--sun);color:var(--teal);font-weight:900;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+header h1{font-family:"Lilita One","Fredoka",sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3.2rem);margin:.25em 0 .15em}
+header p{max-width:46em;margin:0;color:#d9ecec;font-weight:700}
+.back{position:absolute;right:0;top:0;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.9rem}
+nav.toc{position:sticky;top:0;z-index:5;background:#1D2846;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+nav.toc .wrap{display:flex;gap:6px;align-items:center}
+nav.toc a{color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+nav.toc a:hover{background:rgba(255,255,255,.2)}
+nav.toc button{margin-left:auto;border:0;background:var(--sun);color:var(--teal);font-weight:900;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit}
+main{padding:10px 22px 50px}
+section{margin:34px 0}
+section > h2{font-size:1.9rem;margin-bottom:.35em;display:flex;align-items:center;gap:.4em}
+.lead{color:var(--muted);font-weight:700;max-width:52em;margin:0 0 1em}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--card);border-radius:20px;padding:16px 18px;box-shadow:0 4px 0 rgba(29,40,70,.08),0 8px 24px rgba(29,40,70,.06);border:2px solid var(--line)}
+.card h3{font-size:1.2rem;margin-bottom:.3em}
+.card p{margin:.2em 0}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:900;font-size:.8rem;background:#f1ebe0;margin:2px 4px 2px 0}
+.lesson{border-radius:26px;padding:22px;border:3px solid var(--c);background:var(--s)}
+.lesson.flu{--c:var(--flu);--s:var(--flu-s)} .lesson.ext{--c:var(--ext);--s:var(--ext-s)} .lesson.clo{--c:var(--clo);--s:var(--clo-s)}
+.lesson .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.lesson .ico{width:56px;height:56px;border-radius:16px;background:var(--c);display:grid;place-items:center;font-size:1.8rem;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.lesson .top h2{font-size:2rem}
+.lesson .step{font-weight:900;color:var(--c);text-transform:uppercase;letter-spacing:.05em;font-size:.82rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.facts span{background:#fff;border-radius:14px;padding:6px 12px;font-weight:800;box-shadow:0 2px 8px rgba(29,40,70,.06)}
+.facts b{color:var(--c)}
+.stages{counter-reset:s;display:grid;gap:10px;margin:8px 0 16px}
+.stage{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 2px 10px rgba(29,40,70,.06)}
+.stage::before{content:counter(s);grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font:700 1.15rem "Fredoka",sans-serif;display:grid;place-items:center}
+.stage b{font-family:"Fredoka",sans-serif;font-size:1.08rem}
+.stage span{color:var(--muted);font-weight:700}
+.stage em{font-style:normal;color:var(--ink);font-weight:800}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ul{margin:.3em 0 .2em;padding-left:1.2em} li{margin:.15em 0}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px rgba(29,40,70,.07)}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font-family:"Fredoka",sans-serif;font-size:1.05rem;color:#fff}
+thead th:nth-child(1){background:var(--ink)} thead th:nth-child(2){background:var(--flu)} thead th:nth-child(3){background:var(--ext)} thead th:nth-child(4){background:var(--clo)}
+tbody th{background:#faf6ef;width:16%}
+.tablewrap{overflow-x:auto}
+.app .card{border-left:6px solid var(--c)}
+.app .flu{--c:var(--flu)} .app .ext{--c:var(--ext)} .app .clo{--c:var(--clo)}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem;padding:20px}
+body.embed header.hero{padding:22px 22px 20px}
+@media print{nav.toc,.back{display:none}header.hero{background:#fff;color:var(--ink)}header p{color:var(--muted)}.lesson,.card,table{box-shadow:none;break-inside:avoid}section{break-inside:avoid-page}body{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="back" href="/">← Reading Works</a>
+  <span class="kick">Staff CPD · Reading</span>
+  <h1>Fluency, Extended and Close Reads</h1>
+  <p>A refresher on Christopher Such's three lesson structures for reading: what each lesson is for, the stages to teach, and how to choose the text.</p>
+</div></header>
+<nav class="toc"><div class="wrap">
+  <a href="#fluency-basics">Fluency basics</a><a href="#structures">The three lessons</a><a href="#fluency">Fluency Read</a><a href="#extended">Extended Read</a><a href="#close">Close Read</a><a href="#compare">Side by side</a><a href="#texts">Choosing texts</a><a href="#monitor">Monitoring</a><a href="#app">In Reading Works</a>
+  <button onclick="window.print()">🖨 Print</button>
+</div></nav>
+<main><div class="wrap">
+
+<section id="fluency-basics">
+  <h2>📚 What reading fluency is</h2>
+  <p class="lead">Fluency is accurate, expressive reading at an appropriate pace that enables strong comprehension. It is not simply reading quickly. It links decoding to comprehension, and it needs to be taught explicitly and practised regularly.</p>
+  <div class="grid">
+    <div class="card"><h3>✅ Accuracy</h3><p>Correctly identifying and decoding words.</p></div>
+    <div class="card"><h3>⚙️ Automaticity</h3><p>Effortless, smooth word recognition without conscious decoding.</p></div>
+    <div class="card"><h3>🎵 Prosody</h3><p>Expressive reading with appropriate phrasing, stress and intonation.</p></div>
+  </div>
+  <p class="lead" style="margin-top:12px">All three work together to support comprehension.</p>
+  <h3 style="margin:18px 0 10px;font-size:1.35rem">Teaching strategies</h3>
+  <div class="grid">
+    <div class="card"><h3>Modelled reading</h3><p>The teacher reads aloud with expression and phrasing, setting a fluent example.</p></div>
+    <div class="card"><h3>Echo reading</h3><p>The teacher reads a sentence or phrase; pupils repeat it. Reinforces prosody and accurate phrasing.</p></div>
+    <div class="card"><h3>Choral reading</h3><p>The class reads aloud together with the teacher. Builds confidence and rhythm.</p></div>
+    <div class="card"><h3>Paired reading</h3><p>Pupils read in pairs, supporting each other's fluency and confidence.</p></div>
+    <div class="card"><h3>Repeated reading</h3><p>Children read the same passage several times to build automaticity.</p></div>
+  </div>
+  <h3 style="margin:18px 0 10px;font-size:1.35rem">EEF evidence noted in our staff handout</h3>
+  <div class="card"><ul>
+    <li><b>Fluency Focus pilot (2025):</b> promising results for confidence and comprehension.</li>
+    <li><b>KS2 Reading Fluency Project:</b> a structured small-group intervention; the trial is ongoing.</li>
+    <li><b>Paired Reading (PALS-UK):</b> evidence of around +2 months' progress.</li>
+    <li>Effective strategies include guided oral reading, repeated reading and performance approaches.</li>
+  </ul></div>
+</section>
+
+<section id="structures">
+  <h2>🧭 The three lesson structures</h2>
+  <p class="lead">Each is a separate lesson with its own purpose, stages and type of text. A text can be used for more than one of them, but they are taught as distinct lessons. The word counts are the documents' guidance: in Reading Works you can make a text any length.</p>
+  <div class="grid">
+    <a class="card" href="#fluency" style="text-decoration:none;border-top:6px solid var(--flu)"><h3>🔁 Step 1 · Fluency Read</h3><p><b>Focus:</b> accuracy, automaticity, prosody.</p><p><b>Text:</b> short (100–200 words), read repeatedly.</p><p><b>Time:</b> 15–20 minutes.</p></a>
+    <a class="card" href="#extended" style="text-decoration:none;border-top:6px solid var(--ext)"><h3>📖 Step 2 · Extended Read</h3><p><b>Focus:</b> stamina, vocabulary, comprehension.</p><p><b>Text:</b> longer, sustained text.</p><p><b>Time:</b> 30–45 minutes.</p></a>
+    <a class="card" href="#close" style="text-decoration:none;border-top:6px solid var(--clo)"><h3>🔍 Step 3 · Close Read</h3><p><b>Focus:</b> analysis, detail, complexity.</p><p><b>Text:</b> short, challenging extract (100–300 words).</p><p><b>Time:</b> varies with the text.</p></a>
+  </div>
+</section>
+
+<section id="fluency" class="lesson flu">
+  <div class="top"><div class="ico">🔁</div><div><div class="step">Step 1</div><h2>Fluency Read</h2></div></div>
+  <p class="lead" style="color:var(--ink)">Improves fluency by rehearsing a short, meaningful text through multiple, scaffolded readings. It develops reading with accuracy, pace and expression, supports automatic decoding and builds confidence.</p>
+  <div class="facts"><span><b>Time</b> 15–20 minutes</span><span><b>Text</b> 100–200 words</span><span><b>Level</b> at or just below pupils' reading level</span><span><b>Teacher role</b> model and guide</span></div>
+  <div class="stages">
+    <div class="stage"><b>Teacher modelling (first read)</b><span>The teacher reads the whole passage aloud with expression and accuracy, focusing on intonation, phrasing and emphasis on key words. Pupils follow on their own copy. <em>Models fluent reading for pupils to imitate.</em></span></div>
+    <div class="stage"><b>Echo or choral reading</b><span>Echo: the teacher reads a sentence or phrase and pupils repeat it. Choral: the class reads aloud in unison with the teacher. The emphasis is on copying tone, phrasing and rhythm. <em>Develops prosody and pacing.</em></span></div>
+    <div class="stage"><b>Paired repeated reading</b><span>Pupils read the text aloud in pairs several times, taking turns. The teacher circulates, listens in and gives feedback. <em>Builds confidence, automaticity and fluency through repetition.</em></span></div>
+    <div class="stage"><b>Performance or final read</b><span>Pupils read to the class, a group or the teacher, and may perform with gestures, changes in tone or movement (particularly poems or dialogue). <em>Encourages expression and ownership.</em></span></div>
+    <div class="stage"><b>Reflection</b><span>A brief class discussion: What helped improve fluency? Which words or phrases were tricky? How did expression or pacing improve? <em>Consolidates strategies.</em></span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Key features</h3><ul><li>High repetition of the same text</li><li>Deliberate focus on expression, tone and flow</li><li>Active teacher modelling and guided practice</li><li>Short, manageable texts with meaning and relevance</li></ul></div>
+    <div class="card"><h3>Key principles</h3><ul><li>Fluency must be taught explicitly.</li><li>The focus is on quality, not speed.</li><li>Frequent, short sessions (15–20 minutes) are most effective.</li><li>It supports all readers, especially those at the threshold of automaticity.</li></ul></div>
+    <div class="card"><h3>When to use it</h3><ul><li>A stand-alone fluency session</li><li>A warm-up to a whole-class reading lesson</li><li>An intervention or small-group activity</li></ul></div>
+    <div class="card"><h3>Good texts</h3><ul><li>A paragraph from a narrative</li><li>A short poem or playscript</li><li>A section of dialogue or speech</li><li>Rich in prosody cues: punctuation, expressive language, sentence variety</li></ul></div>
+  </div>
+</section>
+
+<section id="extended" class="lesson ext">
+  <div class="top"><div class="ico">📖</div><div><div class="step">Step 2</div><h2>Extended Read</h2></div></div>
+  <p class="lead" style="color:var(--ink)">Explores a longer text in depth to develop reading stamina, comprehension, vocabulary and text-based discussion and inference. It allows deep engagement with one extended text, often across several sessions.</p>
+  <div class="facts"><span><b>Time</b> 30–45 minutes</span><span><b>Text</b> longer, sustained text</span><span><b>Teacher role</b> facilitator of understanding</span></div>
+  <div class="stages">
+    <div class="stage"><b>Activate prior knowledge</b><span>A brief discussion connecting to previous learning or relevant background knowledge.</span></div>
+    <div class="stage"><b>Vocabulary pre-teaching</b><span>Introduce and explain a small number (3–5) of new or important Tier 2 words from the text, so vocabulary isn't a barrier during reading.</span></div>
+    <div class="stage"><b>First read (teacher-led)</b><span>The teacher reads the text aloud with fluency and expression. Pupils follow along.</span></div>
+    <div class="stage"><b>Second read (pupil involvement)</b><span>Pupils read parts aloud, in pairs or individually, to build fluency.</span></div>
+    <div class="stage"><b>Comprehension and discussion</b><span>The teacher asks a mix of literal, inferential and evaluative questions, with regular pauses for discussion and clarification.</span></div>
+    <div class="stage"><b>Short follow-up activity</b><span>For example vocabulary work, sentence reconstruction, summarising or drama.</span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Key features</h3><ul><li><b>Text-rich:</b> pupils meet authentic, challenging language.</li><li><b>Teacher-guided:</b> regular pauses for discussion, questioning and clarification.</li><li><b>Purposeful questioning</b> for deep understanding.</li><li><b>Revisiting and rereading</b> for consolidation.</li><li><b>Oracy-focused:</b> pupils explain using evidence from the text.</li></ul></div>
+    <div class="card"><h3>Points Such emphasises</h3><ul><li>The Extended Read is a teaching tool, not a test of comprehension.</li><li>The teacher models curiosity and meaning-making.</li><li>Vocabulary teaching is front-loaded.</li><li>Questions are planned in advance and pitched for depth.</li></ul></div>
+    <div class="card"><h3>Questioning prompts</h3><ul><li>What can we infer about the character from this action?</li><li>How does the writer show…?</li><li>Why is this word or phrase effective here?</li><li>What do you think might happen next, and why?</li></ul></div>
+    <div class="card"><h3>Planning tips</h3><ul><li>Read the text in advance and identify where pupils may struggle.</li><li>Select 3–5 Tier 2 words to pre-teach.</li><li>Keep discussion focused, open-ended and evidence-led.</li><li>Revisit the text over several sessions.</li></ul><p style="margin-top:.5em"><b>Good texts:</b> class novels (chapter by chapter), narrative non-fiction, short stories, historical accounts, playscripts and folk tales.</p></div>
+  </div>
+</section>
+
+<section id="close" class="lesson clo">
+  <div class="top"><div class="ico">🔍</div><div><div class="step">Step 3</div><h2>Close Read</h2></div></div>
+  <p class="lead" style="color:var(--ink)">Slow, careful, repeated reading of a short but complex text, examined closely to uncover layers of meaning. It develops analysis of vocabulary, syntax and structure, and gives pupils strategies for difficult or unfamiliar texts, especially non-fiction.</p>
+  <div class="facts"><span><b>Time</b> varies with the text</span><span><b>Text</b> 100–300 words, often 1–2 paragraphs</span><span><b>Best for</b> upper KS2; adapt with scaffolding for younger pupils</span></div>
+  <div class="stages">
+    <div class="stage"><b>First read (surface understanding)</b><span>The teacher reads the text aloud. Pupils follow and identify the gist. <em>General understanding and first impressions.</em></span></div>
+    <div class="stage"><b>Vocabulary and concept clarification</b><span>Discuss challenging words and key ideas in context. <em>Gives access to deeper comprehension.</em></span></div>
+    <div class="stage"><b>Rereading with purpose</b><span>Reread sections with targeted questions or prompts. <em>Focuses on how the writer conveys meaning.</em></span></div>
+    <div class="stage"><b>Text annotation / analysis</b><span>Pupils mark, underline or highlight parts of the text, guided by the teacher. <em>Encourages close interaction with the text.</em></span></div>
+    <div class="stage"><b>Discussion / written response</b><span>An oral or written response to one carefully crafted question. <em>Consolidates and extends higher-order thinking.</em></span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Features of an effective Close Read</h3><ul><li>A brief text that repays detailed attention</li><li>Several readings, each with a different focus (meaning, language, structure)</li><li>Teacher-led questioning that goes beyond retrieval</li><li>Shared annotation or guided marking-up</li><li>Pupils refer back to the text repeatedly</li></ul></div>
+    <div class="card"><h3>Question types</h3><ul><li>What does the author suggest but not directly say?</li><li>Why might the writer have chosen this phrase?</li><li>How does this sentence link to the previous paragraph?</li><li>What is the effect of this metaphor or simile?</li><li>What assumptions does the author expect the reader to make?</li></ul></div>
+    <div class="card"><h3>When to use it</h3><ul><li>Short but demanding texts</li><li>Non-fiction, persuasive writing, or older texts with archaic or figurative language</li><li>Teaching precise inference, nuanced meaning or technical vocabulary</li></ul></div>
+    <div class="card"><h3>Good texts</h3><ul><li>Extracts from formal or technical non-fiction</li><li>Historical documents or persuasive speeches</li><li>Descriptive passages with figurative language</li><li>Short poems or riddles</li><li>Science or geography writing with dense vocabulary</li></ul></div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>⚖️ Side by side</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>🔁 Fluency Read</th><th>📖 Extended Read</th><th>🔍 Close Read</th></tr></thead>
+    <tbody>
+      <tr><th>Text length</th><td>Short (100–200 words)</td><td>Longer, sustained text</td><td>Short but demanding (100–300 words)</td></tr>
+      <tr><th>Main focus</th><td>Expression, accuracy and automaticity</td><td>Comprehension and vocabulary</td><td>Analysis of vocabulary, syntax and structure</td></tr>
+      <tr><th>Teacher role</th><td>Model and guide fluency practice</td><td>Facilitator of understanding</td><td>Leads targeted questioning and guided annotation</td></tr>
+      <tr><th>Pupils</th><td>Echo, choral and paired reading; performance</td><td>Discussion, reasoning, rereading</td><td>Rereading, annotation, discussion or written response</td></tr>
+      <tr><th>Duration</th><td>15–20 minutes</td><td>30–45 minutes</td><td>Varies with the text</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="texts">
+  <h2>📄 Choosing texts</h2>
+  <div class="grid">
+    <div class="card" style="border-top:6px solid var(--flu)"><h3>For a Fluency Read</h3><p>Aim for 90–95% accuracy (a just-right challenge). Use poems, playscripts, dialogue and short narrative or non-fiction extracts with clear punctuation, varied sentences and chances for expression.</p></div>
+    <div class="card" style="border-top:6px solid var(--ext)"><h3>For an Extended Read</h3><p>High-quality narrative or non-fiction and class novels: texts that challenge pupils beyond their independent level, read with teacher support.</p></div>
+    <div class="card" style="border-top:6px solid var(--clo)"><h3>For a Close Read</h3><p>Dense, complex extracts: expository science or geography writing, speeches, or texts with figurative language.</p></div>
+  </div>
+  <h3 style="margin:18px 0 10px;font-size:1.35rem">Fluency within a whole-class reading session</h3>
+  <div class="card"><ol style="margin:0;padding-left:1.3em"><li>Pre-teach key vocabulary.</li><li>Teacher's modelled read, with expression and phrasing.</li><li>Echo or choral read to practise together.</li><li>Paired reading for more practice.</li><li>Comprehension discussion to consolidate meaning.</li><li>Performance, for example reading a poem aloud or acting out a passage.</li></ol></div>
+</section>
+
+<section id="monitor">
+  <h2>📈 Monitoring and reflection</h2>
+  <div class="two">
+    <div class="card"><h3>Monitoring pupils</h3><p>Use informal observation while pupils read aloud. Look for improvements in:</p><ul><li>pacing</li><li>phrasing</li><li>self-correction</li><li>expression</li></ul><p>Use fluency rubrics or brief reading assessments where needed.</p></div>
+    <div class="card"><h3>Questions for staff discussion</h3><ul><li>Do we explicitly plan for fluency practice in our reading sessions?</li><li>How do we model and rehearse prosody with pupils?</li><li>Are our chosen texts suitable for the lesson's goal?</li></ul><h3 style="margin-top:.8em">Next steps for our school</h3><ul><li>Trial fluency strategies in everyday lessons.</li><li>Use the three structures as planning tools.</li><li>Share good practice across classes.</li><li>Monitor the impact on pupils' progress and confidence.</li></ul></div>
+  </div>
+</section>
+
+<section id="app" class="app">
+  <h2>🧩 How Reading Works builds each lesson</h2>
+  <p class="lead">When you choose lessons on the Plan screen, the app writes the text and resources for those structures and builds the slideshow in the stages above.</p>
+  <div class="grid">
+    <div class="card flu"><h3>🔁 Fluency Read</h3><p>The whole text is always on screen. After modelling the read, the teacher taps the paragraphs the class will practise; these carry into the echo and paired reading. Slides follow the stages: teacher modelling with prosody marks and highlighting → echo and choral reading and paired reading, set out as a script with who reads each line → the record sheet → performance card and performance read → reflection.</p></div>
+    <div class="card ext"><h3>📖 Extended Read</h3><p>Uses the whole text: prior-knowledge questions → pre-teach vocabulary → first read → second read → discussion, inference ladder and teacher questions → follow-up (sequencing or journal).</p></div>
+    <div class="card clo"><h3>🔍 Close Read</h3><p>For a long text, the AI may suggest the most demanding extract. It writes a gist question and a final response question: first read → vocabulary → margin and slow-read questions → text marking → writer's craft and written response.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px;border-left:6px solid var(--sun)"><h3>Choosing more than one lesson</h3><p>If you choose two or three lessons, they stay in one slideshow but are built as separate lessons, each with its own child-friendly start slide, objective and stages, and its own tab (<b>Fluency</b>, <b>Close</b> and so on). There are no timings in the slides, so a lesson can run over more than one session. You choose the text length, from a short paragraph to a long chapter. The word counts on this page are the documents' guidance, not limits. On the text step, under <b>Lesson plan</b>, you can change which paragraphs each lesson uses (leave the box blank to teach the whole text) and edit the questions.</p></div>
+</section>
+
+</div></main>
+<footer>Reading Works · Lionel Walden Primary School · Based on Christopher Such's approach to the teaching of reading</footer>
+<script>if (/[?&]embed=1/.test(location.search)) { document.querySelector(".back").remove(); document.body.classList.add("embed"); }</script>
+</body>
+</html>
