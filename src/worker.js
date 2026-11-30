@@ -15,7 +15,7 @@ import APP_HTML from "./app.html";
 import LESSON_TEMPLATE from "./lesson-template.html";
 import PUPIL_HTML from "./pupil.html";
 import LIVE_HTML from "./live.html";
-import CPD_HTML from "./cpd.html";
+import IDEAS_HTML from "./ideas.html";
 import QR_JS from "./vendor/qrcode.js.txt";
 import COMMON_JS from "./live-common.js.txt";
 import {
@@ -40,7 +40,7 @@ export default {
       if (GET && path === "/lesson-template.html") return html(LESSON_TEMPLATE);
       if (GET && (path === "/join" || path === "/j" || path === "/pupil")) return html(PUPIL_HTML);
       if (GET && path === "/live") return html(LIVE_HTML);
-      if (GET && (path === "/cpd" || path === "/cpd/")) return html(CPD_HTML);
+      if (GET && (path === "/ideas" || path === "/ideas/" || path === "/cpd" || path === "/cpd/")) return html(IDEAS_HTML);
       if (GET && path === "/live-common.js") return new Response(COMMON_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-store" } });
       if (GET && path === "/fonts.css") return new Response(FONTS_CSS, { headers: { "content-type": "text/css; charset=utf-8", "cache-control": "public, max-age=604800" } });
       if (GET && path === "/qr.js") return new Response(QR_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=86400" } });
@@ -69,8 +69,9 @@ export default {
           },
           live: !!env.ROOMS,
           library: !!env.ROOMS,
-          staffCodeRequired: !!env.STAFF_CODE,
+          /* reading a photographed page: Claude can do it here in one click */
           vision: !!env.ANTHROPIC_API_KEY,
+          staffCodeRequired: !!env.STAFF_CODE,
           user: request.headers.get("Cf-Access-Authenticated-User-Email") || null
         });
       }
@@ -267,7 +268,7 @@ export class LiveRoom {
         title: String(body.title || pack.text.title || "Untitled").slice(0, 120),
         year: String(s.year || (pack.meta && pack.meta.year) || "").slice(0, 20),
         type: String(s.type || (pack.meta && pack.meta.type) || "").slice(0, 60),
-        lessonTypes: (pack.lessonTypes || []).slice(0, 3),
+        groups: (pack.groups || pack.lessonTypes || []).slice(0, 6),
         resources: Object.keys(pack.resources || {}).length,
         by: String(body.by || "").replace(/[<>]/g, "").slice(0, 40),
         saved: Date.now(), size: raw.length
@@ -487,7 +488,12 @@ async function callClaude(env, messages, maxTokens) {
   return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
 }
 
-/* ---------------- reading scanned book pages with Claude (from Reading Studio) ---------------- */
+/* ==================================================================
+   READING A PHOTOGRAPHED PAGE
+   The teacher scans or photographs pages from a book; Claude reads them
+   back as plain text. Only the text comes back — no commentary — so it
+   can drop straight into the normal pipeline for checking.
+   ================================================================== */
 const VISION_PROMPT = [
   "These images are consecutive pages of a text a primary school teacher wants to use in a reading lesson.",
   "Transcribe the body text exactly as it is printed, in reading order, across all the pages given.",

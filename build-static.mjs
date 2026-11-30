@@ -25,7 +25,6 @@ const read = f => fs.readFileSync(path.join(SRC, f), "utf8");
 const tasksSrc = read("tasks.js");
 const { publicCatalogue } = await import("file://" + path.join(SRC, "tasks.js"));
 const catalogue = publicCatalogue();
-const VERSION = (/const APP_VERSION = "([^"]+)"/.exec(fs.readFileSync(path.join(SRC, "app.html"), "utf8")) || [, "?"])[1];
 
 /* tasks.js, inlined as a plain script so it works from file:// too
    (ES module imports are blocked on file:// origins) */
@@ -216,8 +215,8 @@ app = app.replace(
 
 /* copy that assumes a hosted app */
 app = app.replace(
-  "Choose the year group, the type of writing, and what you want to make.",
-  "Choose the year group, the type of writing, and what to make. Bring your own AI."
+  "Choose the year group, the type of writing and what you want to make. Then use the app's own AI, or any other AI you like.",
+  "Choose the year group, the type of writing and what you want to make. This version builds a prompt for the AI you already use."
 );
 app = app.replace(
   "The school library isn't set up on this server yet.",
@@ -231,10 +230,13 @@ app = app.replace(
   "Works offline on any classroom computer, with the slides and every worksheet.",
   "The lesson file works offline on any classroom computer, with the slides and every worksheet."
 );
-/* The version lives in app.html; this build only adds the edition label. */
 app = app.replace(
-  'const EDITION = { tag: "", foot: "works offline on any classroom computer" };',
-  'const EDITION = { tag: "(offline)", foot: "no account, no server, nothing to set up" };'
+  '<div>Reading Studio<small>One text · every resource — v1.0</small></div>',
+  '<div>Reading Studio<small>One text · every resource — v1.0 (offline)</small></div>'
+);
+app = app.replace(
+  "Reading Studio v1.0 · one text, every resource · works offline on any classroom computer",
+  "Reading Studio v1.0 (offline edition) · one text, every resource · no account, no server, nothing to set up"
 );
 
 /* inject the template, then the shim, just before the app's own script */
@@ -269,10 +271,10 @@ console.log("dist-static/");
 ["index.html", "ideas.html", "fonts.css", "README.md"].forEach(f => console.log("  " + f.padEnd(14) + kb(f)));
 if (ocrFiles) console.log("  ocr/          " + ocrFiles + " files, " + (ocrBytes / 1048576).toFixed(1) + " MB (on-device page reader)");
 else console.log("  ocr/          not included — on-device reading will be unavailable");
-console.log("\nReading Studio v" + VERSION + " (offline edition) — " + catalogue.tasks.length + " resources in " + catalogue.groupOrder.length + " groups");
+console.log("\n" + catalogue.tasks.length + " resources in " + catalogue.groupOrder.length + " groups");
 
 function README() {
-  return `# Reading Studio ${VERSION} — offline edition
+  return `# Reading Studio — offline edition
 
 No server, no account, no AI key, nothing to set up. Everything runs in the
 browser.

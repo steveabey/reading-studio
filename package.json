@@ -1,6 +1,6 @@
 {
-  "name": "reading-resources",
-  "version": "5.0.0",
+  "name": "reading-studio",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": { "deploy": "wrangler deploy" }
